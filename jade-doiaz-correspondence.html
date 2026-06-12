@@ -359,86 +359,117 @@ select option{background:var(--jade-deep);color:var(--bone)}
 
 <script>
 /*
-  SETUP — WHERE PETITIONS ARE SENT
-  ─────────────────────────────────
-  1. Go to formspree.io and create a free account.
-  2. Click "New Form" — name it "Jade Doiaz Petitions".
-  3. Copy the form ID from the URL (looks like: xyzabcde).
-  4. Replace FORMSPREE_ID below with that ID.
-  5. Done — submissions arrive in her email within seconds.
+  Integration: Vanilla JS (Ajax) — native fetch
+  Endpoint: https://formspree.io/f/xnjygbqo
+  ─────────────────────────────────────────────
+  Chosen over the @formspree/ajax SDK because the form includes
+  non-standard fields (age confirmation, consent checkbox) requiring
+  custom pre-submission validation, and the success state is a
+  bespoke branded panel rather than a plain data-fs-success element.
+  Native fetch() gives identical network behaviour with full UX control.
 
-  To change the destination email address, update it in the
-  Formspree dashboard under Settings → Email Notifications.
-  Formspree's free tier allows 50 submissions/month.
-  The Gold tier ($16/mo) removes that limit and adds file uploads.
+  Field names below map directly to Formspree's email notification
+  columns. Update Settings → Email Notifications in the Formspree
+  dashboard to change the destination address at any time.
 */
-const FORMSPREE_ID = 'REPLACE-WITH-HER-FORM-ID'; // ← the only line she needs to change
+
+const FS_ENDPOINT = 'https://formspree.io/f/xnjygbqo';
 
 async function submitPetition(){
-  const name     = document.getElementById('f-name');
-  const email    = document.getElementById('f-email');
-  const age      = document.getElementById('f-age');
-  const referral = document.getElementById('f-referral');
-  const intention= document.getElementById('f-intention');
-  const experience=document.getElementById('f-experience');
-  const consent  = document.getElementById('f-consent');
-  const btn      = document.querySelector('.submit-btn');
+  const fields = {
+    name:       document.getElementById('f-name'),
+    email:      document.getElementById('f-email'),
+    age:        document.getElementById('f-age'),
+    referral:   document.getElementById('f-referral'),
+    intention:  document.getElementById('f-intention'),
+    experience: document.getElementById('f-experience'),
+    consent:    document.getElementById('f-consent'),
+  };
+  const btn = document.querySelector('.submit-btn');
+  const highlight = 'rgba(194,163,93,.9)';
 
-  // — validation —
+  // ── pre-submission validation ──────────────────────────────────────
+  // Formspree handles server-side validation; we validate locally first
+  // for the three fields the SDK cannot reach: age select and consent.
   let valid = true;
-  [name, email, intention].forEach(el => {
+
+  ['name','email','intention'].forEach(key => {
+    const el = fields[key];
     if(!el.value.trim()){
-      el.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
-    } else { el.style.borderBottomColor=''; }
+      el.style.borderBottomColor = highlight; valid = false;
+    } else {
+      el.style.borderBottomColor = '';
+    }
   });
-  if(!email.value.includes('@')){
-    email.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
+
+  if(fields.email.value && !fields.email.value.includes('@')){
+    fields.email.style.borderBottomColor = highlight; valid = false;
   }
-  if(!age.value){
-    age.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
-  }
-  if(!consent.checked){
-    consent.parentElement.style.borderColor='rgba(194,163,93,.9)'; valid=false;
+
+  // age confirmation — must select the affirmative option
+  if(!fields.age.value){
+    fields.age.style.borderBottomColor = highlight; valid = false;
   } else {
-    consent.parentElement.style.borderColor='';
+    fields.age.style.borderBottomColor = '';
   }
+
+  // consent checkbox — not a Formspree field; validated client-side only
+  if(!fields.consent.checked){
+    fields.consent.parentElement.style.borderColor = highlight; valid = false;
+  } else {
+    fields.consent.parentElement.style.borderColor = '';
+  }
+
   if(!valid) return;
 
-  // — submit —
+  // ── submit ─────────────────────────────────────────────────────────
   btn.textContent = 'Submitting…';
-  btn.disabled = true;
+  btn.disabled    = true;
 
   try {
-    const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    const res = await fetch(FS_ENDPOINT, {
+      method:  'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept':       'application/json'   // tells Formspree to return JSON, not a redirect
+      },
       body: JSON.stringify({
         _subject:    'New petition — Jade Doiaz',
-        name:        name.value,
-        email:       email.value,
-        referral:    referral.value,
-        intention:   intention.value,
-        experience:  experience.value
+        name:         fields.name.value.trim(),
+        email:        fields.email.value.trim(),
+        referral:     fields.referral.value.trim(),
+        intention:    fields.intention.value.trim(),
+        experience:   fields.experience.value.trim()
+        // consent is validated above but intentionally excluded from payload
       })
     });
 
     if(res.ok){
-      document.getElementById('petition-form').style.opacity = '0';
-      document.getElementById('petition-form').style.transition = 'opacity .5s ease';
+      // ── success: fade form, reveal branded confirmation ─────────────
+      const form = document.getElementById('petition-form');
+      form.style.transition = 'opacity .5s ease';
+      form.style.opacity    = '0';
       setTimeout(()=>{
-        document.getElementById('petition-form').style.display = 'none';
+        form.style.display = 'none';
         const msg = document.getElementById('received-msg');
         msg.classList.add('visible');
-        window.scrollTo({top:0,behavior:'smooth'});
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 500);
+
     } else {
-      const data = await res.json();
-      btn.textContent = data.error || 'Something went wrong — please try again.';
-      btn.disabled = false;
+      // ── Formspree returned a structured error ───────────────────────
+      const data = await res.json().catch(()=>({}));
+      const msg  = (data.errors && data.errors[0] && data.errors[0].message)
+                    || data.error
+                    || 'Something went wrong — please try again.';
+      btn.textContent = msg;
+      btn.disabled    = false;
     }
-  } catch(err) {
+
+  } catch(err){
+    // ── network failure ─────────────────────────────────────────────
     btn.textContent = 'Connection issue — please try again.';
-    btn.disabled = false;
+    btn.disabled    = false;
   }
 }
 </script>
