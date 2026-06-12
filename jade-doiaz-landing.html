@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jade Doiaz — Something rare is forming</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMGQyMTFjIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzJhMzVkIiBzdHJva2Utd2lkdGg9Ii44IiBvcGFjaXR5PSIuNyIvPgogIDx0ZXh0IHg9IjE2IiB5PSIyMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2MyYTM1ZCI+SjwvdGV4dD4KPC9zdmc+Cg==">
+  <link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMGQyMTFjIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzJhMzVkIiBzdHJva2Utd2lkdGg9Ii44IiBvcGFjaXR5PSIuNyIvPgogIDx0ZXh0IHg9IjE2IiB5PSIyMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2MyYTM1ZCI+SjwvdGV4dD4KPC9zdmc+Cg==">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jade-deep:#0d211c;
+    --jade:#16332b;
+    --jade-mist:#22463b;
+    --bone:#ece5d6;
+    --bone-dim:rgba(236,229,214,.55);
+    --bone-ghost:rgba(236,229,214,.18);
+    --gold:#c2a35d;
+    --gold-soft:rgba(194,163,93,.35);
+    --gold-ghost:rgba(194,163,93,.15);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{height:100%}
+
+  body{
+    min-height:100%;
+    background:radial-gradient(ellipse 140% 100% at 50% 120%, var(--jade-mist) 0%, var(--jade) 35%, var(--jade-deep) 75%);
+    background-attachment:fixed;
+    color:var(--bone);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  /* ---- mineral veins ---- */
+  .veil{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .veil svg{position:absolute;width:130%;height:130%;top:-15%;left:-15%;
+    animation:drift 60s ease-in-out infinite alternate}
+  .veil.two svg{animation-duration:85s;animation-direction:alternate-reverse;opacity:.7}
+  @keyframes drift{
+    from{transform:translate(-2%,-1%) rotate(-1deg)}
+    to{transform:translate(2.5%,1.5%) rotate(1.2deg)}
+  }
+
+  /* ---- gem glow — deeper, cooler than candle ---- */
+  .glow{
+    position:fixed;z-index:1;pointer-events:none;
+    width:min(80vw,820px);height:min(80vw,820px);
+    left:50%;top:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(194,163,93,.09) 0%, rgba(34,70,59,.12) 40%, transparent 70%);
+    animation:breathe 9s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}
+    50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}
+  }
+
+  /* ---- grain ---- */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---- centerpiece ---- */
+  .sanctum{
+    position:relative;text-align:center;z-index:3;
+    padding:5rem 2rem 2rem;
+    max-width:580px;width:100%;
+    flex:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+  }
+
+  /* ---- monogram ---- */
+  .monogram{
+    width:80px;height:80px;margin:0 auto 2.4rem;
+    border:1px solid var(--gold-soft);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.9rem;letter-spacing:.18em;text-indent:.18em;color:var(--gold);
+    position:relative;flex-shrink:0;
+  }
+  .monogram::before,.monogram::after{
+    content:"";position:absolute;width:1px;height:32px;
+    background:linear-gradient(var(--gold-soft),transparent);
+  }
+  .monogram::before{top:-44px}
+  .monogram::after{bottom:-44px;background:linear-gradient(transparent,var(--gold-soft))}
+
+  /* ---- type ---- */
+  .eyebrow{
+    font-size:.6rem;letter-spacing:.44em;text-indent:.44em;
+    text-transform:uppercase;color:var(--gold);
+    margin-bottom:1.3rem;font-weight:400;
+  }
+
+  h1{
+    font-family:'Cormorant Garamond',serif;font-weight:300;
+    font-size:clamp(3rem,9vw,5.2rem);
+    letter-spacing:.1em;text-indent:.1em;line-height:1.05;
+  }
+  h1 em{font-style:italic;color:var(--gold)}
+
+  .decree{
+    margin:2rem auto 0;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-weight:300;
+    font-size:clamp(1rem,2.4vw,1.22rem);
+    color:var(--bone-dim);
+    max-width:36ch;line-height:1.75;
+  }
+
+  /* ---- coming soon band ---- */
+  .forming{
+    margin:2.2rem 0 0;
+    display:flex;align-items:center;gap:14px;
+    justify-content:center;
+  }
+  .forming-rule{flex:1;max-width:48px;height:1px;background:var(--gold-soft)}
+  .forming-text{
+    font-size:.6rem;letter-spacing:.42em;text-indent:.42em;
+    text-transform:uppercase;color:var(--gold);font-weight:400;
+    opacity:.85;
+  }
+
+  /* ---- email capture ---- */
+  .notify{
+    margin-top:2rem;
+    width:100%;max-width:400px;
+    display:flex;gap:0;
+    border:1px solid var(--gold-soft);
+  }
+  .notify input{
+    flex:1;
+    background:transparent;
+    border:none;outline:none;
+    font-family:'Jost',sans-serif;font-weight:300;
+    font-size:.78rem;letter-spacing:.1em;
+    color:var(--bone);
+    padding:.9rem 1.2rem;
+    min-width:0;
+  }
+  .notify input::placeholder{
+    color:rgba(236,229,214,.3);letter-spacing:.1em;
+  }
+  .notify button{
+    background:transparent;
+    border:none;border-left:1px solid var(--gold-soft);
+    font-family:'Jost',sans-serif;font-weight:400;
+    font-size:.58rem;letter-spacing:.34em;text-indent:.34em;
+    text-transform:uppercase;color:var(--gold);
+    padding:.9rem 1.4rem;
+    cursor:pointer;
+    position:relative;overflow:hidden;
+    transition:color .4s;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .notify button::after{
+    content:"";position:absolute;inset:0;
+    background:var(--gold);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+    z-index:-1;
+  }
+  .notify button:hover{color:var(--jade-deep)}
+  .notify button:hover::after{transform:scaleX(1)}
+  .notify button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---- confirmation ---- */
+  .confirm{
+    display:none;
+    margin-top:2rem;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:.96rem;color:var(--gold);letter-spacing:.06em;
+    opacity:0;transition:opacity .8s ease;
+  }
+  .confirm.visible{display:block;opacity:1}
+
+  /* ---- vow ---- */
+  .vow{
+    margin-top:2.6rem;
+    font-size:.58rem;letter-spacing:.26em;text-indent:.26em;
+    text-transform:uppercase;
+    color:rgba(236,229,214,.3);font-weight:300;line-height:2.4;
+  }
+  .vow span{color:var(--gold);opacity:.7}
+
+  /* ---- footer ---- */
+  footer{
+    position:relative;z-index:3;width:100%;
+    display:flex;flex-direction:column;align-items:center;gap:.8rem;
+    font-size:.58rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+    padding:1.4rem 1.5rem 2rem;
+  }
+  footer nav{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+  footer a{color:rgba(236,229,214,.35);text-decoration:none;transition:color .4s}
+  footer a:hover{color:var(--gold)}
+  .domain-mark{
+    font-family:'Cormorant Garamond',serif;font-style:italic;text-transform:none;
+    font-size:.76rem;letter-spacing:.1em;color:rgba(194,163,93,.4);
+  }
+
+  /* ---- entrance animation ---- */
+  .reveal{opacity:0;transform:translateY(12px);animation:rise 1.6s cubic-bezier(.2,.6,.2,1) forwards}
+  .d1{animation-delay:.2s}.d2{animation-delay:.55s}.d3{animation-delay:.9s}
+  .d4{animation-delay:1.2s}.d5{animation-delay:1.5s}.d6{animation-delay:1.9s}
+  .d7{animation-delay:2.2s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(prefers-reduced-motion:reduce){
+    .veil svg,.glow{animation:none}
+    .reveal{animation:none;opacity:1;transform:none}
+  }
+
+  /* ---- tablet: lock to full screen ---- */
+  @media(min-width:768px){
+    body{height:100vh;overflow:hidden}
+    .sanctum{padding:2rem;padding-bottom:5rem}
+    footer{position:absolute;bottom:0;left:0;right:0}
+  }
+
+  /* ---- small phones ---- */
+  @media(max-width:420px){
+    .monogram::before,.monogram::after{display:none}
+    .monogram{margin-bottom:1.6rem}
+    .eyebrow{letter-spacing:.22em;font-size:.58rem}
+    h1{font-size:2.7rem}
+    .notify{flex-direction:column}
+    .notify button{border-left:none;border-top:1px solid var(--gold-soft);padding:.8rem}
+    .vow{letter-spacing:.14em;font-size:.54rem}
+    footer nav{gap:1.2rem}
+  }
+
+  /* ---- landscape phones ---- */
+  @media(max-height:500px) and (max-width:900px){
+    .monogram{width:54px;height:54px;font-size:1.3rem;margin-bottom:1rem}
+    .monogram::before,.monogram::after{display:none}
+    .decree{margin-top:1rem}
+    .forming{margin-top:1.2rem}
+    .notify{margin-top:1.2rem}
+    .vow{margin-top:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+  <!-- mineral veins drifting through obsidian -->
+  <div class="veil" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#08140f" stroke-width="1.5" opacity=".6">
+      <path d="M-50 700 Q 200 500 180 250 Q 175 120 90 40" stroke-width="2.5"/>
+      <path d="M180 250 Q 320 260 400 160"/>
+      <path d="M180 420 Q 60 430 -20 360"/>
+      <path d="M90 40 Q 140 80 110 150"/>
+      <ellipse cx="420" cy="150" rx="90" ry="34" transform="rotate(-32 420 150)" fill="#08140f" opacity=".55"/>
+      <ellipse cx="120" cy="540" rx="110" ry="40" transform="rotate(24 120 540)" fill="#08140f" opacity=".45"/>
+      <ellipse cx="60" cy="120" rx="80" ry="28" transform="rotate(-60 60 120)" fill="#08140f" opacity=".4"/>
+      <path d="M300 600 Q 380 520 360 420 Q 355 360 300 310" stroke-width="1" opacity=".5"/>
+      <path d="M360 420 Q 440 430 490 370" stroke-width="1" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="veil two" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#08140f" stroke-width="1.5" opacity=".55">
+      <path d="M1250 750 Q 1000 560 1040 300 Q 1055 140 1160 60" stroke-width="2.5"/>
+      <path d="M1040 300 Q 900 320 830 220"/>
+      <path d="M1060 500 Q 1180 520 1240 460"/>
+      <path d="M1160 60 Q 1110 100 1130 180"/>
+      <ellipse cx="800" cy="210" rx="100" ry="36" transform="rotate(28 800 210)" fill="#08140f" opacity=".5"/>
+      <ellipse cx="1120" cy="600" rx="120" ry="42" transform="rotate(-20 1120 600)" fill="#08140f" opacity=".45"/>
+      <ellipse cx="1160" cy="140" rx="86" ry="30" transform="rotate(55 1160 140)" fill="#08140f" opacity=".4"/>
+      <path d="M900 650 Q 960 580 940 490 Q 935 430 890 390" stroke-width="1" opacity=".5"/>
+      <path d="M940 490 Q 1010 500 1050 445" stroke-width="1" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="sanctum">
+    <div class="monogram reveal d1">JD</div>
+    <p class="eyebrow reveal d2">New Orleans &amp; beyond</p>
+    <h1 class="reveal d3">Jade <em>Doiaz</em></h1>
+    <p class="decree reveal d4">What is rare does not announce itself.<br>It is simply unearthed by those<br>who know where to look.</p>
+
+    <div class="forming reveal d5">
+      <span class="forming-rule"></span>
+      <span class="forming-text">The chamber is forming</span>
+      <span class="forming-rule"></span>
+    </div>
+
+    <div class="notify reveal d6" role="form" aria-label="Notify me at launch">
+      <input type="email" id="email-input" placeholder="your correspondence address" aria-label="Email address" autocomplete="email"/>
+      <button type="button" onclick="handleNotify()" aria-label="Submit — be notified">Be notified</button>
+    </div>
+    <p class="confirm" id="confirm-msg" aria-live="polite">The stone remembers those who wait.</p>
+
+    <p class="vow reveal d7">Formed under pressure &nbsp;·&nbsp; Selectively revealed &nbsp;·&nbsp; <span>All who approach with genuine intention are considered</span></p>
+  </main>
+
+  <footer class="reveal d7">
+    <nav aria-label="Site sections">
+      <a href="#">Philosophy</a>
+      <a href="#">Tribute</a>
+      <a href="#">Film</a>
+      <a href="#">Correspondence</a>
+    </nav>
+    <span class="domain-mark">jadedoiaz.com</span>
+  </footer>
+
+  <script>
+  /* pointer-reactive mineral veins */
+  (function(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if(matchMedia('(pointer:coarse)').matches) return;
+    const veils=document.querySelectorAll('.veil');
+    let tx=0,ty=0,cx=0,cy=0,raf;
+    addEventListener('mousemove',e=>{
+      tx=(e.clientX/innerWidth-.5);
+      ty=(e.clientY/innerHeight-.5);
+      if(!raf) raf=requestAnimationFrame(step);
+    });
+    function step(){
+      cx+=(tx-cx)*.03;
+      cy+=(ty-cy)*.03;
+      veils.forEach((v,i)=>{
+        const d=i?-28:-17;
+        v.style.transform=`translate(${cx*d}px,${cy*d}px)`;
+      });
+      raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):null;
+    }
+  })();
+
+  /* email capture — connect to Mailchimp / ConvertKit / etc in production */
+  function handleNotify(){
+    const input=document.getElementById('email-input');
+    const confirm=document.getElementById('confirm-msg');
+    const val=input.value.trim();
+    if(!val||!val.includes('@')){
+      input.style.borderBottom='1px solid rgba(194,163,93,.6)';
+      input.focus();
+      return;
+    }
+    /* TODO: replace with your email service API call */
+    const notify=document.querySelector('.notify');
+    notify.style.opacity='0';
+    notify.style.transition='opacity .5s ease';
+    setTimeout(()=>{
+      notify.style.display='none';
+      confirm.classList.add('visible');
+    },500);
+  }
+
+  document.getElementById('email-input').addEventListener('keydown',e=>{
+    if(e.key==='Enter') handleNotify();
+  });
+  </script>
+
+</body>
+</html>
