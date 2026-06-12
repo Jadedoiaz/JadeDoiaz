@@ -116,7 +116,7 @@
 
   /* ---- coming soon band ---- */
   .forming{
-    margin:2.2rem 0 0;
+    margin:1.6rem 0 0;
     display:flex;align-items:center;gap:14px;
     justify-content:center;
   }
@@ -129,7 +129,7 @@
 
   /* ---- email capture ---- */
   .notify{
-    margin-top:2rem;
+    margin-top:1.4rem;
     width:100%;max-width:400px;
     display:flex;gap:0;
     border:1px solid var(--gold-soft);
@@ -183,10 +183,10 @@
 
   /* ---- vow ---- */
   .vow{
-    margin-top:2.6rem;
+    margin-top:1.8rem;
     font-size:.58rem;letter-spacing:.26em;text-indent:.26em;
     text-transform:uppercase;
-    color:rgba(236,229,214,.3);font-weight:300;line-height:2.4;
+    color:rgba(236,229,214,.3);font-weight:300;line-height:2.2;
   }
   .vow span{color:var(--gold);opacity:.7}
 
@@ -217,8 +217,15 @@
     .reveal{animation:none;opacity:1;transform:none}
   }
 
-  /* ---- tablet: lock to full screen ---- */
+  /* ---- tablet: scrollable, footer in flow ---- */
   @media(min-width:768px){
+    body{overflow-y:auto}
+    .sanctum{padding:3rem 2rem 2rem}
+    footer{position:relative}
+  }
+
+  /* ---- desktop: lock to full screen only when viewport is tall enough ---- */
+  @media(min-width:1024px) and (min-height:680px){
     body{height:100vh;overflow:hidden}
     .sanctum{padding:2rem;padding-bottom:5rem}
     footer{position:absolute;bottom:0;left:0;right:0}
@@ -356,7 +363,18 @@
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ email: val }),
       });
-      const data = await res.json();
+
+      // 404 means api/subscribe.js is not deployed yet
+      if(res.status === 404){
+        btn.textContent = 'API not deployed — check Vercel functions.';
+        btn.disabled = false; input.disabled = false;
+        return;
+      }
+
+      // Parse JSON — guard against HTML error pages
+      let data = {};
+      const ct = res.headers.get('content-type') || '';
+      if(ct.includes('application/json')) data = await res.json();
 
       if(res.ok && data.success){
         const notify = document.querySelector('.notify');
@@ -367,15 +385,12 @@
           confirm.classList.add('visible');
         }, 500);
       } else {
-        // surface Mailchimp error on the button
         btn.textContent = data.error || 'Please try again.';
-        btn.disabled    = false;
-        input.disabled  = false;
+        btn.disabled = false; input.disabled = false;
       }
     } catch(err){
-      btn.textContent = 'Connection issue.';
-      btn.disabled    = false;
-      input.disabled  = false;
+      btn.textContent = 'Connection issue — please retry.';
+      btn.disabled = false; input.disabled = false;
     }
   }
 

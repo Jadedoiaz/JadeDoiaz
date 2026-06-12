@@ -25,6 +25,7 @@ body{
   padding:0 40px;height:52px;flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;
   border-bottom:1px solid var(--gold-soft);
+  position:relative;z-index:300;   /* above overlay z-index:200 */
 }
 .nav-mark{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold);text-decoration:none}
 .nav-links{display:flex;gap:2rem;list-style:none}
@@ -214,6 +215,8 @@ select option{background:var(--jade-deep);color:var(--bone)}
   align-items:center;justify-content:center;gap:2.8rem;
   opacity:0;pointer-events:none;
   transition:opacity .45s ease;
+  overflow-y:auto;          /* scrollable if content exceeds viewport height */
+  padding:5rem 2rem 3rem;   /* top padding clears the nav bar */
 }
 .nav-overlay.open{opacity:1;pointer-events:all}
 .nav-overlay-monogram{

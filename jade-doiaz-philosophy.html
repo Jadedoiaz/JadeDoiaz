@@ -30,7 +30,7 @@ body{
 
 /* ---- NAV ---- */
 .nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
+  position:fixed;top:0;left:0;right:0;z-index:300;
   background:var(--jade-deep);
   padding:0 40px;height:52px;
   display:flex;align-items:center;justify-content:space-between;
@@ -251,6 +251,8 @@ body{
   align-items:center;justify-content:center;gap:2.8rem;
   opacity:0;pointer-events:none;
   transition:opacity .45s ease;
+  overflow-y:auto;          /* scrollable if content exceeds viewport height */
+  padding:5rem 2rem 3rem;   /* top padding clears the nav bar */
 }
 .nav-overlay.open{opacity:1;pointer-events:all}
 .nav-overlay-monogram{
