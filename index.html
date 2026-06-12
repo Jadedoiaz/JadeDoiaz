@@ -333,28 +333,54 @@
     }
   })();
 
-  /* email capture — connect to Mailchimp / ConvertKit / etc in production */
-  function handleNotify(){
-    const input=document.getElementById('email-input');
-    const confirm=document.getElementById('confirm-msg');
-    const val=input.value.trim();
-    if(!val||!val.includes('@')){
-      input.style.borderBottom='1px solid rgba(194,163,93,.6)';
+  async function handleNotify(){
+    const input   = document.getElementById('email-input');
+    const confirm = document.getElementById('confirm-msg');
+    const btn     = document.querySelector('.notify button');
+    const val     = input.value.trim();
+
+    if(!val || !val.includes('@')){
+      input.style.borderBottom = '1px solid rgba(194,163,93,.7)';
       input.focus();
       return;
     }
-    /* TODO: replace with your email service API call */
-    const notify=document.querySelector('.notify');
-    notify.style.opacity='0';
-    notify.style.transition='opacity .5s ease';
-    setTimeout(()=>{
-      notify.style.display='none';
-      confirm.classList.add('visible');
-    },500);
+
+    // optimistic UI — disable while submitting
+    btn.textContent = '…';
+    btn.disabled    = true;
+    input.disabled  = true;
+
+    try {
+      const res  = await fetch('/api/subscribe', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ email: val }),
+      });
+      const data = await res.json();
+
+      if(res.ok && data.success){
+        const notify = document.querySelector('.notify');
+        notify.style.transition = 'opacity .5s ease';
+        notify.style.opacity    = '0';
+        setTimeout(()=>{
+          notify.style.display = 'none';
+          confirm.classList.add('visible');
+        }, 500);
+      } else {
+        // surface Mailchimp error on the button
+        btn.textContent = data.error || 'Please try again.';
+        btn.disabled    = false;
+        input.disabled  = false;
+      }
+    } catch(err){
+      btn.textContent = 'Connection issue.';
+      btn.disabled    = false;
+      input.disabled  = false;
+    }
   }
 
-  document.getElementById('email-input').addEventListener('keydown',e=>{
-    if(e.key==='Enter') handleNotify();
+  document.getElementById('email-input').addEventListener('keydown', e => {
+    if(e.key === 'Enter') handleNotify();
   });
   </script>
 
