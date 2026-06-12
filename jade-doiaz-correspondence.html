@@ -187,10 +187,78 @@ select option{background:var(--jade-deep);color:var(--bone)}
   .main{padding:52px 20px}
 }
 @media(max-width:480px){.nav-links{display:none}}
+
+/* ---- mobile nav toggle ---- */
+.nav-toggle{
+  display:none;
+  background:transparent;border:none;cursor:pointer;
+  padding:6px;flex-direction:column;gap:5px;
+  align-items:flex-end;
+}
+.nav-toggle span{
+  display:block;height:1px;background:var(--gold);
+  transition:width .3s ease,opacity .3s ease,transform .35s ease;
+}
+.nav-toggle span:nth-child(1){width:22px}
+.nav-toggle span:nth-child(2){width:16px}
+.nav-toggle span:nth-child(3){width:22px}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);width:22px}
+.nav-toggle.open span:nth-child(2){opacity:0;width:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);width:22px}
+
+/* ---- fullscreen overlay ---- */
+.nav-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:var(--jade-deep);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2.8rem;
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease;
+}
+.nav-overlay.open{opacity:1;pointer-events:all}
+.nav-overlay-monogram{
+  width:56px;height:56px;
+  border:1px solid var(--gold-soft);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;letter-spacing:.15em;text-indent:.15em;color:var(--gold);
+}
+.nav-overlay nav{
+  display:flex;flex-direction:column;align-items:center;gap:1.8rem;
+  list-style:none;
+}
+.nav-overlay nav a{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:2.2rem;font-weight:300;
+  color:var(--bone);text-decoration:none;
+  letter-spacing:.06em;
+  transition:color .3s;
+}
+.nav-overlay nav a:hover,.nav-overlay nav a.active{color:var(--gold)}
+.nav-overlay-domain{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.78rem;letter-spacing:.1em;
+  color:rgba(194,163,93,.4);
+}
+@media(max-width:480px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+}
 </style>
 </head>
 <body>
 
+
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+  <div class="nav-overlay-monogram">JD</div>
+  <nav>
+        <li><a href="jade-doiaz-philosophy.html">Philosophy</a></li>
+        <li><a href="jade-doiaz-tribute.html">Tribute</a></li>
+        <li><a href="https://youtube.com/@jadedoiaz" rel="noopener">Film</a></li>
+        <li><a href="jade-doiaz-correspondence.html" class="active">Correspondence</a></li>
+  </nav>
+  <span class="nav-overlay-domain">jadedoiaz.com</span>
+</div>
 <nav class="nav" aria-label="Main navigation">
   <a class="nav-mark" href="index.html">Jade Doiaz</a>
   <ul class="nav-links">
@@ -199,6 +267,9 @@ select option{background:var(--jade-deep);color:var(--bone)}
     <li><a href="https://youtube.com/@jadedoiaz" rel="noopener">Film</a></li>
     <li><a href="jade-doiaz-correspondence.html" class="active">Correspondence</a></li>
   </ul>
+  <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <main class="main">
@@ -287,46 +358,105 @@ select option{background:var(--jade-deep);color:var(--bone)}
 </footer>
 
 <script>
-/* Petition submission — wire to Formspree, Basin, or her email backend in production.
-   Example with Formspree: POST the fields to https://formspree.io/f/YOUR-FORM-ID */
-function submitPetition(){
-  const name=document.getElementById('f-name');
-  const email=document.getElementById('f-email');
-  const age=document.getElementById('f-age');
-  const intention=document.getElementById('f-intention');
-  const consent=document.getElementById('f-consent');
+/*
+  SETUP — WHERE PETITIONS ARE SENT
+  ─────────────────────────────────
+  1. Go to formspree.io and create a free account.
+  2. Click "New Form" — name it "Jade Doiaz Petitions".
+  3. Copy the form ID from the URL (looks like: xyzabcde).
+  4. Replace FORMSPREE_ID below with that ID.
+  5. Done — submissions arrive in her email within seconds.
 
-  let valid=true;
-  [name,email,intention].forEach(el=>{
-    if(!el.value.trim()){el.style.borderBottomColor='rgba(194,163,93,.9)';valid=false}
-    else{el.style.borderBottomColor=''}
+  To change the destination email address, update it in the
+  Formspree dashboard under Settings → Email Notifications.
+  Formspree's free tier allows 50 submissions/month.
+  The Gold tier ($16/mo) removes that limit and adds file uploads.
+*/
+const FORMSPREE_ID = 'REPLACE-WITH-HER-FORM-ID'; // ← the only line she needs to change
+
+async function submitPetition(){
+  const name     = document.getElementById('f-name');
+  const email    = document.getElementById('f-email');
+  const age      = document.getElementById('f-age');
+  const referral = document.getElementById('f-referral');
+  const intention= document.getElementById('f-intention');
+  const experience=document.getElementById('f-experience');
+  const consent  = document.getElementById('f-consent');
+  const btn      = document.querySelector('.submit-btn');
+
+  // — validation —
+  let valid = true;
+  [name, email, intention].forEach(el => {
+    if(!el.value.trim()){
+      el.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
+    } else { el.style.borderBottomColor=''; }
   });
-  if(!email.value.includes('@')){email.style.borderBottomColor='rgba(194,163,93,.9)';valid=false}
-  if(!age.value){age.style.borderBottomColor='rgba(194,163,93,.9)';valid=false}
+  if(!email.value.includes('@')){
+    email.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
+  }
+  if(!age.value){
+    age.style.borderBottomColor='rgba(194,163,93,.9)'; valid=false;
+  }
   if(!consent.checked){
-    consent.parentElement.style.borderColor='rgba(194,163,93,.9)';valid=false;
+    consent.parentElement.style.borderColor='rgba(194,163,93,.9)'; valid=false;
   } else {
     consent.parentElement.style.borderColor='';
   }
   if(!valid) return;
 
-  /* TODO: replace with actual form backend call, e.g.:
-     fetch('https://formspree.io/f/YOUR-FORM-ID', {
-       method:'POST',
-       headers:{'Content-Type':'application/json'},
-       body:JSON.stringify({
-         name:name.value, email:email.value,
-         referral:document.getElementById('f-referral').value,
-         intention:intention.value,
-         experience:document.getElementById('f-experience').value
-       })
-     })
-  */
-  document.getElementById('petition-form').style.display='none';
-  document.getElementById('received-msg').classList.add('visible');
-  window.scrollTo({top:0,behavior:'smooth'});
+  // — submit —
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject:    'New petition — Jade Doiaz',
+        name:        name.value,
+        email:       email.value,
+        referral:    referral.value,
+        intention:   intention.value,
+        experience:  experience.value
+      })
+    });
+
+    if(res.ok){
+      document.getElementById('petition-form').style.opacity = '0';
+      document.getElementById('petition-form').style.transition = 'opacity .5s ease';
+      setTimeout(()=>{
+        document.getElementById('petition-form').style.display = 'none';
+        const msg = document.getElementById('received-msg');
+        msg.classList.add('visible');
+        window.scrollTo({top:0,behavior:'smooth'});
+      }, 500);
+    } else {
+      const data = await res.json();
+      btn.textContent = data.error || 'Something went wrong — please try again.';
+      btn.disabled = false;
+    }
+  } catch(err) {
+    btn.textContent = 'Connection issue — please try again.';
+    btn.disabled = false;
+  }
 }
 </script>
 
+
+<script id="nav-js">
+function toggleNav(){
+  var t=document.getElementById('nav-toggle');
+  var o=document.getElementById('nav-overlay');
+  var open=o.classList.toggle('open');
+  t.classList.toggle('open',open);
+  t.setAttribute('aria-expanded',open);
+  o.setAttribute('aria-hidden',!open);
+  document.body.style.overflow=open?'hidden':'';
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&document.getElementById('nav-overlay').classList.contains('open'))toggleNav();
+});
+</script>
 </body>
 </html>

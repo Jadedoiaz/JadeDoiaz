@@ -145,10 +145,78 @@ h1 em{font-style:italic;color:var(--gold)}
   .path-desc{min-height:0}
 }
 @media(max-width:480px){.nav-links{display:none}}
+
+/* ---- mobile nav toggle ---- */
+.nav-toggle{
+  display:none;
+  background:transparent;border:none;cursor:pointer;
+  padding:6px;flex-direction:column;gap:5px;
+  align-items:flex-end;
+}
+.nav-toggle span{
+  display:block;height:1px;background:var(--gold);
+  transition:width .3s ease,opacity .3s ease,transform .35s ease;
+}
+.nav-toggle span:nth-child(1){width:22px}
+.nav-toggle span:nth-child(2){width:16px}
+.nav-toggle span:nth-child(3){width:22px}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);width:22px}
+.nav-toggle.open span:nth-child(2){opacity:0;width:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);width:22px}
+
+/* ---- fullscreen overlay ---- */
+.nav-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:var(--jade-deep);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2.8rem;
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease;
+}
+.nav-overlay.open{opacity:1;pointer-events:all}
+.nav-overlay-monogram{
+  width:56px;height:56px;
+  border:1px solid var(--gold-soft);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;letter-spacing:.15em;text-indent:.15em;color:var(--gold);
+}
+.nav-overlay nav{
+  display:flex;flex-direction:column;align-items:center;gap:1.8rem;
+  list-style:none;
+}
+.nav-overlay nav a{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:2.2rem;font-weight:300;
+  color:var(--bone);text-decoration:none;
+  letter-spacing:.06em;
+  transition:color .3s;
+}
+.nav-overlay nav a:hover,.nav-overlay nav a.active{color:var(--gold)}
+.nav-overlay-domain{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.78rem;letter-spacing:.1em;
+  color:rgba(194,163,93,.4);
+}
+@media(max-width:480px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+}
 </style>
 </head>
 <body>
 
+
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+  <div class="nav-overlay-monogram">JD</div>
+  <nav>
+        <li><a href="jade-doiaz-philosophy.html">Philosophy</a></li>
+        <li><a href="jade-doiaz-tribute.html" class="active">Tribute</a></li>
+        <li><a href="https://youtube.com/@jadedoiaz" rel="noopener">Film</a></li>
+        <li><a href="jade-doiaz-correspondence.html">Correspondence</a></li>
+  </nav>
+  <span class="nav-overlay-domain">jadedoiaz.com</span>
+</div>
 <nav class="nav" aria-label="Main navigation">
   <a class="nav-mark" href="index.html">Jade Doiaz</a>
   <ul class="nav-links">
@@ -157,6 +225,9 @@ h1 em{font-style:italic;color:var(--gold)}
     <li><a href="https://youtube.com/@jadedoiaz" rel="noopener">Film</a></li>
     <li><a href="jade-doiaz-correspondence.html">Correspondence</a></li>
   </ul>
+  <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <main class="main">
@@ -197,5 +268,20 @@ h1 em{font-style:italic;color:var(--gold)}
   <a class="footer-mark" href="index.html">jadedoiaz.com</a>
 </footer>
 
+
+<script id="nav-js">
+function toggleNav(){
+  var t=document.getElementById('nav-toggle');
+  var o=document.getElementById('nav-overlay');
+  var open=o.classList.toggle('open');
+  t.classList.toggle('open',open);
+  t.setAttribute('aria-expanded',open);
+  o.setAttribute('aria-hidden',!open);
+  document.body.style.overflow=open?'hidden':'';
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&document.getElementById('nav-overlay').classList.contains('open'))toggleNav();
+});
+</script>
 </body>
 </html>
