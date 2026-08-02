@@ -21,20 +21,6 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-
-## Deploy on Vercel
-
-This is a full-stack Next.js application, not a static `public`-folder site. The included `vercel.json` selects the Next.js framework and clears any inherited Output Directory override.
-
-In **Vercel → Project Settings → Build and Deployment** use:
-
-- Framework Preset: `Next.js`
-- Build Command: leave at the framework default (`next build`)
-- Output Directory: disable **Override** / leave blank
-- Root Directory: the folder containing `package.json`
-
-Do not set the Output Directory to `public`; that directory contains static assets only.
-
 ## Production integrations still required
 
 The landing page and book are functional UI prototypes. Before launch, connect:
