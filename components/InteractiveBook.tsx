@@ -71,8 +71,8 @@ export function InteractiveBook() {
   const totalSides = leaves.length * 2;
   const currentSide = Math.min(flipped * 2 + 1, totalSides);
 
-  const next = useCallback(() => setFlipped((value) => Math.min(leaves.length, value + 1)), []);
-  const previous = useCallback(() => setFlipped((value) => Math.max(0, value - 1)), []);
+  const next = useCallback(() => setFlipped((value: number) => Math.min(leaves.length, value + 1)), []);
+  const previous = useCallback(() => setFlipped((value: number) => Math.max(0, value - 1)), []);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

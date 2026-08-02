@@ -11,18 +11,14 @@ export const metadata: Metadata = {
 
 export default function NewsletterPage() {
   return (
-    <main>
+    <main className="luxury-page">
       <Header />
-      <PageHero
-        kicker="Private correspondence"
-        title="The Salon, delivered deliberately."
-        deck="Receive research releases, reading notes, interactive-guide excerpts, and occasional invitations."
-      />
+      <PageHero kicker="Private correspondence" title="The Salon, delivered deliberately." deck="Receive research releases, reading notes, interactive-guide excerpts, and occasional invitations." />
       <section className="content-section">
         <div className="shell narrow-shell signup-panel">
-          <p className="kicker">Join the list</p>
+          <p className="eyebrow">Join the list</p>
           <h2>One address. Clear consent. Easy departure.</h2>
-          <p>In connected mode, this form creates a Resend contact and adds it to the configured newsletter segment. Broadcasts are then written and sent from the Resend dashboard.</p>
+          <p>Your address is stored in the existing Mailchimp audience. New subscribers receive Jade’s current branded welcome email through Resend.</p>
           <NewsletterForm />
         </div>
       </section>

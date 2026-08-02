@@ -1,27 +1,24 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
-        <div>
-          <strong className="footer-name">Jade Doiaz</strong>
-          <p>Sexual health education for thoughtful adults.</p>
-        </div>
-        <div className="footer-links">
+        <div className="footer-brand"><Logo /><p>Scholarship. Empowerment. Intimacy.</p></div>
+        <div className="footer-contact">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <Link href="/library">Research library</Link>
-          <Link href="/sources">Source index</Link>
-          <Link href="/book">Interactive book</Link>
-          <Link href="/membership">Membership</Link>
-          <Link href="/newsletter">Newsletter</Link>
+          <p>For inquiries, collaborations, and educational partnerships.</p>
+          <div className="footer-links inline-links">
+            <Link href="/blog">Blog</Link><Link href="/library">Library</Link><Link href="/advertise">Ad space</Link>
+          </div>
         </div>
-        <div className="footer-legal">
-          <p>Educational content only. Not medical diagnosis, treatment, or emergency care.</p>
-          <p>© {new Date().getFullYear()} Jade Doiaz.</p>
-          <Link href="/test-mode" className="test-mode-link">Integration status</Link>
-        </div>
+        <blockquote>“The purpose of knowledge is not power over others, but power over ignorance.”<cite>— Jade Doiaz</cite></blockquote>
+      </div>
+      <div className="shell footer-bottom">
+        <span>© {new Date().getFullYear()} JadeDoiaz.com. All rights reserved.</span>
+        <div><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link><Link href="/disclaimer">Disclaimer</Link><Link href="/test-mode">Test Mode</Link></div>
       </div>
     </footer>
   );

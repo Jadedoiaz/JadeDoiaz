@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   form.set("mode", "subscription");
   form.set("line_items[0][price]", priceId);
   form.set("line_items[0][quantity]", "1");
-  form.set("success_url", `${origin}/membership?checkout=success`);
+  form.set("success_url", `${origin}/membership?checkout=success&session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${origin}/membership?checkout=cancelled`);
   form.set("allow_promotion_codes", "true");
   form.set("billing_address_collection", "auto");

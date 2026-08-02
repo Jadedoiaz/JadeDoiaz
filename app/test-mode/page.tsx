@@ -5,77 +5,22 @@ import { Header } from "@/components/Header";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = { title: "Test Mode Status", robots: { index: false, follow: false } };
-
-function connected(value: string | undefined) {
-  return Boolean(value && !value.includes("replace_me") && !value.includes("replace-me"));
-}
+const connected = (value: string | undefined) => Boolean(value && !value.includes("replace_me") && !value.includes("replace-me"));
 
 export default function TestModePage() {
-  const stripeReady = connected(process.env.STRIPE_SECRET_KEY) && connected(process.env.STRIPE_VIBE_PRICE_ID ?? process.env.NEXT_PUBLIC_STRIPE_VIBE_PRICE_ID);
-  const resendReady = connected(process.env.RESEND_API_KEY) && connected(process.env.RESEND_SEGMENT_ID);
+  const stripeReady = connected(process.env.STRIPE_SECRET_KEY) && connected(process.env.STRIPE_VIBE_PRICE_ID) && connected(process.env.STRIPE_WEBHOOK_SECRET);
+  const newsletterReady = connected(process.env.MAILCHIMP_API_KEY) && connected(process.env.MAILCHIMP_AUDIENCE_ID) && connected(process.env.RESEND_API_KEY);
   const integrations = [
-    {
-      name: "Frontend routes",
-      status: "Ready",
-      tone: "ready",
-      detail: "Landing page, membership, library, thesis pages, source index, Salon, classifieds preview, newsletter, sign-in preview, and digital book."
-    },
-    {
-      name: "Stripe test billing",
-      status: stripeReady ? "Connected" : "Credentials pending",
-      tone: stripeReady ? "ready" : "pending",
-      detail: "The checkout route is implemented. It requires a Stripe sandbox/test secret key and the $9.55 recurring Price ID."
-    },
-    {
-      name: "Supabase members",
-      status: "App wiring pending",
-      tone: "pending",
-      detail: "The SQL schema is included, but sign-up, sign-in, sessions, profile storage, entitlements, credits, tokens, photos, and classifieds still need Supabase application code."
-    },
-    {
-      name: "Sanity research CMS",
-      status: "App wiring pending",
-      tone: "pending",
-      detail: "The thesis and citation schemas are included. The test library currently uses local sample data until a Sanity project, Studio, client queries, and Portable Text renderer are added."
-    },
-    {
-      name: "Resend newsletter",
-      status: resendReady ? "Connected" : "Credentials pending",
-      tone: resendReady ? "ready" : "pending",
-      detail: "The subscriber route is implemented. It requires a Resend API key, Segment ID, and verified sending domain before broadcasts are sent."
-    }
+    ["Luxury frontend", "Ready", "Homepage, blog, library, membership, interactive book, newsletter, classifieds, and ad proposal pages use the new black, ivory, and gold design system."],
+    ["Stripe test billing", stripeReady ? "Connected" : "Credentials pending", "Checkout and signed webhook routes are included. The webhook grants no entitlements until member authentication and database records are connected."],
+    ["Mailchimp + Resend", newsletterReady ? "Connected" : "Credentials pending", "Mailchimp remains the subscriber source of truth. Resend sends the existing welcome message to new subscribers."],
+    ["Ad proposal delivery", connected(process.env.RESEND_API_KEY) ? "Connected" : "Credentials pending", "The vendor proposal form sends reviewed submissions to hello@jadedoiaz.com through Resend."],
+    ["Supabase member accounts", "Next phase", "Sign-up, sign-in, profile photos, Vibe entitlements, credits, tokens, and authenticated classifieds still require Supabase application wiring."],
+    ["Sanity publishing", "Next phase", "The blog and library use local structured content until Sanity Studio and production queries are connected."]
   ];
 
   return (
-    <main>
-      <Header />
-      <PageHero
-        kicker="Deployment test mode"
-        title="See what is visual and what is connected."
-        deck="A Vercel Preview URL lets you test the full interface immediately. External services become functional one at a time as their environment variables are added."
-        actions={<Link href="/" className="button">Open the homepage</Link>}
-      />
-      <section className="content-section">
-        <div className="shell status-grid">
-          {integrations.map((integration) => (
-            <article className="status-card" key={integration.name}>
-              <span className={integration.tone === "ready" ? "status-ready" : "status-pending"}>{integration.status}</span>
-              <h2>{integration.name}</h2>
-              <p>{integration.detail}</p>
-            </article>
-          ))}
-        </div>
-        <div className="shell test-instructions">
-          <h2>How to view it now</h2>
-          <ol>
-            <li>Push this project to a non-production GitHub branch.</li>
-            <li>Open the unique Vercel Preview Deployment URL created for that branch.</li>
-            <li>Use the routes above even while Stripe, Supabase, Sanity, and Resend remain pending.</li>
-            <li>Turn off Vercel Comments mode when you want to click the site normally.</li>
-          </ol>
-        </div>
-      </section>
-      <Footer />
-    </main>
+    <main className="luxury-page"><Header /><PageHero kicker="Deployment test mode" title="Visual, connected, and pending." deck="Use this page to separate the completed interface from external services that still require production wiring." actions={<Link href="/" className="button">Open homepage</Link>} />
+      <section className="content-section"><div className="shell status-grid">{integrations.map(([name,status,detail]) => <article className="status-card" key={name}><span className={status === "Connected" || status === "Ready" ? "status-ready" : "status-pending"}>{status}</span><h2>{name}</h2><p>{detail}</p></article>)}</div></section><Footer /></main>
   );
 }

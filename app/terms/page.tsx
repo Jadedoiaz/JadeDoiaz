@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { PageHero } from "@/components/PageHero";
+export const metadata: Metadata = { title: "Terms of Use" };
+export default function TermsPage(){return <main className="luxury-page"><Header/><PageHero kicker="Legal" title="Terms of Use" deck="Educational access, respectful participation, billing, and acceptable-use expectations."/><section className="content-section"><div className="shell narrow-shell article-copy"><h2>Educational purpose</h2><p>Content is provided for adult education and commentary. It is not individualized medical, mental-health, legal, or emergency advice.</p><h2>Membership</h2><p>Paid access renews monthly until canceled. Stripe processes billing and provides payment records. Access may be suspended for fraud, abuse, harassment, exploitation, or material violations of community standards.</p><h2>Intellectual property</h2><p>Articles, guides, visual design, and educational resources may not be republished, resold, scraped, or distributed without permission.</p><p>This preview must be reviewed by qualified counsel before public launch.</p></div></section><Footer/></main>}

@@ -1,276 +1,162 @@
 import Link from "next/link";
 import { BookPreview } from "@/components/BookPreview";
-import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { GoldFlourish } from "@/components/GoldFlourish";
+import { Header } from "@/components/Header";
+import { LuxuryIcon } from "@/components/LuxuryIcon";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { theses } from "@/lib/content";
+import { blogPosts } from "@/lib/blog";
+import { sources, theses } from "@/lib/content";
 import { site } from "@/lib/site";
+
+const salonCards = [
+  { icon: "book" as const, title: "Consent Is a Clinical Conversation", body: "Exploring consent beyond checkboxes—through communication, ethics, and agency.", href: "/blog/consent-is-a-clinical-conversation" },
+  { icon: "brain" as const, title: "Power Exchange & Mental Health", body: "What responsible scholarship reveals about dynamics, safety, and psychological wellbeing.", href: "/blog/power-exchange-and-mental-health" },
+  { icon: "heart" as const, title: "Attachment Styles in Intimacy", body: "How relational patterns shape adult desire, boundaries, and repair.", href: "/blog/attachment-styles-are-not-destiny" },
+  { icon: "search" as const, title: "The Science of Sexual Confidence", body: "Evidence-informed approaches to self-trust, embodiment, and communication.", href: "/blog/the-science-of-sexual-confidence" }
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${site.url}/#jade-doiaz`,
-      name: "Jade Doiaz",
-      url: site.url,
-      email: `mailto:${site.email}`,
-      jobTitle: "Sexual Health Educator",
-      knowsAbout: ["Healthy intimacy", "Consent", "Relationship communication", "Sexual wellness"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      description: site.description,
-      publisher: { "@id": `${site.url}/#jade-doiaz` }
-    },
-    {
-      "@type": "Organization",
-      "@id": `${site.url}/#organization`,
-      name: "Jade Doiaz Education",
-      url: site.url,
-      email: site.email,
-      founder: { "@id": `${site.url}/#jade-doiaz` }
-    }
+    { "@type": "Person", "@id": `${site.url}/#jade-doiaz`, name: "Jade Doiaz", url: site.url, email: `mailto:${site.email}`, jobTitle: "Sexual Health Educator" },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, description: site.description, publisher: { "@id": `${site.url}/#jade-doiaz` } },
+    { "@type": "Organization", "@id": `${site.url}/#organization`, name: "Jade Doiaz Education", url: site.url, email: site.email, founder: { "@id": `${site.url}/#jade-doiaz` } }
   ]
 };
 
 export default function Home() {
+  const featuredPosts = blogPosts.slice(0, 3);
+
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+    <main className="luxury-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header />
 
-      <section className="hero section-dark">
-        <div className="hero-glow" />
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="kicker">Evidence-informed education for embodied lives</p>
-            <h1>
-              Intimacy deserves <em>better scholarship.</em>
-            </h1>
-            <p className="hero-deck">
-              Jade Doiaz brings lived authority, rigorous research, and candid language together to
-              make healthy intimacy more understandable, ethical, and deeply human.
-            </p>
+      <section className="luxury-hero" id="home">
+        <div className="bokeh bokeh-one" /><div className="bokeh bokeh-two" />
+        <div className="shell luxury-hero-grid">
+          <div className="luxury-hero-copy">
+            <p className="eyebrow">Evidence-informed education for embodied lives</p>
+            <h1>Scholarship<br />Made Readable</h1>
+            <div className="ornament-rule"><span /></div>
+            <p className="hero-deck">Bridging research and real life to cultivate healthy intimacy, empowerment, and informed decision-making.</p>
             <div className="hero-actions">
-              <Link href="#research" className="button">
-                Explore the research
-              </Link>
-              <Link href="/book" className="button button-ghost">
-                Open the interactive book
-              </Link>
-            </div>
-            <div className="trust-row" aria-label="Platform principles">
-              <span>APA-informed</span>
-              <span>Inclusive</span>
-              <span>Consent-centered</span>
-              <span>18+ education</span>
+              <Link className="button button-outline" href="/salon">Explore the Salon <span>→</span></Link>
+              <Link className="text-link" href="/blog">Read the latest essays</Link>
             </div>
           </div>
-          <div className="hero-art" aria-label="Decorative scholarly monogram">
-            <div className="orbital orbital-one" />
-            <div className="orbital orbital-two" />
-            <div className="hero-seal">
-              <span>J</span>
-              <small>Knowledge · Agency · Connection</small>
-            </div>
-            <div className="citation-card citation-card-a">
-              <small>Field note 03</small>
-              <strong>Agency</strong>
-              <p>The capacity to choose, communicate, revise, and leave.</p>
-            </div>
-            <Link href="/sources" className="citation-card citation-card-b citation-card-link">
-              <small>Research index</small>
-              <strong>Sources</strong>
-              <p>Open the reference library and follow the reading trail.</p>
-            </Link>
-          </div>
+          <aside className="credential-panel">
+            <div className="corner corner-tl"/><div className="corner corner-tr"/><div className="corner corner-bl"/><div className="corner corner-br"/>
+            <p className="credential-title">Former Dominatrix.<br />Sexual Health Educator.<br />Researcher. Author.</p>
+            <div className="ornament-rule centered-rule"><span /></div>
+            <p>Evidence-based guidance.<br />Embodied wisdom.<br />Human-first always.</p>
+            <div className="infinity-mark">∞</div>
+          </aside>
         </div>
+        <GoldFlourish />
       </section>
 
-      <section className="manifesto-section" id="about">
-        <div className="shell manifesto-grid">
-          <p className="section-number">01 / Philosophy</p>
-          <div>
-            <h2 className="display-quote">
-              Clinical does not have to mean cold. Sensual does not have to mean unstudied.
-            </h2>
-            <div className="two-column-copy">
-              <p>
-                This platform treats intimacy as a serious area of health, culture, ethics, and
-                communication. The work is direct without being reductive, elegant without becoming
-                evasive, and grounded in the dignity of adult learners.
-              </p>
-              <p>
-                Jade’s transition from professional Dominatrix to Sexual Health Educator informs a
-                rare perspective: one that understands boundaries, negotiation, power, and trust as
-                lived practices—not merely abstract terms.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="research-section" id="research">
+      <section className="salon-section" id="salon">
         <div className="shell">
-          <div className="section-heading">
-            <div>
-              <p className="kicker">The research salon</p>
-              <h2>Scholarship made readable.</h2>
-            </div>
-            <Link href="/library" className="text-link">
-              View the complete library →
-            </Link>
-          </div>
-          <div className="thesis-grid">
-            {theses.map((thesis, index) => (
-              <Link className="thesis-card" href={`/library/${thesis.slug}`} key={thesis.title}>
-                <div className="thesis-meta">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{thesis.read}</span>
-                </div>
-                <p className="thesis-category">{thesis.category}</p>
-                <h3>{thesis.title}</h3>
-                <p>{thesis.abstract}</p>
-                <div className="citation-line">
-                  <span>Includes APA 7 references</span>
-                  <span aria-hidden="true">↗</span>
-                </div>
+          <header className="ornate-heading">
+            <p className="eyebrow">Featured</p>
+            <h2><span />Research Salon<span /></h2>
+            <p>Live discussions and deep dives into the science, culture, and ethics of intimacy.</p>
+          </header>
+          <div className="salon-card-grid">
+            {salonCards.map((card) => (
+              <Link className="salon-card" href={card.href} key={card.title}>
+                <LuxuryIcon name={card.icon} />
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+                <span className="card-link">Read more →</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="book-section">
-        <div className="shell book-grid">
-          <div className="book-copy">
-            <p className="kicker">Digital interactive book</p>
-            <h2>A guide you can move through—not merely scroll past.</h2>
-            <p>
-              Specialized educational guides become tactile digital objects, with animated page
-              turns, chapter progress, citations, bookmarks, audio-ready annotations, and member-only
-              expansions.
-            </p>
-            <ul className="feature-list">
-              <li>Physical page-flip animation with reduced-motion support</li>
-              <li>Keyboard, touch, and button navigation</li>
-              <li>Structured chapters ready for CMS content</li>
-            </ul>
-            <Link href="/book" className="button">
-              Experience the simulator
-            </Link>
-          </div>
-          <BookPreview />
-        </div>
-      </section>
-
-      <section className="membership-section" id="membership">
-        <div className="shell">
-          <div className="section-heading centered-heading">
-            <div>
-              <p className="kicker">Membership</p>
-              <h2>Choose how deeply you want to study.</h2>
-              <p className="heading-deck">
-                Begin with selected public essays or unlock the full library, guides, profile tools,
-                and member experiences.
-              </p>
-            </div>
-          </div>
-          <div className="tier-grid">
-            <article className="tier-card">
-              <p className="tier-label">Free</p>
-              <div className="price-row"><strong>$0</strong><span>/ month</span></div>
-              <p>A thoughtful introduction to Jade’s work.</p>
-              <ul>
-                <li>Selected public theses</li>
-                <li>Newsletter and new-release notices</li>
-                <li>Limited interactive-guide previews</li>
-                <li>Basic member profile</li>
-              </ul>
-              <Link className="button button-ghost-dark" href="/sign-up">Create free account</Link>
-            </article>
-            <article className="tier-card featured-tier">
-              <div className="recommended">Recommended</div>
-              <p className="tier-label">Vibe</p>
-              <div className="price-row"><strong>$9.55</strong><span>/ month</span></div>
-              <p>The complete educational membership.</p>
-              <ul>
-                <li>Full premium thesis library</li>
-                <li>Complete interactive books and guides</li>
-                <li>Up to 20 profile photos</li>
-                <li>Credits, tokens, and member rewards</li>
-                <li>Member classifieds access</li>
-              </ul>
-              <Link className="button" href="/membership#join">Join Vibe</Link>
-              <small>Secure recurring billing powered by Stripe.</small>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="classifieds-section" id="classifieds">
-        <div className="shell classifieds-grid">
-          <div>
-            <p className="kicker">Curated classifieds</p>
-            <h2>Thoughtful connections, opportunities, and services.</h2>
-          </div>
-          <div className="classified-stack">
-            {[
-              ["EDUCATION", "Seeking guest facilitator for a consent workshop"],
-              ["COMMUNITY", "Atlanta discussion salon: relational communication"],
-              ["PROFESSIONAL", "Trauma-informed designer available for wellness brands"]
-            ].map(([tag, title]) => (
-              <article key={title} className="classified-item">
-                <span>{tag}</span>
-                <h3>{title}</h3>
-                <Link href="/classifieds" className="classified-open" aria-label={`Open ${title}`}>↗</Link>
+      <section className="home-split-section">
+        <div className="shell home-split-grid">
+          <div className="home-panel membership-home-panel">
+            <header className="ornate-heading compact-heading">
+              <p className="eyebrow">Join the community</p>
+              <h2><span />Membership<span /></h2>
+            </header>
+            <div className="home-tier-grid">
+              <article className="home-tier-card">
+                <p className="tier-label">Free Tier</p>
+                <div className="price-row"><strong>$0</strong><span>/month</span></div>
+                <ul><li>Selected public articles</li><li>Monthly newsletter</li><li>Event updates</li><li>Community preview</li></ul>
+                <Link href="/sign-up" className="button button-outline full-button">Join Free</Link>
               </article>
-            ))}
-            <p className="safety-note">
-              Listings are moderated, reportable, and governed by a strict adult-safety and
-              anti-exploitation policy.
-            </p>
+              <article className="home-tier-card featured-home-tier">
+                <div className="most-popular">Most Popular</div>
+                <p className="tier-label">Vibe Tier</p>
+                <div className="price-row"><strong>$9.55</strong><span>/month</span></div>
+                <ul><li>All Free Tier benefits</li><li>Premium research library</li><li>Complete digital books</li><li>Classifieds and profile tools</li></ul>
+                <Link href="/membership#join" className="button full-button">Join Vibe Tier</Link>
+              </article>
+            </div>
+            <p className="microcopy">Cancel anytime. No long-term contract.</p>
+          </div>
+
+          <div className="home-panel book-home-panel">
+            <header className="ornate-heading compact-heading"><p className="eyebrow">Featured</p><h2><span />Digital Interactive Book<span /></h2></header>
+            <div className="book-feature-grid">
+              <BookPreview />
+              <div className="book-feature-copy">
+                <h3>The Intelligent Dominant</h3>
+                <p>An interactive educational guide blending scholarship, real-world frameworks, and reflective exercises for ethical, embodied leadership and intimacy.</p>
+                <ul className="icon-list"><li>Interactive exercises and reflections</li><li>Citations and further reading</li><li>Downloadable resources</li><li>Member-only expansions</li></ul>
+                <Link className="button button-outline" href="/book">Explore the Book <span>→</span></Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="newsletter-section">
-        <div className="shell newsletter-grid">
+      <section className="editorial-section">
+        <div className="shell editorial-grid">
           <div>
-            <p className="kicker">Private correspondence</p>
-            <h2>Notes on intimacy, culture, and embodied intelligence.</h2>
+            <header className="ornate-heading left-heading"><p className="eyebrow">From the blog</p><h2>Essays & Field Notes</h2><p>Readable commentary where scholarship meets lived experience.</p></header>
+            <div className="blog-preview-list">
+              {featuredPosts.map((post) => (
+                <Link href={`/blog/${post.slug}`} className="blog-preview" key={post.slug}>
+                  <span>{post.eyebrow}</span><h3>{post.title}</h3><p>{post.excerpt}</p><small>{post.read} · Read article →</small>
+                </Link>
+              ))}
+            </div>
+            <Link className="button button-outline" href="/blog">Visit the Blog <span>→</span></Link>
           </div>
-          <div>
-            <p>
-              Receive new thesis releases, salon letters, guide excerpts, and invitations. No
-              sensationalism. No shame. Unsubscribe at any time.
-            </p>
-            <NewsletterForm />
-          </div>
+          <aside className="advertise-teaser">
+            <p className="eyebrow">Aligned partnerships</p>
+            <LuxuryIcon name="spark" />
+            <h2>Advertise with intention.</h2>
+            <p>Propose a scholarly, wellness, publishing, hospitality, or cultural partnership for consideration across the site and newsletter.</p>
+            <ul><li>Editorially reviewed proposals</li><li>Clear placement and disclosure</li><li>No exploitative or misleading offers</li></ul>
+            <Link className="button" href="/advertise">Submit an Ad Space Proposal</Link>
+          </aside>
         </div>
       </section>
 
-      <section className="ad-section">
-        <div className="shell ad-card">
-          <div>
-            <p className="kicker">Aligned partnerships</p>
-            <h2>Offer an ad placement.</h2>
-            <p>
-              Ethical educators, wellness brands, publishers, clinicians, and event producers may
-              propose placements for review. Every offer is assessed for audience fit and evidence
-              quality.
-            </p>
+      <section className="lower-split-section">
+        <div className="shell lower-split-grid">
+          <div className="library-summary">
+            <header className="ornate-heading compact-heading"><p className="eyebrow">Library & sources</p><h2>Scholarly. Cited. Curated.</h2><p>Access academic theses, evidence-informed articles, and APA-formatted sources.</p></header>
+            <div className="stats-row">
+              <div><LuxuryIcon name="cap" /><strong>{sources.length}+</strong><span>Starter sources</span></div>
+              <div><LuxuryIcon name="book" /><strong>{theses.length}+</strong><span>Structured theses</span></div>
+              <div><LuxuryIcon name="quote" /><strong>APA 7</strong><span>Reference format</span></div>
+            </div>
+            <Link href="/library" className="button button-outline">Browse the Library <span>→</span></Link>
           </div>
-          <a className="button button-light" href={`mailto:${site.email}?subject=Ad%20Space%20Offer`}>
-            Submit an ad-space offer
-          </a>
+          <div className="newsletter-home">
+            <header className="ornate-heading compact-heading"><p className="eyebrow">Stay informed</p><h2><span />Newsletter<span /></h2><p>Evidence-informed insights, new research, and exclusive correspondence—delivered deliberately.</p></header>
+            <NewsletterForm compact />
+            <p className="privacy-note"><LuxuryIcon name="shield" /> We respect your privacy. Unsubscribe at any time.</p>
+          </div>
         </div>
       </section>
 

@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { PageHero } from "@/components/PageHero";
+export const metadata: Metadata = { title: "Educational Disclaimer" };
+export default function DisclaimerPage(){return <main className="luxury-page"><Header/><PageHero kicker="Educational notice" title="Read with discernment." deck="JadeDoiaz.com provides scholarly education for adults, not diagnosis, treatment, crisis intervention, or individualized professional care."/><section className="content-section"><div className="shell narrow-shell article-copy"><h2>Not medical or therapeutic care</h2><p>Nothing on this site creates a clinician–patient, therapist–client, attorney–client, or other professional relationship. Seek an appropriately licensed professional for individualized guidance.</p><h2>Research changes</h2><p>Educational conclusions reflect the sources and context available at publication. Scholarship may evolve, and individual circumstances vary.</p><h2>Emergencies</h2><p>This platform is not designed for emergencies or imminent safety concerns. Contact local emergency services or an appropriate crisis resource in your location.</p></div></section><Footer/></main>}

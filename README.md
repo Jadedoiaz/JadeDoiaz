@@ -1,111 +1,60 @@
-# JADEDOIAZ.COM — Connected Preview Starter
+# JADEDOIAZ.COM — Luxury Black & Gold Build
 
-A premium Next.js membership-platform preview for Jade Doiaz’s scholarly sexual-health education brand.
+A Next.js App Router project redesigned to match the approved JadeDoiaz.com mockup: premium black, warm ivory, fine gold framing, soft bokeh, elegant serif typography, editorial cards, and restrained ornamental motion.
 
-## What can be tested immediately
+## Included
 
-After a successful Vercel deployment, open the generated Preview URL and test:
+- Mockup-matched responsive homepage
+- Research Salon cards with working article links
+- Blog index and individual essay pages
+- Research library, APA source index, and thesis pages
+- Free and Vibe membership pages
+- Stripe test Checkout route
+- Signed Stripe webhook route
+- Digital interactive page-flip book
+- Mailchimp newsletter storage
+- Existing Resend welcome email
+- Ad Space Proposal page and Resend delivery route
+- Classifieds preview
+- Privacy, terms, and educational disclaimer previews
+- SEO metadata, JSON-LD, and sitemap
 
-- `/` — landing page
-- `/membership` — full tier comparison and Stripe test-checkout button
-- `/library` — clickable thesis library
-- `/library/consent-as-relational-practice` — public sample thesis
-- `/library/vocabulary-of-desire` — Vibe-gated sample structure
-- `/sources` — clickable APA-style source index
-- `/salon` — Research Salon and newsletter entry point
-- `/newsletter` — dedicated newsletter page
-- `/classifieds` — moderated-listings preview
-- `/sign-in` and `/sign-up` — honest authentication previews
-- `/book` — interactive page-flip simulator
-- `/test-mode` — integration-status dashboard
+## Existing Vercel variables used
 
-## Vercel preview mode
+```text
+MAILCHIMP_API_KEY
+MAILCHIMP_AUDIENCE_ID
+RESEND_API_KEY
+STRIPE_SECRET_KEY
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+STRIPE_VIBE_PRICE_ID
+STRIPE_WEBHOOK_SECRET
+NEXT_PUBLIC_SITE_URL
+```
 
-Push to a non-production GitHub branch. Vercel creates a unique Preview Deployment URL for that commit.
-
-If clicking anywhere opens a white comment box, Vercel Comments mode is active. Open the Vercel Toolbar and turn off Comment mode, or press `c` to toggle the comment placement cursor.
+The ad proposal form uses the existing `RESEND_API_KEY` and sends proposals to `hello@jadedoiaz.com`.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 Open `http://localhost:3000`.
 
-## Vercel settings
+## Vercel
 
-- Framework Preset: `Next.js`
-- Build Command: framework default (`next build`)
-- Output Directory: override disabled / blank
-- Root Directory: folder containing `package.json`
-- Install Command: default
+- Framework preset: Next.js
+- Root directory: repository root
+- Build command: default (`next build`)
+- Output directory: blank / automatic
+- Install command: default
 
-Do not set the Output Directory to `public`.
+After environment-variable changes, redeploy. Use Stripe test keys and the Stripe test Price ID until the complete member-account system is ready.
 
-## Connections
+## Important next phase
 
-### Stripe test membership
+Stripe can collect a test subscription now, and the webhook verifies Stripe signatures. Actual Vibe entitlement, sign-up, sign-in, profile photos, credits, tokens, and authenticated classifieds still require Supabase Auth and database application wiring.
 
-The `/api/stripe/checkout` route is implemented.
-
-Add these Vercel environment variables for Preview:
-
-```text
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_VIBE_PRICE_ID=price_...
-```
-
-Create the Price in Stripe as a recurring monthly price for **$9.55**. Keep the account in a sandbox/test environment until checkout, renewals, cancellations, failed payments, and webhooks are validated.
-
-The next billing step is implementing the signed Stripe webhook so completed subscriptions update Supabase membership entitlements.
-
-### Resend newsletter
-
-The `/api/newsletter` route is implemented and records explicit form consent.
-
-Add:
-
-```text
-RESEND_API_KEY=re_...
-RESEND_SEGMENT_ID=...
-```
-
-Add and verify a sending domain in Resend before sending newsletter broadcasts from the Jade Doiaz domain. Without the API key, the form clearly states that the test address was not saved.
-
-### Supabase membership backend
-
-`supabase/schema.sql` includes starter tables, Row Level Security, the 20-photo cap, credits/tokens ledger, memberships, classifieds, ads, and audit records.
-
-Still required in application code:
-
-- Supabase Auth and secure session cookies
-- free-profile creation after sign-up
-- member photo upload/storage/moderation
-- Stripe webhook entitlement updates
-- library route protection
-- account and billing portal pages
-- credits/tokens server actions
-- classified submission and moderation flows
-
-### Sanity research library
-
-The test build now uses local sample content so every library link works immediately. Sanity schema examples are included under `sanity/schemaTypes`.
-
-Still required:
-
-- create/connect a Sanity project
-- embed or separately deploy Sanity Studio
-- configure a Sanity client
-- query thesis and citation records
-- render Portable Text
-- replace the local sample data in `lib/content.ts`
-- generate the public source count from actual citation documents
-
-The previous decorative claim of “124 sources” has been removed until 124 verified source records actually exist.
-
-## Validation
-
-All TypeScript and TSX source files were transpiled through the TypeScript parser without syntax errors. A complete dependency installation and `next build` could not be run in this environment because its internal npm mirror does not contain the required public packages.
+The blog and library currently use structured local content. Sanity schemas remain included for the CMS migration.

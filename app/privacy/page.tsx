@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { PageHero } from "@/components/PageHero";
+export const metadata: Metadata = { title: "Privacy Policy" };
+export default function PrivacyPage(){return <main className="luxury-page"><Header/><PageHero kicker="Legal" title="Privacy Policy" deck="A plain-language preview of how correspondence, membership, payment, and proposal information will be handled."/><section className="content-section"><div className="shell narrow-shell article-copy"><h2>Information collected</h2><p>The site may collect account details, newsletter consent, payment identifiers supplied by Stripe, profile content, and information submitted through contact or advertising forms.</p><h2>Service providers</h2><p>Mailchimp stores newsletter subscribers, Resend delivers transactional correspondence, Stripe processes membership payments, and future member records may be stored in Supabase. Each provider operates under its own privacy terms.</p><h2>Your choices</h2><p>You may unsubscribe from correspondence, request account deletion after member accounts are activated, and contact hello@jadedoiaz.com with privacy questions.</p><p>This preview must be reviewed by qualified counsel before public launch.</p></div></section><Footer/></main>}

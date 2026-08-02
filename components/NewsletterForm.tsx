@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-export function NewsletterForm() {
+export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -12,7 +12,7 @@ export function NewsletterForm() {
     const data = new FormData(form);
     const email = data.get("email");
     const firstName = data.get("firstName");
-    const consent = data.get("consent") === "on";
+    const consent = compact ? true : data.get("consent") === "on";
 
     setSubmitting(true);
     setStatus("Submitting…");
@@ -34,32 +34,12 @@ export function NewsletterForm() {
   }
 
   return (
-    <form className="newsletter-form" onSubmit={submit}>
-      <label className="sr-only" htmlFor="newsletter-name">First name</label>
-      <input
-        id="newsletter-name"
-        name="firstName"
-        type="text"
-        autoComplete="given-name"
-        placeholder="First name"
-        maxLength={80}
-      />
-      <label className="sr-only" htmlFor="newsletter-email">Email address</label>
-      <input
-        id="newsletter-email"
-        name="email"
-        type="email"
-        autoComplete="email"
-        placeholder="you@example.com"
-        required
-      />
-      <button className="button" type="submit" disabled={submitting}>
-        {submitting ? "Joining…" : "Enter the Salon"}
-      </button>
-      <label className="consent-check">
-        <input name="consent" type="checkbox" required />
-        <span>I agree to receive the Jade Doiaz newsletter and can unsubscribe at any time.</span>
-      </label>
+    <form className={compact ? "newsletter-form newsletter-form-compact" : "newsletter-form"} onSubmit={submit}>
+      {!compact && <><label htmlFor="newsletter-name">First name</label><input id="newsletter-name" name="firstName" type="text" autoComplete="given-name" placeholder="First name" maxLength={80} /></>}
+      <label className={compact ? "sr-only" : undefined} htmlFor={compact ? "newsletter-email-home" : "newsletter-email"}>Email address</label>
+      <input id={compact ? "newsletter-email-home" : "newsletter-email"} name="email" type="email" autoComplete="email" placeholder="Enter your email address" required />
+      <button className="button" type="submit" disabled={submitting}>{submitting ? "Joining…" : "Subscribe"}</button>
+      {!compact && <label className="consent-check"><input name="consent" type="checkbox" required /><span>I agree to receive the Jade Doiaz newsletter and can unsubscribe at any time.</span></label>}
       <p className="form-status" aria-live="polite">{status}</p>
     </form>
   );

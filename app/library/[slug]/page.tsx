@@ -20,7 +20,8 @@ export default async function ThesisPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const thesis = getThesis(slug);
   if (!thesis) notFound();
-  const references = getSources(thesis.sourceIds);
+  const article = thesis!;
+  const references = getSources(article.sourceIds);
 
   return (
     <main className="article-page">
@@ -28,12 +29,12 @@ export default async function ThesisPage({ params }: { params: Promise<{ slug: s
       <header className="article-hero section-dark">
         <div className="shell article-hero-inner">
           <Link href="/library" className="text-link">← Research library</Link>
-          <p className="kicker">{thesis.category} · {thesis.read}</p>
-          <h1>{thesis.title}</h1>
-          <p className="article-abstract">{thesis.abstract}</p>
+          <p className="kicker">{article.category} · {article.read}</p>
+          <h1>{article.title}</h1>
+          <p className="article-abstract">{article.abstract}</p>
           <div className="article-access-row">
-            <span className={`access-badge ${thesis.access}`}>{thesis.access === "free" ? "Public thesis" : "Vibe sample"}</span>
-            {thesis.access === "vibe" ? <Link href="/membership#join">Unlock complete membership →</Link> : null}
+            <span className={`access-badge ${article.access}`}>{article.access === "free" ? "Public thesis" : "Vibe sample"}</span>
+            {article.access === "vibe" ? <Link href="/membership#join">Unlock complete membership →</Link> : null}
           </div>
         </div>
       </header>
@@ -46,14 +47,14 @@ export default async function ThesisPage({ params }: { params: Promise<{ slug: s
           <Link href="/sources">Full source index</Link>
         </aside>
         <div className="article-copy">
-          {thesis.sections.map((section) => (
+          {article.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
           ))}
 
-          {thesis.access === "vibe" ? (
+          {article.access === "vibe" ? (
             <div className="member-gate">
               <p className="kicker">Vibe continuation</p>
               <h2>The live article continues for members.</h2>
