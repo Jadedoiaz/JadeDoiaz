@@ -1,32 +1,10 @@
 import Link from "next/link";
 import { BookPreview } from "@/components/BookPreview";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { theses } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const theses = [
-  {
-    category: "Consent & Agency",
-    title: "Beyond Permission: Consent as an Ongoing Relational Practice",
-    abstract:
-      "A practical examination of consent as communication, context, mutuality, and the continuing freedom to revise an agreement.",
-    read: "12 min"
-  },
-  {
-    category: "Communication",
-    title: "The Vocabulary of Desire: Why Specific Language Builds Safety",
-    abstract:
-      "How precise, nonjudgmental language can reduce uncertainty and improve communication before, during, and after intimate experiences.",
-    read: "9 min"
-  },
-  {
-    category: "Relational Health",
-    title: "Ritual, Repair, and the Psychology of Reconnection",
-    abstract:
-      "A scholarly guide to rupture, emotional regulation, and the small repeatable practices that restore trust over time.",
-    read: "14 min"
-  }
-];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -107,11 +85,11 @@ export default function Home() {
               <strong>Agency</strong>
               <p>The capacity to choose, communicate, revise, and leave.</p>
             </div>
-            <div className="citation-card citation-card-b">
+            <Link href="/sources" className="citation-card citation-card-b citation-card-link">
               <small>Research index</small>
-              <strong>124</strong>
-              <p>Sources organized for further reading.</p>
-            </div>
+              <strong>Sources</strong>
+              <p>Open the reference library and follow the reading trail.</p>
+            </Link>
           </div>
         </div>
       </section>
@@ -146,13 +124,13 @@ export default function Home() {
               <p className="kicker">The research salon</p>
               <h2>Scholarship made readable.</h2>
             </div>
-            <Link href="#membership" className="text-link">
+            <Link href="/library" className="text-link">
               View the complete library →
             </Link>
           </div>
           <div className="thesis-grid">
             {theses.map((thesis, index) => (
-              <article className="thesis-card" key={thesis.title}>
+              <Link className="thesis-card" href={`/library/${thesis.slug}`} key={thesis.title}>
                 <div className="thesis-meta">
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <span>{thesis.read}</span>
@@ -164,7 +142,7 @@ export default function Home() {
                   <span>Includes APA 7 references</span>
                   <span aria-hidden="true">↗</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -216,7 +194,7 @@ export default function Home() {
                 <li>Limited interactive-guide previews</li>
                 <li>Basic member profile</li>
               </ul>
-              <button className="button button-ghost-dark" type="button">Create free account</button>
+              <Link className="button button-ghost-dark" href="/sign-up">Create free account</Link>
             </article>
             <article className="tier-card featured-tier">
               <div className="recommended">Recommended</div>
@@ -230,7 +208,7 @@ export default function Home() {
                 <li>Credits, tokens, and member rewards</li>
                 <li>Member classifieds access</li>
               </ul>
-              <button className="button" type="button">Join Vibe</button>
+              <Link className="button" href="/membership#join">Join Vibe</Link>
               <small>Secure recurring billing powered by Stripe.</small>
             </article>
           </div>
@@ -252,7 +230,7 @@ export default function Home() {
               <article key={title} className="classified-item">
                 <span>{tag}</span>
                 <h3>{title}</h3>
-                <button type="button" aria-label={`Open ${title}`}>↗</button>
+                <Link href="/classifieds" className="classified-open" aria-label={`Open ${title}`}>↗</Link>
               </article>
             ))}
             <p className="safety-note">
@@ -296,24 +274,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="shell footer-grid">
-          <div>
-            <strong className="footer-name">Jade Doiaz</strong>
-            <p>Sexual health education for thoughtful adults.</p>
-          </div>
-          <div className="footer-links">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <Link href="#research">Research</Link>
-            <Link href="/book">Interactive book</Link>
-            <Link href="#membership">Membership</Link>
-          </div>
-          <div className="footer-legal">
-            <p>Educational content only. Not medical diagnosis, treatment, or emergency care.</p>
-            <p>© {new Date().getFullYear()} Jade Doiaz.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

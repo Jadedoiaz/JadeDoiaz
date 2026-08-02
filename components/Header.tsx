@@ -2,18 +2,19 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 
 const links = [
-  ["Research", "#research"],
+  ["Library", "/library"],
   ["The Book", "/book"],
-  ["Membership", "#membership"],
-  ["Classifieds", "#classifieds"],
-  ["About", "#about"]
+  ["Membership", "/membership"],
+  ["Salon", "/salon"],
+  ["Classifieds", "/classifieds"],
+  ["About", "/#about"]
 ];
 
 export function Header() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href="/" className="logo-link">
+        <Link href="/" className="logo-link" aria-label="Jade Doiaz home">
           <Logo />
         </Link>
         <nav aria-label="Primary navigation" className="desktop-nav">
@@ -24,10 +25,10 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link href="#membership" className="text-link hide-mobile">
+          <Link href="/sign-in" className="text-link hide-mobile">
             Sign in
           </Link>
-          <Link href="#membership" className="button button-small">
+          <Link href="/membership#join" className="button button-small">
             Join Vibe
           </Link>
         </div>

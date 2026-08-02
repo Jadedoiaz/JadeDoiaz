@@ -3,19 +3,30 @@ import { NextResponse } from "next/server";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as {
+    email?: unknown;
+    firstName?: unknown;
+    consent?: unknown;
+  } | null;
+
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  const firstName = typeof body?.firstName === "string" ? body.firstName.trim().slice(0, 80) : "";
+  const consent = body?.consent === true;
 
   if (!emailPattern.test(email)) {
     return NextResponse.json({ message: "Enter a valid email address." }, { status: 400 });
   }
 
+  if (!consent) {
+    return NextResponse.json({ message: "Please confirm that you want to receive the newsletter." }, { status: 400 });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const segmentId = process.env.RESEND_SEGMENT_ID;
 
-  if (!apiKey) {
+  if (!apiKey || apiKey.includes("replace_me")) {
     return NextResponse.json({
-      message: "Preview accepted. Add RESEND_API_KEY to connect newsletter delivery."
+      message: "Preview only: the form works, but this address was not saved because Resend is not connected."
     });
   }
 
@@ -27,19 +38,20 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       email,
+      ...(firstName ? { first_name: firstName } : {}),
       unsubscribed: false,
-      ...(segmentId ? { segments: [{ id: segmentId }] } : {})
+      ...(segmentId && !segmentId.includes("replace_me") ? { segments: [{ id: segmentId }] } : {})
     }),
     cache: "no-store"
   });
 
-  // A duplicate contact is already subscribed, so present the same safe response.
   if (!response.ok && response.status !== 409) {
+    const error = (await response.json().catch(() => null)) as { message?: string } | null;
     return NextResponse.json(
-      { message: "Subscription could not be completed. Please try again." },
+      { message: error?.message ?? "Subscription could not be completed. Please try again." },
       { status: 502 }
     );
   }
 
-  return NextResponse.json({ message: "You’re on the list." });
+  return NextResponse.json({ message: "You’re on the Salon list." });
 }

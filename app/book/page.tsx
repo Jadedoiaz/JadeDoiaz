@@ -14,7 +14,7 @@ export default function BookPage() {
     <main className="book-page">
       <header className="book-page-header shell">
         <Link href="/" aria-label="Return home"><Logo /></Link>
-        <Link href="/" className="text-link">Return to the salon</Link>
+        <Link href="/salon" className="text-link">Return to the salon</Link>
       </header>
       <div className="shell">
         <InteractiveBook />
