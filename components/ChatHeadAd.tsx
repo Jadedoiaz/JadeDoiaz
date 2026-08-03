@@ -23,7 +23,7 @@ export function ChatHeadAd() {
 
   const srcDoc = useMemo(() => {
     const escapedUrl = SCRIPT_URL.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent}body{position:relative}</style></head><body><script defer src="${escapedUrl}"></script></body></html>`;
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent}body{position:relative}*{box-sizing:border-box}</style></head><body><script defer src="${escapedUrl}"></script></body></html>`;
   }, []);
 
   if (!isAllowedRoute(pathname) || dismissed) return null;
@@ -34,18 +34,23 @@ export function ChatHeadAd() {
   }
 
   return (
-    <aside className="chat-head-ad" aria-label="Sponsored content">
-      <div className="chat-head-ad-bar">
-        <span>Sponsored</span>
-        <button type="button" onClick={dismiss} aria-label="Close sponsored content">×</button>
+    <aside className="chat-head-ad" aria-label="Sponsored chat content">
+      <span className="chat-head-ad-label">Sponsored</span>
+      <div className="chat-head-ad-bubble">
+        <span className="chat-head-ad-fallback" aria-hidden="true">
+          <strong>18+</strong>
+          <small>Chat</small>
+        </span>
+        <iframe
+          className="chat-head-ad-frame"
+          title="Sponsored chat content"
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          allow="autoplay; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          srcDoc={srcDoc}
+        />
       </div>
-      <iframe
-        className="chat-head-ad-frame"
-        title="Sponsored chat content"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        referrerPolicy="strict-origin-when-cross-origin"
-        srcDoc={srcDoc}
-      />
+      <button className="chat-head-ad-close" type="button" onClick={dismiss} aria-label="Close sponsored content">×</button>
     </aside>
   );
 }
