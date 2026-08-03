@@ -62,7 +62,7 @@ export default function Home() {
           <header className="ornate-heading">
             <p className="eyebrow">Featured</p>
             <h2><span />Research Salon<span /></h2>
-            <p>Live discussions and deep dives into the science, culture, and ethics of intimacy.</p>
+            <p>Essays and deep dives into the science, culture, and ethics of intimacy.</p>
           </header>
           <div className="salon-card-grid">
             {salonCards.map((card) => (
@@ -88,29 +88,29 @@ export default function Home() {
               <article className="home-tier-card">
                 <p className="tier-label">Free Tier</p>
                 <div className="price-row"><strong>$0</strong><span>/month</span></div>
-                <ul><li>Selected public articles</li><li>Monthly newsletter</li><li>Event updates</li><li>Community preview</li></ul>
+                <ul><li>Selected public articles</li><li>Monthly newsletter</li><li>Publication updates</li><li>Community preview</li></ul>
                 <Link href="/sign-up" className="button button-outline full-button">Join Free</Link>
               </article>
               <article className="home-tier-card featured-home-tier">
                 <div className="most-popular">Most Popular</div>
                 <p className="tier-label">Vibe Tier</p>
                 <div className="price-row"><strong>$9.55</strong><span>/month</span></div>
-                <ul><li>All Free Tier benefits</li><li>Premium research library</li><li>Complete digital books</li><li>Classifieds and profile tools</li></ul>
+                <ul><li>All Free Tier benefits</li><li>Premium research library</li><li>Interactive educational guide</li><li>Classifieds and profile tools</li></ul>
                 <Link href="/join-vibe" className="button full-button">Join Vibe Tier</Link>
               </article>
             </div>
-            <p className="microcopy">Cancel anytime. No long-term contract.</p>
+            <p className="microcopy">Stripe checkout is currently in test mode. Test cards create no real charge.</p>
           </div>
 
           <div className="home-panel book-home-panel">
-            <header className="ornate-heading compact-heading"><p className="eyebrow">Featured</p><h2><span />Digital Interactive Book<span /></h2></header>
+            <header className="ornate-heading compact-heading"><p className="eyebrow">Featured</p><h2><span />Interactive Educational Guide<span /></h2></header>
             <div className="book-feature-grid">
               <BookPreview />
               <div className="book-feature-copy">
-                <h3>The Intelligent Dominant</h3>
-                <p>An interactive educational guide blending scholarship, real-world frameworks, and reflective exercises for ethical, embodied leadership and intimacy.</p>
-                <ul className="icon-list"><li>Interactive exercises and reflections</li><li>Citations and further reading</li><li>Downloadable resources</li><li>Member-only expansions</li></ul>
-                <Link className="button button-outline" href="/book">Explore the Book <span>→</span></Link>
+                <h3>The Architecture of Intimacy</h3>
+                <p>An interactive guide to agency, consent, boundaries, responsiveness, repair, and the agreements that make closeness possible.</p>
+                <ul className="icon-list"><li>Page-turning interactive format</li><li>Reflection prompts and practical language</li><li>Research-informed principles</li><li>Accessible on desktop and mobile</li></ul>
+                <Link className="button button-outline" href="/book">Explore the Guide <span>→</span></Link>
               </div>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function Home() {
             <p className="eyebrow">Aligned partnerships</p>
             <LuxuryIcon name="spark" />
             <h2>Advertise with intention.</h2>
-            <p>Propose a scholarly, wellness, publishing, hospitality, or cultural partnership for consideration across the site and newsletter.</p>
+            <p>Propose a scholarly, wellness, publishing, hospitality, cultural, design, or adult-oriented partnership for consideration across the site and newsletter.</p>
             <ul><li>Editorially reviewed proposals</li><li>Clear placement and disclosure</li><li>No exploitative or misleading offers</li></ul>
             <Link className="button" href="/advertise">Submit an Ad Space Proposal</Link>
           </aside>
@@ -144,10 +144,10 @@ export default function Home() {
       <section className="lower-split-section">
         <div className="shell lower-split-grid">
           <div className="library-summary">
-            <header className="ornate-heading compact-heading"><p className="eyebrow">Library & sources</p><h2>Scholarly. Cited. Curated.</h2><p>Access academic theses, evidence-informed articles, and APA-formatted sources.</p></header>
+            <header className="ornate-heading compact-heading"><p className="eyebrow">Library & sources</p><h2>Scholarly. Cited. Curated.</h2><p>Access research entries, evidence-informed articles, and APA-formatted sources.</p></header>
             <div className="stats-row">
-              <div><LuxuryIcon name="cap" /><strong>{sources.length}+</strong><span>Starter sources</span></div>
-              <div><LuxuryIcon name="book" /><strong>{theses.length}+</strong><span>Structured theses</span></div>
+              <div><LuxuryIcon name="cap" /><strong>{sources.length}+</strong><span>Published sources</span></div>
+              <div><LuxuryIcon name="book" /><strong>{theses.length}+</strong><span>Research entries</span></div>
               <div><LuxuryIcon name="quote" /><strong>APA 7</strong><span>Reference format</span></div>
             </div>
             <Link href="/library" className="button button-outline">Browse the Library <span>→</span></Link>
