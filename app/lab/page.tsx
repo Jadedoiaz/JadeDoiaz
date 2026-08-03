@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const purchaseErrors: Record<string, string> = {
   missing_session: "Stripe returned without a checkout session ID, so the wallet purchase could not be verified.",
   stripe_unavailable: "Stripe checkout is temporarily unavailable for wallet verification.",
-  wallet_sync_unavailable: "Stripe confirmed the test checkout, but the wallet balance could not update automatically.",
+  wallet_sync_unavailable: "Stripe confirmed the checkout, but the wallet balance could not update automatically.",
   verification_failed: "The wallet purchase could not be verified. No balance change was applied."
 };
 
@@ -95,7 +95,7 @@ export default async function LabPage({
       <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Sort signals, build repair pathways, map boundaries, test judgment, earn Credits, and spend Tokens across an expanding collection of evidence-informed games." actions={<><a className="button" href="#lab-arcade">Play visual games</a><a className="button button-ghost" href="#classic-challenge">Take the classic challenge</a></>} />
 
       {params.purchase === "success" ? <div className="shell notice success-notice wallet-purchase-notice"><strong>Wallet updated.</strong><span>{addedCredits > 0 ? ` +${addedCredits} Credits.` : ""}{addedTokens > 0 ? ` +${addedTokens} Tokens.` : ""}</span><span> New balance: {creditBalance} Credits and {tokenBalance} Tokens.</span></div> : null}
-      {params.purchase === "cancelled" ? <div className="shell notice">Wallet-pack checkout was cancelled. No charge was made.</div> : null}
+      {params.purchase === "cancelled" ? <div className="shell notice">Wallet-pack checkout was cancelled.</div> : null}
       {params.purchase === "error" ? <div className="shell notice error-notice">{purchaseErrors[params.reason ?? ""] ?? purchaseErrors.verification_failed}</div> : null}
 
       <section className="wallet-balance-section" aria-label="Current Intimacy Lab wallet"><div className="shell wallet-balance-card"><div><p className="eyebrow">Current wallet</p><h2>Your available balance</h2></div><div className="wallet-balance-values"><span><strong>{creditBalance}</strong><small>Credits</small></span><span><strong>{tokenBalance}</strong><small>Tokens</small></span></div></div></section>
@@ -104,7 +104,7 @@ export default async function LabPage({
 
       <section className="content-section lab-anchor-section" id="classic-challenge"><div className="shell lab-intro-grid"><aside className="lab-rules"><p className="eyebrow">Classic scenario challenge</p><h2>Read the moment.</h2><ol><li>Each classic challenge round costs 1 Token.</li><li>Scholar hints cost 3 Credits.</li><li>Completing a round earns Credits based on your score.</li><li>Arcade games above use visual sorting and sequencing instead.</li></ol><p>The Lab is educational and reflective—not diagnostic, therapeutic, or a substitute for professional care.</p></aside><div className="challenge-shell"><ChallengeGame title={publicChallenge.title} deck={publicChallenge.deck} questions={publicChallenge.questions} initialWallet={{ credits: creditBalance, tokens: tokenBalance }} /></div></div></section>
 
-      <section className="content-section lab-anchor-section" id="wallet-store"><div className="shell"><div className="section-heading"><div><p className="eyebrow">Optional wallet packs</p><h2>Refill the Lab wallet.</h2><p>Wallet packs are optional one-time additions and do not alter Vibe membership. Stripe remains in test mode, so these checkouts use test cards and create no real charge.</p></div></div><WalletStore /></div></section>
+      <section className="content-section lab-anchor-section" id="wallet-store"><div className="shell"><div className="section-heading"><div><p className="eyebrow">Optional wallet packs</p><h2>Refill the Lab wallet.</h2><p>Wallet packs are optional one-time additions and do not alter Vibe membership.</p></div></div><WalletStore /></div></section>
       <Footer />
     </main>
   );
