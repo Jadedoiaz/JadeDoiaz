@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./platform.css";
 import "./repair.css";
+import "./checkout-fix.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600", "700"], display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "600", "700"], display: "swap" });
