@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   form.set("line_items[0][price_data][unit_amount]", String(pack.priceCents));
   form.set("line_items[0][price_data][product_data][name]", `Jade Doiaz ${pack.name}`);
   form.set("line_items[0][price_data][product_data][description]", pack.description);
-  form.set("success_url", `${origin}/lab?purchase=success`);
+  form.set("success_url", `${origin}/api/stripe/store/complete?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${origin}/lab?purchase=cancelled`);
   form.set("client_reference_id", userData.user.id);
   form.set("metadata[kind]", "wallet_pack");
