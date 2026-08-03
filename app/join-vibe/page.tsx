@@ -32,7 +32,7 @@ export default async function JoinVibePage({
         title="Join once. Enter fully."
         deck="Create your secure member account, then continue directly to Stripe checkout for $9.55 per month."
       />
-      <section className="content-section">
+      <section className="content-section vibe-checkout-section">
         <div className="shell narrow-shell">
           {user ? (
             <VibeCheckoutRedirect />
