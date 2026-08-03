@@ -9,7 +9,8 @@ export async function POST(request: Request) {
   if (!userData.user) return NextResponse.json({ message: "Please sign in or create a free account before upgrading." }, { status: 401 });
 
   const secretKey = process.env.STRIPE_SECRET_KEY;
-  const priceId = process.env.STRIPE_VIBE_PRICE_ID ?? process.env.NEXT_PUBLIC_STRIPE_VIBE_PRICE_ID;
+  const configuredPriceId = (process.env.STRIPE_VIBE_PRICE_ID ?? process.env.NEXT_PUBLIC_STRIPE_VIBE_PRICE_ID ?? "").trim();
+  const priceId = /^(price|plan)_[A-Za-z0-9]+$/.test(configuredPriceId) ? configuredPriceId : null;
   if (!secretKey) return NextResponse.json({ message: "Secure billing is not configured yet." }, { status: 503 });
 
   const { data: membership } = await supabase.from("memberships").select("stripe_customer_id").eq("profile_id", userData.user.id).single();
@@ -37,7 +38,15 @@ export async function POST(request: Request) {
   if (membership?.stripe_customer_id) form.set("customer", membership.stripe_customer_id);
   else if (userData.user.email) form.set("customer_email", userData.user.email);
 
-  const stripeResponse = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString(), cache: "no-store" });
+  const stripeResponse = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secretKey}`,
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: form.toString(),
+    cache: "no-store"
+  });
   const session = await stripeResponse.json() as { url?: string; error?: { message?: string } };
   if (!stripeResponse.ok || !session.url) return NextResponse.json({ message: session.error?.message ?? "Stripe Checkout could not be created." }, { status: 502 });
   return NextResponse.json({ url: session.url });
