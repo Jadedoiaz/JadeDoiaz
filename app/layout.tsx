@@ -22,4 +22,11 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" }
 };
 export const viewport: Viewport = { colorScheme: "dark", themeColor: "#090908", width: "device-width", initialScale: 1 };
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) { return <html lang="en" className={`${display.variable} ${sans.variable}`}><body>{children}</body></html>; }
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <head><style>{`vercel-live-feedback { display: none !important; }`}</style></head>
+      <body>{children}</body>
+    </html>
+  );
+}
