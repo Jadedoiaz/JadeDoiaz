@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { createClient } from "@/lib/supabase/server";
+import { PhotoManager } from "./PhotoManager";
+import { updateProfile } from "./actions";
+
+export const metadata: Metadata = { title: "Member Account", robots: { index: false, follow: false } };
+
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
+  const { message } = await searchParams;
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) redirect("/sign-in?message=Sign+in+to+open+your+account");
+  const user = userData.user;
+  const [{ data: profile }, { data: membership }, { data: wallet }, { data: photos }, { data: listings }] = await Promise.all([
+    supabase.from("profiles").select("display_name,bio,role,created_at").eq("id", user.id).single(),
+    supabase.from("memberships").select("tier,stripe_status,current_period_end,cancel_at_period_end").eq("profile_id", user.id).single(),
+    supabase.from("wallets").select("credit_balance,token_balance").eq("profile_id", user.id).single(),
+    supabase.from("profile_photos").select("id,storage_path,alt_text,moderation_status").eq("profile_id", user.id).order("created_at"),
+    supabase.from("classifieds").select("id,title,moderation_status,created_at").eq("owner_id", user.id).order("created_at", { ascending: false }).limit(5)
+  ]);
+  return <main className="luxury-page"><Header /><header className="account-hero"><div className="shell"><p className="eyebrow">Member dashboard</p><h1>Welcome, {profile?.display_name ?? "member"}.</h1><p>{user.email}</p></div></header><section className="content-section"><div className="shell account-grid">{message && <p className="notice account-message">{message}</p>}<section className="account-panel membership-status"><p className="eyebrow">Membership</p><h2>{membership?.tier ?? "FREE"}</h2><p>Status: {membership?.stripe_status ?? "inactive"}</p>{membership?.current_period_end && <p>Current period ends {new Date(membership.current_period_end).toLocaleDateString()}</p>}{membership?.tier === "FREE" ? <Link className="button" href="/membership#join">Upgrade to Vibe</Link> : <Link className="button button-outline" href="/api/stripe/portal">Manage billing</Link>}</section><section className="account-panel wallet-panel"><p className="eyebrow">Engagement wallet</p><div className="wallet-values"><div><strong>{wallet?.credit_balance ?? 0}</strong><span>Credits</span></div><div><strong>{wallet?.token_balance ?? 0}</strong><span>Tokens</span></div></div><p>Credits and tokens are awarded through eligible participation and member activities.</p></section><form className="account-panel profile-form" action={updateProfile}><p className="eyebrow">Profile</p><h2>Your details</h2><label>Display name<input name="displayName" defaultValue={profile?.display_name ?? ""} minLength={2} maxLength={80} required /></label><label>Bio<textarea name="bio" defaultValue={profile?.bio ?? ""} maxLength={800} rows={6} /></label><button className="button" type="submit">Save profile</button></form><PhotoManager userId={user.id} initialPhotos={photos ?? []} /><section className="account-panel account-listings"><div className="account-panel-head"><div><p className="eyebrow">Classifieds</p><h2>Your listings</h2></div><Link href="/classifieds/new" className="button button-small">New listing</Link></div>{listings?.length ? listings.map((listing) => <article key={listing.id}><strong>{listing.title}</strong><span>{listing.moderation_status}</span></article>) : <p>No listings submitted yet.</p>}</section><section className="account-panel"><p className="eyebrow">Security</p><h2>Sign out</h2><form action="/auth/signout" method="post"><button className="button button-outline" type="submit">Sign out securely</button></form></section></div></section><Footer /></main>;
+}

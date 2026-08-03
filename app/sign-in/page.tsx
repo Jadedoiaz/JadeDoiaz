@@ -3,28 +3,15 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageHero } from "@/components/PageHero";
+import { sendMagicLink, signIn } from "./actions";
 
 export const metadata: Metadata = { title: "Sign In" };
 
-export default function SignInPage() {
-  return (
-    <main>
-      <Header />
-      <PageHero
-        kicker="Member account"
-        title="Return to your library."
-        deck="This test page shows where member authentication will live. It becomes functional after Supabase Auth and session middleware are connected."
-      />
-      <section className="content-section">
-        <div className="shell auth-card">
-          <label>Email address<input type="email" placeholder="you@example.com" disabled /></label>
-          <label>Password<input type="password" placeholder="••••••••" disabled /></label>
-          <button className="button" type="button" disabled>Sign in — connection pending</button>
-          <p>Authentication is intentionally disabled in this preview so the interface does not imply that an account was created when no database is connected.</p>
-          <Link href="/sign-up" className="text-link">Need an account? View free registration →</Link>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+export default async function SignInPage({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
+  const { message } = await searchParams;
+  return <main><Header /><PageHero kicker="Member account" title="Return to your library." deck="Sign in to manage your profile, membership, saved materials, credits, photos, and classifieds." />
+    <section className="content-section"><div className="shell auth-grid">
+      <form className="auth-card" action={signIn}><p className="eyebrow">Password access</p><h2>Sign in</h2>{message && <p className="form-message" role="status">{message}</p>}<label>Email address<input name="email" type="email" autoComplete="email" required /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label><button className="button" type="submit">Sign in securely</button><Link href="/sign-up" className="text-link">Need an account? Join free →</Link></form>
+      <form className="auth-card auth-secondary" action={sendMagicLink}><p className="eyebrow">Passwordless</p><h2>Email me a magic link</h2><p>Use a one-time secure link instead of entering your password.</p><label>Email address<input name="email" type="email" autoComplete="email" required /></label><button className="button button-outline" type="submit">Send sign-in link</button></form>
+    </div></section><Footer /></main>;
 }

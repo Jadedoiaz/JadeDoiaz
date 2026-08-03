@@ -1,51 +1,48 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
+type StripeObject = Record<string, unknown> & { id?: string; customer?: string; subscription?: string; status?: string; metadata?: Record<string, string>; client_reference_id?: string; current_period_end?: number; cancel_at_period_end?: boolean; items?: { data?: Array<{ price?: { id?: string } }> } };
 
-function verifyStripeSignature(payload: string, signatureHeader: string, secret: string) {
-  const parts = signatureHeader.split(",").map((part) => part.trim());
+function verify(payload: string, header: string, secret: string) {
+  const parts = header.split(",").map((part) => part.trim());
   const timestamp = parts.find((part) => part.startsWith("t="))?.slice(2);
   const signatures = parts.filter((part) => part.startsWith("v1=")).map((part) => part.slice(3));
-  if (!timestamp || signatures.length === 0) return false;
-  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
-  if (!Number.isFinite(age) || age > 300) return false;
+  if (!timestamp || !signatures.length || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
   const expected = createHmac("sha256", secret).update(`${timestamp}.${payload}`, "utf8").digest("hex");
-  return signatures.some((candidate) => {
-    if (!/^[a-f0-9]{64}$/i.test(candidate)) return false;
-    return timingSafeEqual(Buffer.from(candidate, "hex"), Buffer.from(expected, "hex"));
-  });
+  return signatures.some((candidate) => /^[a-f0-9]{64}$/i.test(candidate) && timingSafeEqual(Buffer.from(candidate, "hex"), Buffer.from(expected, "hex")));
 }
-
+async function fetchSubscription(id: string) {
+  const response = await fetch(`https://api.stripe.com/v1/subscriptions/${id}`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }, cache: "no-store" });
+  if (!response.ok) throw new Error("Unable to retrieve Stripe subscription.");
+  return response.json() as Promise<StripeObject>;
+}
+function activeTier(status?: string) { return status && ["active", "trialing", "past_due"].includes(status) ? "VIBE" : "FREE"; }
+async function persist(subscription: StripeObject, fallbackProfileId?: string, eventId?: string) {
+  const profileId = subscription.metadata?.profile_id ?? fallbackProfileId;
+  if (!profileId) throw new Error("Stripe event is missing profile_id metadata.");
+  const admin = createAdminClient();
+  const status = subscription.status ?? "inactive";
+  const payload = { tier: activeTier(status), stripe_customer_id: typeof subscription.customer === "string" ? subscription.customer : null, stripe_subscription_id: subscription.id ?? null, stripe_price_id: subscription.items?.data?.[0]?.price?.id ?? null, stripe_status: status, current_period_end: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null, cancel_at_period_end: Boolean(subscription.cancel_at_period_end) };
+  const { error } = await admin.from("memberships").update(payload).eq("profile_id", profileId);
+  if (error) throw error;
+  await admin.from("audit_logs").insert({ action: "stripe_membership_sync", entity_type: "membership", entity_id: profileId, metadata: { event_id: eventId, status, subscription_id: subscription.id } });
+}
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return NextResponse.json({ message: "Webhook secret is not configured." }, { status: 503 });
-
   const payload = await request.text();
-  const signature = request.headers.get("stripe-signature") ?? "";
-  if (!verifyStripeSignature(payload, signature, secret)) {
-    return NextResponse.json({ message: "Invalid Stripe signature." }, { status: 400 });
+  if (!verify(payload, request.headers.get("stripe-signature") ?? "", secret)) return NextResponse.json({ message: "Invalid Stripe signature." }, { status: 400 });
+  try {
+    const event = JSON.parse(payload) as { id: string; type: string; data: { object: StripeObject } };
+    const object = event.data.object;
+    if (event.type === "checkout.session.completed" && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), object.metadata?.profile_id ?? object.client_reference_id, event.id);
+    else if (["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"].includes(event.type)) await persist(object, undefined, event.id);
+    else if (["invoice.paid", "invoice.payment_failed"].includes(event.type) && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), undefined, event.id);
+    return NextResponse.json({ received: true });
+  } catch (error) {
+    console.error("Stripe webhook processing failed", error);
+    return NextResponse.json({ message: error instanceof Error ? error.message : "Webhook processing failed." }, { status: 500 });
   }
-
-  const event = JSON.parse(payload) as { id: string; type: string; data?: { object?: Record<string, unknown> } };
-  const object = event.data?.object ?? {};
-
-  // A verified 200 response prevents Stripe retries. When Supabase Auth is connected,
-  // include profile_id in Checkout metadata and persist entitlement changes here.
-  if ([
-    "checkout.session.completed",
-    "customer.subscription.created",
-    "customer.subscription.updated",
-    "customer.subscription.deleted",
-    "invoice.paid",
-    "invoice.payment_failed"
-  ].includes(event.type)) {
-    console.info("Verified Stripe membership event", {
-      eventId: event.id,
-      type: event.type,
-      objectId: typeof object.id === "string" ? object.id : undefined
-    });
-  }
-
-  return NextResponse.json({ received: true });
 }

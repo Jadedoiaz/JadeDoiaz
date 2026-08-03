@@ -3,48 +3,12 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageHero } from "@/components/PageHero";
+import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = {
-  title: "Classifieds",
-  description: "A moderated member space for adult educational, professional, and community listings."
-};
+export const metadata: Metadata = { title: "Classifieds", description: "Moderated community listings for events, education, resources, and professional services." };
 
-const listings = [
-  ["Education", "Seeking guest facilitator for a consent workshop", "A moderated example listing for an adult education program."],
-  ["Community", "Atlanta discussion salon: relational communication", "A sample community listing showing location, purpose, and member-only details."],
-  ["Professional", "Trauma-informed designer available for wellness brands", "A sample professional-services listing pending profile and moderation connections."]
-];
-
-export default function ClassifiedsPage() {
-  return (
-    <main>
-      <Header />
-      <PageHero
-        kicker="Curated classifieds"
-        title="Connection with standards."
-        deck="Listings will be member-submitted, identity-aware, reportable, and reviewed under a strict adult-safety and anti-exploitation policy."
-        actions={<Link href="/membership" className="button">See member access</Link>}
-      />
-      <section className="content-section">
-        <div className="shell listing-page-grid">
-          <aside className="listing-policy">
-            <p className="kicker">Test-mode policy</p>
-            <h2>Examples only</h2>
-            <p>No public submission form is active yet. Supabase authentication, moderation queues, reporting, expiration dates, and audit logs must be connected before real listings are accepted.</p>
-          </aside>
-          <div className="listing-cards">
-            {listings.map(([category, title, description]) => (
-              <article className="listing-card" key={title}>
-                <p>{category}</p>
-                <h2>{title}</h2>
-                <p>{description}</p>
-                <span>Member details unavailable in preview</span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+export default async function ClassifiedsPage() {
+  let listings: Array<{ id: string; title: string; body: string; category: string; city: string | null; region: string | null; published_at: string | null }> = [];
+  try { const supabase = await createClient(); const { data } = await supabase.from("classifieds").select("id,title,body,category,city,region,published_at").eq("moderation_status", "APPROVED").order("published_at", { ascending: false }); listings = data ?? []; } catch {}
+  return <main><Header /><PageHero kicker="Community board" title="Classifieds, carefully moderated." deck="A member-focused directory for educational events, books, resources, and aligned professional services. Every listing is reviewed before appearing publicly." actions={<Link className="button" href="/classifieds/new">Submit a listing</Link>} /><section className="content-section"><div className="shell classifieds-grid">{listings.length ? listings.map((listing) => <article className="classified-card" key={listing.id}><p className="eyebrow">{listing.category}</p><h2>{listing.title}</h2><p>{listing.body}</p><span>{[listing.city, listing.region].filter(Boolean).join(", ") || "Online / location provided by vendor"}</span></article>) : <div className="empty-state"><p className="eyebrow">Opening collection</p><h2>No approved listings yet.</h2><p>The board is ready. Member submissions will appear here after moderation.</p><Link className="button button-outline" href="/classifieds/new">Submit the first listing</Link></div>}</div></section><Footer /></main>;
 }
