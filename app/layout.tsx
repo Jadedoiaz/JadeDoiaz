@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { ChatHeadAd } from "@/components/ChatHeadAd";
 import { ConfirmationRecovery } from "@/components/ConfirmationRecovery";
 import { VibeLinkRepair } from "@/components/VibeLinkRepair";
 import { site } from "@/lib/site";
@@ -14,7 +13,6 @@ import "./wallet-fix.css";
 import "./lab-arcade.css";
 import "./member-experience.css";
 import "./lab-progress.css";
-import "./chat-head-ad.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600", "700"], display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "600", "700"], display: "swap" });
@@ -36,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head><style>{`vercel-live-feedback { display: none !important; }`}</style></head>
-      <body><Suspense fallback={null}><ConfirmationRecovery /></Suspense><VibeLinkRepair /><ChatHeadAd />{children}</body>
+      <body><Suspense fallback={null}><ConfirmationRecovery /></Suspense><VibeLinkRepair />{children}</body>
     </html>
   );
 }
