@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -38,7 +39,7 @@ async function fetchSubscription(id: string, secretKey: string) {
     cache: "no-store"
   });
   const subscription = await response.json() as StripeSubscription & { error?: { message?: string } };
-  if (!response.ok) throw new Error(subscription.error?.message ?? "Unable to verify the Stripe subscription.");
+  if (!response.ok) throw new Error(subscription.error?.message ?? "Unable to verify the subscription.");
   return subscription;
 }
 
@@ -56,10 +57,11 @@ export async function GET(request: Request) {
     return NextResponse.redirect(signIn);
   }
 
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) return accountRedirect(request, "Stripe billing is unavailable for membership verification.");
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) return accountRedirect(request, "Secure billing is temporarily unavailable.");
+  const secretKey = stripeCredentials.secretKey;
   if (!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY)) {
-    return accountRedirect(request, "Payment was received, but the membership service credential is not configured.");
+    return accountRedirect(request, "Payment was received, but membership activation is temporarily unavailable.");
   }
 
   try {
@@ -68,19 +70,19 @@ export async function GET(request: Request) {
       { headers: { Authorization: `Bearer ${secretKey}` }, cache: "no-store" }
     );
     const session = await sessionResponse.json() as StripeSession;
-    if (!sessionResponse.ok) throw new Error(session.error?.message ?? "Stripe Checkout could not be verified.");
+    if (!sessionResponse.ok) throw new Error(session.error?.message ?? "Checkout could not be verified.");
 
     const profileId = session.metadata?.profile_id ?? session.client_reference_id;
     if (profileId !== user.id) throw new Error("This checkout does not belong to the signed-in account.");
     if (session.mode !== "subscription" || session.status !== "complete") throw new Error("The subscription checkout is not complete.");
-    if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) throw new Error("Stripe has not confirmed payment yet.");
+    if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) throw new Error("Payment has not been confirmed yet.");
 
     const subscription = typeof session.subscription === "string"
       ? await fetchSubscription(session.subscription, secretKey)
       : session.subscription;
-    if (!subscription?.id) throw new Error("Stripe did not return a subscription.");
+    if (!subscription?.id) throw new Error("The billing service did not return a subscription.");
     if (subscription.metadata?.profile_id && subscription.metadata.profile_id !== user.id) {
-      throw new Error("The Stripe subscription metadata does not match this account.");
+      throw new Error("The subscription does not match this account.");
     }
 
     const status = subscription.status ?? "inactive";
@@ -105,7 +107,7 @@ export async function GET(request: Request) {
       metadata: { checkout_session_id: session.id, subscription_id: subscription.id, status }
     });
 
-    return accountRedirect(request, tier === "VIBE" ? "Vibe membership activated successfully." : `Stripe confirmed the subscription with status: ${status}.`);
+    return accountRedirect(request, tier === "VIBE" ? "Vibe membership activated successfully." : `The subscription was confirmed with status: ${status}.`);
   } catch (error) {
     console.error("Stripe checkout completion failed", error);
     return accountRedirect(request, error instanceof Error ? error.message : "Membership activation could not be completed.");
