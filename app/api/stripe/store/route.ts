@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 import { getWalletPack } from "@/lib/walletPacks";
 
@@ -10,8 +11,12 @@ export async function POST(request: Request) {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return NextResponse.json({ message: "Sign in before purchasing a wallet pack." }, { status: 401 });
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) return NextResponse.json({ message: "Secure wallet purchases are not configured yet." }, { status: 503 });
+
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) {
+    return NextResponse.json({ message: "Secure wallet purchases are temporarily unavailable." }, { status: 503 });
+  }
+  const secretKey = stripeCredentials.secretKey;
 
   const { data: membership } = await supabase.from("memberships").select("stripe_customer_id").eq("profile_id", userData.user.id).single();
   const origin = new URL(request.url).origin;
