@@ -23,7 +23,7 @@ export const sources: SourceRecord[] = [
     type: "report",
     topic: "Sexual health",
     apa: "World Health Organization. (2006). Defining sexual health: Report of a technical consultation on sexual health, 28–31 January 2002, Geneva.",
-    href: "https://www.who.int/publications/i/item/defining-sexual-health"
+    href: "https://www.who.int/publications/m/item/defining-sexual-health"
   },
   {
     id: "who-2010",
@@ -37,47 +37,49 @@ export const sources: SourceRecord[] = [
     type: "report",
     topic: "Sexuality education",
     apa: "United Nations Educational, Scientific and Cultural Organization. (2018). International technical guidance on sexuality education: An evidence-informed approach (Rev. ed.).",
-    href: "https://unesdoc.unesco.org/ark:/48223/pf0000260770"
+    href: "https://www.unesco.org/en/articles/international-technical-guidance-sexuality-education-evidence-informed-approach"
   },
   {
     id: "muehlenhard-2016",
     type: "journal",
     topic: "Consent",
     apa: "Muehlenhard, C. L., Humphreys, T. P., Jozkowski, K. N., & Peterson, Z. D. (2016). The complexities of sexual consent among college students: A conceptual and empirical review. The Journal of Sex Research, 53(4–5), 457–487.",
-    href: "https://doi.org/10.1080/00224499.2016.1146651"
+    href: "https://pubmed.ncbi.nlm.nih.gov/27044475/"
   },
   {
     id: "beres-2014",
     type: "journal",
     topic: "Consent communication",
     apa: "Beres, M. A. (2014). Rethinking the concept of consent for anti-sexual violence activism and education. Feminism & Psychology, 24(3), 373–389.",
-    href: "https://doi.org/10.1177/0959353514539652"
+    href: "https://journals.sagepub.com/doi/10.1177/0959353514539652"
   },
   {
     id: "hickman-1999",
     type: "journal",
     topic: "Consent communication",
     apa: "Hickman, S. E., & Muehlenhard, C. L. (1999). ‘By the semi-mystical appearance of a condom’: How young women and men communicate sexual consent in heterosexual situations. The Journal of Sex Research, 36(3), 258–272.",
-    href: "https://doi.org/10.1080/00224499909551996"
+    href: "https://www.tandfonline.com/doi/abs/10.1080/00224499909551996"
   },
   {
     id: "gottman-1999",
     type: "book",
     topic: "Relationship repair",
-    apa: "Gottman, J. M., & Silver, N. (1999). The seven principles for making marriage work. Crown.",
+    apa: "Gottman, J. M., & Silver, N. (2015). The seven principles for making marriage work (Rev. ed.). Harmony Books.",
+    href: "https://www.gottman.com/product/the-seven-principles-for-making-marriage-work/"
   },
   {
     id: "overall-2015",
     type: "journal",
     topic: "Relationship communication",
     apa: "Overall, N. C., & McNulty, J. K. (2017). What type of communication during conflict is beneficial for intimate relationships? Current Opinion in Psychology, 13, 1–5.",
-    href: "https://doi.org/10.1016/j.copsyc.2016.03.002"
+    href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5181851/"
   },
   {
     id: "reis-2004",
     type: "book",
     topic: "Responsiveness and intimacy",
     apa: "Reis, H. T., & Shaver, P. (1988). Intimacy as an interpersonal process. In S. Duck (Ed.), Handbook of personal relationships: Theory, research and interventions (pp. 367–389). Wiley.",
+    href: "https://books.google.com/books/about/Handbook_of_Personal_Relationships.html?id=-yfvAAAAIAAJ"
   }
 ];
 
