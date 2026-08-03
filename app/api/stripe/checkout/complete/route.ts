@@ -58,10 +58,10 @@ export async function GET(request: Request) {
   }
 
   const stripeCredentials = getStripeSecretKey();
-  if (!stripeCredentials.ok) return accountRedirect(request, "Secure billing is temporarily unavailable.");
+  if (!stripeCredentials.ok) return accountRedirect(request, "Membership checkout could not be verified.");
   const secretKey = stripeCredentials.secretKey;
   if (!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY)) {
-    return accountRedirect(request, "Payment was received, but membership activation is temporarily unavailable.");
+    return accountRedirect(request, "Payment was received, but membership activation could not be completed.");
   }
 
   try {
@@ -75,14 +75,14 @@ export async function GET(request: Request) {
     const profileId = session.metadata?.profile_id ?? session.client_reference_id;
     if (profileId !== user.id) throw new Error("This checkout does not belong to the signed-in account.");
     if (session.mode !== "subscription" || session.status !== "complete") throw new Error("The subscription checkout is not complete.");
-    if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) throw new Error("Payment has not been confirmed yet.");
+    if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) throw new Error("Stripe has not confirmed payment yet.");
 
     const subscription = typeof session.subscription === "string"
       ? await fetchSubscription(session.subscription, secretKey)
       : session.subscription;
-    if (!subscription?.id) throw new Error("The billing service did not return a subscription.");
+    if (!subscription?.id) throw new Error("Stripe did not return a subscription.");
     if (subscription.metadata?.profile_id && subscription.metadata.profile_id !== user.id) {
-      throw new Error("The subscription does not match this account.");
+      throw new Error("The Stripe subscription metadata does not match this account.");
     }
 
     const status = subscription.status ?? "inactive";
@@ -107,7 +107,7 @@ export async function GET(request: Request) {
       metadata: { checkout_session_id: session.id, subscription_id: subscription.id, status }
     });
 
-    return accountRedirect(request, tier === "VIBE" ? "Vibe membership activated successfully." : `The subscription was confirmed with status: ${status}.`);
+    return accountRedirect(request, tier === "VIBE" ? "Vibe membership activated successfully." : `Stripe confirmed the subscription with status: ${status}.`);
   } catch (error) {
     console.error("Stripe checkout completion failed", error);
     return accountRedirect(request, error instanceof Error ? error.message : "Membership activation could not be completed.");
