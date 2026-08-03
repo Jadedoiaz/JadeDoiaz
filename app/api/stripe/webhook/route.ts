@@ -55,12 +55,10 @@ async function applyWalletPack(object: StripeObject, eventId: string) {
 }
 export async function POST(request: Request) {
   const stripeCredentials = getStripeSecretKey();
-  if (!stripeCredentials.ok) {
-    return NextResponse.json({ message: "Billing service is temporarily unavailable." }, { status: 503 });
-  }
+  if (!stripeCredentials.ok) return new NextResponse(null, { status: 503 });
   const secretKey = stripeCredentials.secretKey;
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!webhookSecret) return NextResponse.json({ message: "Billing service is temporarily unavailable." }, { status: 503 });
+  if (!webhookSecret) return new NextResponse(null, { status: 503 });
   const payload = await request.text();
   if (!verify(payload, request.headers.get("stripe-signature") ?? "", webhookSecret)) return NextResponse.json({ message: "Invalid billing signature." }, { status: 400 });
   try {
