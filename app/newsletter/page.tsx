@@ -6,7 +6,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Newsletter",
-  description: "Subscribe to Jade Doiaz’s Salon correspondence and new research notices."
+  description: "Subscribe to Jade Doiaz’s Research Salon correspondence and new publication notices."
 };
 
 export default function NewsletterPage() {
@@ -18,7 +18,7 @@ export default function NewsletterPage() {
         <div className="shell narrow-shell signup-panel">
           <p className="eyebrow">Join the list</p>
           <h2>One address. Clear consent. Easy departure.</h2>
-          <p>Your address is stored in the existing Mailchimp audience. New subscribers receive Jade’s current branded welcome email through Resend.</p>
+          <p>New subscribers receive a welcome note, followed by occasional correspondence when there is something worth reading. Every newsletter includes an unsubscribe option.</p>
           <NewsletterForm />
         </div>
       </section>
