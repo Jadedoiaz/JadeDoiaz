@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -9,10 +10,13 @@ export async function POST(request: Request) {
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return NextResponse.json({ message: "Please sign in or create a free account before upgrading." }, { status: 401 });
 
-  const secretKey = process.env.STRIPE_SECRET_KEY;
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) {
+    return NextResponse.json({ message: "Secure billing is temporarily unavailable." }, { status: 503 });
+  }
+  const secretKey = stripeCredentials.secretKey;
   const configuredPriceId = process.env.STRIPE_VIBE_PRICE_ID ?? process.env.NEXT_PUBLIC_STRIPE_VIBE_PRICE_ID;
   const priceId = configuredPriceId?.startsWith("price_") ? configuredPriceId : undefined;
-  if (!secretKey) return NextResponse.json({ message: "Secure billing is not configured yet." }, { status: 503 });
 
   const { data: membership } = await supabase
     .from("memberships")
