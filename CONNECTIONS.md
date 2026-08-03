@@ -1,41 +1,138 @@
-# Service Connections
+# Service Integrations
 
-## Connected by environment variables
+JadeDoiaz.com uses environment-scoped service credentials and server-side integrations. Secrets must never be committed to the repository or exposed through public pages, client bundles, or diagnostic endpoints.
 
-### Stripe test membership
+## Supabase
 
-- `STRIPE_SECRET_KEY`
-- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
-- `STRIPE_VIBE_PRICE_ID`
-- `STRIPE_WEBHOOK_SECRET`
+Supabase provides the member-data and authentication layer.
 
-Checkout route: `/api/stripe/checkout`
-Webhook route: `/api/stripe/webhook`
-Permanent endpoint: `https://jadedoiaz.com/api/stripe/webhook`
+### Responsibilities
 
-### Newsletter
+- Account registration, email confirmation, sign-in, sign-out, and password recovery
+- Member profiles and membership records
+- Credits, Tokens, rewards, challenge progress, and badge records
+- Classified submissions and moderation state
+- Private profile-media storage and access control
+- PostgreSQL persistence and row-level security
 
-Mailchimp is the subscriber source of truth:
+### Environment variables
 
-- `MAILCHIMP_API_KEY`
-- `MAILCHIMP_AUDIENCE_ID`
+```text
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+```
 
-Resend sends the branded welcome email:
+Administrative credentials are server-only. Standard member actions use the authenticated Supabase session and applicable row-level security policies.
 
-- `RESEND_API_KEY`
+## Sanity
 
-Newsletter route: `/api/newsletter`
+Sanity is the structured editorial source of truth.
 
-### Ad proposals
+### Managed content
 
-The form at `/advertise` sends reviewed proposals to `hello@jadedoiaz.com` using the same `RESEND_API_KEY`.
+- Blog essays and article metadata
+- Research Library entries
+- APA citation records
+- Categories and author records
+- Interactive-guide chapters and supporting content
 
-## Still pending
+### Environment variables
 
-### Supabase
+```text
+SANITY_PROJECT_ID
+SANITY_DATASET
+SANITY_API_TOKEN
+```
 
-Required for real member accounts, sessions, profile photos, subscription entitlements, rewards, and authenticated classifieds.
+Public pages read published content. Content-management credentials remain server-side or within the authorized Sanity Studio.
 
-### Sanity
+## Stripe
 
-Required for browser-based blog and thesis publishing. The current build uses local structured content so all routes are testable immediately.
+Stripe provides membership billing and one-time wallet purchases.
+
+### Responsibilities
+
+- Recurring Vibe membership checkout
+- One-time wallet-pack checkout
+- Customer billing-management access
+- Signed webhook processing
+- Checkout completion and membership reconciliation
+
+### Application routes
+
+```text
+/api/stripe/checkout
+/api/stripe/store
+/api/stripe/webhook
+```
+
+### Environment variables
+
+```text
+STRIPE_SECRET_KEY
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+STRIPE_VIBE_PRICE_ID
+STRIPE_WEBHOOK_SECRET
+```
+
+Stripe secrets and webhook verification remain server-side. Credential sets are isolated by deployment environment.
+
+## Mailchimp
+
+Mailchimp stores newsletter subscriber records and audience status.
+
+### Application route
+
+```text
+/api/newsletter
+```
+
+### Environment variables
+
+```text
+MAILCHIMP_API_KEY
+MAILCHIMP_AUDIENCE_ID
+```
+
+## Resend
+
+Resend delivers platform correspondence.
+
+### Responsibilities
+
+- Newsletter welcome messages
+- Contact-form delivery
+- Advertising-proposal delivery
+- Other approved transactional correspondence
+
+### Environment variables
+
+```text
+RESEND_API_KEY
+RESEND_SEGMENT_ID
+NEWSLETTER_FROM
+```
+
+Reviewed advertising proposals and platform correspondence are directed to `hello@jadedoiaz.com`.
+
+## Vercel
+
+Vercel builds and hosts the Next.js application and supplies environment-scoped configuration.
+
+### Deployment rules
+
+- `main` remains connected to the public landing experience.
+- `feature/live-platform-integration` contains the complete platform under active development.
+- Branch aliases are used for review without promoting work to `main`.
+- Promotion to `main` requires explicit review and authorization.
+- Environment-variable changes require a fresh deployment.
+
+## Integration safeguards
+
+- Service secrets remain server-side.
+- Public pages do not disclose internal credential modes or deployment diagnostics.
+- Account registration follows one consistent email-confirmation flow.
+- Private member files remain access-controlled and subject to moderation.
+- Stripe webhook events are signature-verified before application state is updated.
+- No feature branch is promoted to `main` without explicit authorization.
