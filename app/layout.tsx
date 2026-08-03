@@ -23,10 +23,9 @@ export const metadata: Metadata = {
   title: { default: "Jade Doiaz | Intimacy, Studied", template: "%s | Jade Doiaz" },
   description: site.description,
   keywords: [...site.keywords],
-  authors: [{ name: "Jade Doiaz", url: site.url }], creator: "Jade Doiaz", publisher: "Jade Doiaz",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", url: site.url, siteName: site.name, title: "Jade Doiaz | Intimacy, Studied", description: site.description, locale: "en_US" },
-  twitter: { card: "summary_large_image", title: "Jade Doiaz | Intimacy, Studied", description: site.description },
+  authors: [{ name: "Jade Doiaz", url: site.url }],
+  creator: "Jade Doiaz",
+  publisher: "Jade Doiaz",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" }
 };
