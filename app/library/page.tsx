@@ -6,7 +6,14 @@ import { PageHero } from "@/components/PageHero";
 import { theses } from "@/lib/content";
 import { getSanityResearch } from "@/lib/sanity/content";
 
-export const metadata: Metadata = { title: "Research Library", description: "Browse readable, APA-informed research about consent, communication, healthy intimacy, trust, and relational health." };
+const description = "Browse readable, APA-informed research about consent, communication, healthy intimacy, trust, and relational health.";
+export const metadata: Metadata = {
+  title: "Research Library",
+  description,
+  alternates: { canonical: "/library" },
+  openGraph: { type: "website", url: "/library", title: "Research Library | Jade Doiaz", description },
+  twitter: { card: "summary_large_image", title: "Research Library | Jade Doiaz", description }
+};
 export default async function LibraryPage() {
   const live = await getSanityResearch();
   const entries = live.length ? live.map((item) => ({ slug: item.slug, title: item.title, abstract: item.summary ?? "", category: item.topic ?? "Research", access: item.accessLevel ?? "free", read: `${item.citationCount ?? 0} references` })) : theses;
