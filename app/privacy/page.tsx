@@ -20,8 +20,8 @@ export default function PrivacyPage() {
           <h2>How information is used</h2>
           <p>Information is used to provide accounts and member features, authenticate users, deliver requested correspondence, maintain wallet and challenge records, review submitted content, prevent abuse, respond to support requests, improve the site, and meet legal or security obligations.</p>
 
-          <h2>Payments and test checkout</h2>
-          <p>Stripe handles payment details. JadeDoiaz.com does not store full card numbers. Stripe is currently configured in test mode, so test checkout activity does not create a real charge. We may retain Stripe customer, checkout, and subscription identifiers needed to reconcile membership records and diagnose billing flows.</p>
+          <h2>Payments and checkout</h2>
+          <p>Stripe handles payment details. JadeDoiaz.com does not store full card numbers. We may retain Stripe customer, checkout, payment, and subscription identifiers needed to reconcile memberships, wallet purchases, billing records, and support requests.</p>
 
           <h2>Service providers</h2>
           <p>We use Supabase for authentication, member data, private storage, and application records; Stripe for checkout and billing tools; Mailchimp for newsletter subscriptions; Resend for transactional email; Sanity for editorial content; and Vercel for hosting and application delivery. These providers process information under their own terms and privacy practices.</p>
