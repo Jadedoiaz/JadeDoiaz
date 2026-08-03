@@ -11,9 +11,7 @@ export async function POST(request: Request) {
   if (!userData.user) return NextResponse.json({ message: "Please sign in or create a free account before upgrading." }, { status: 401 });
 
   const stripeCredentials = getStripeSecretKey();
-  if (!stripeCredentials.ok) {
-    return NextResponse.json({ message: "Secure billing is temporarily unavailable." }, { status: 503 });
-  }
+  if (!stripeCredentials.ok) return new NextResponse(null, { status: 503 });
   const secretKey = stripeCredentials.secretKey;
   const configuredPriceId = process.env.STRIPE_VIBE_PRICE_ID ?? process.env.NEXT_PUBLIC_STRIPE_VIBE_PRICE_ID;
   const priceId = configuredPriceId?.startsWith("price_") ? configuredPriceId : undefined;
