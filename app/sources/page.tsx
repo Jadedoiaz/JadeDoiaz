@@ -33,9 +33,19 @@ export default function SourcesPage() {
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <div>
                   <p>{source.topic} · {source.type}</p>
-                  <h2>{source.apa}</h2>
+                  <h2>
+                    {source.href ? (
+                      <a href={source.href} target="_blank" rel="noreferrer">
+                        {source.apa}
+                      </a>
+                    ) : source.apa}
+                  </h2>
                 </div>
-                {source.href ? <a href={source.href} target="_blank" rel="noreferrer" aria-label={`Open source ${index + 1}`}>↗</a> : <span />}
+                {source.href ? (
+                  <a href={source.href} target="_blank" rel="noreferrer" aria-label={`Open source ${index + 1}`}>
+                    ↗
+                  </a>
+                ) : <span />}
               </article>
             ))}
           </div>
