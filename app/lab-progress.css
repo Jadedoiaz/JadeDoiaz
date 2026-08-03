@@ -1,0 +1,72 @@
+html { scroll-behavior: smooth; }
+
+.lab-anchor-section,
+#guest-preview,
+#lab-arcade,
+#classic-challenge,
+#wallet-store {
+  scroll-margin-top: 112px;
+}
+
+.arcade-stage:focus,
+.lab-arcade-shell:focus,
+.challenge-board:focus {
+  outline: none;
+}
+
+.game-progress {
+  margin: 0 0 clamp(24px, 3vw, 38px);
+  padding: 15px 17px 14px;
+  border: 1px solid rgba(210, 167, 83, .22);
+  background: linear-gradient(90deg, rgba(210, 167, 83, .07), rgba(255, 255, 255, .012));
+}
+
+.game-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--warm-white);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.game-progress-copy strong {
+  color: var(--gold-light);
+  font-size: .72rem;
+}
+
+.game-progress-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(210, 167, 83, .24);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .38);
+}
+
+.game-progress-track > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5d21, #d2a753 58%, #f4d58f);
+  box-shadow: 0 0 18px rgba(210, 167, 83, .42);
+  transition: width .32s ease;
+}
+
+.game-progress small {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .game-progress-track > span { transition: none; }
+}
