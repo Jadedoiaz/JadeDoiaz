@@ -19,6 +19,13 @@ export async function GET(request: NextRequest) {
   else error = new Error("The confirmation link is incomplete or has expired.");
 
   if (!error) {
+    const isPasswordRecovery = type === "recovery" || requestedNext === "/reset-password";
+    if (isPasswordRecovery) {
+      const destination = new URL("/reset-password", request.url);
+      destination.searchParams.set("message", "Recovery link verified. Choose your new password below.");
+      return NextResponse.redirect(destination);
+    }
+
     const { data } = await supabase.auth.getUser();
     const isVibeEnrollment = data.user?.user_metadata?.membership_intent === "vibe";
     const next = requestedNext ?? (isVibeEnrollment ? "/join-vibe" : "/account");
@@ -28,8 +35,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(destination);
   }
 
-  const retry = new URL("/sign-in", request.url);
+  const retry = new URL(type === "recovery" || requestedNext === "/reset-password" ? "/forgot-password" : "/sign-in", request.url);
   retry.searchParams.set("message", error.message);
-  retry.searchParams.set("next", requestedNext ?? "/account");
+  if (!retry.pathname.includes("forgot-password")) retry.searchParams.set("next", requestedNext ?? "/account");
   return NextResponse.redirect(retry);
 }
