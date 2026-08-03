@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Research Salon",
-  description: "Enter Jade Doiaz’s research salon for thesis releases, reading notes, guide excerpts, and educational events."
+  description: "Enter Jade Doiaz’s research salon for reading notes, thesis releases, guide excerpts, and adult educational correspondence."
 };
 
 export default function SalonPage() {
@@ -17,7 +17,7 @@ export default function SalonPage() {
       <PageHero
         kicker="The research salon"
         title="A quieter room for serious conversation."
-        deck="The Salon is the editorial home for new thesis announcements, reading notes, digital-book excerpts, and invitations to future educational discussions."
+        deck="The Salon brings together reading notes, new research, guide excerpts, and candid reflection on intimacy, consent, power, communication, and relational life."
         actions={
           <>
             <Link href="/library" className="button">Read the library</Link>
@@ -28,15 +28,16 @@ export default function SalonPage() {
       <section className="content-section">
         <div className="shell salon-grid">
           <article className="salon-feature">
-            <p className="kicker">Salon note 01</p>
-            <h2>Why readable scholarship matters</h2>
-            <p>Research cannot support better choices when its language is inaccessible, decontextualized, or presented without care for the reader’s lived reality. The Salon translates without flattening complexity.</p>
-            <Link href="/library/consent-as-relational-practice" className="text-link">Read the opening thesis →</Link>
+            <p className="kicker">Salon letter 01</p>
+            <h2>Readable scholarship is a form of access</h2>
+            <p>Research cannot support better decisions when its language remains inaccessible, stripped of context, or presented as authority without limits. Translation should preserve complexity while giving readers enough clarity to ask stronger questions.</p>
+            <p>That is the purpose of the Salon: to connect evidence with lived experience without confusing education for diagnosis, or certainty for wisdom.</p>
+            <Link href="/library/consent-as-an-ongoing-relational-practice" className="text-link">Read the opening research entry →</Link>
           </article>
           <div className="salon-principles">
-            <div><span>01</span><h3>Evidence before spectacle</h3><p>Claims should lead back to a source, a clearly marked interpretation, or a lived-experience perspective.</p></div>
-            <div><span>02</span><h3>Language without shame</h3><p>Adult education can be candid without being sensational or demeaning.</p></div>
-            <div><span>03</span><h3>Choice remains central</h3><p>Education should expand agency rather than prescribe one correct intimate life.</p></div>
+            <div><span>01</span><h3>Evidence before spectacle</h3><p>Claims lead back to a source, a clearly marked interpretation, or an identified lived-experience perspective.</p></div>
+            <div><span>02</span><h3>Language without shame</h3><p>Adult education can be candid, elegant, and direct without becoming sensational or demeaning.</p></div>
+            <div><span>03</span><h3>Choice remains central</h3><p>Education should expand agency and discernment rather than prescribe one correct intimate life.</p></div>
           </div>
         </div>
       </section>
@@ -47,7 +48,7 @@ export default function SalonPage() {
             <h2>Receive the next Salon letter.</h2>
           </div>
           <div>
-            <p>New thesis releases, guide excerpts, and invitations. The form saves real contacts only after Resend is connected in Vercel.</p>
+            <p>Subscribers receive new essays, research releases, reading notes, guide excerpts, and occasional announcements. Every message includes a simple unsubscribe link.</p>
             <NewsletterForm />
           </div>
         </div>
