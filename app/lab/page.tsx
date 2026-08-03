@@ -5,13 +5,15 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LabPreviewGame } from "@/components/LabPreviewGame";
 import { PageHero } from "@/components/PageHero";
+import { VisualLabArcade } from "@/components/VisualLabArcade";
 import { WalletStore } from "@/components/WalletStore";
 import { consentCommunicationChallenge, publicChallenge } from "@/lib/challenges";
+import { getPublicVisualLabGames } from "@/lib/labGames";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Intimacy Lab",
-  description: "Interactive evidence-informed scenario challenges for communication, consent, boundaries, and relational repair."
+  description: "Interactive evidence-informed games and scenario challenges for communication, consent, boundaries, and relational repair."
 };
 
 const purchaseErrors: Record<string, string> = {
@@ -53,7 +55,7 @@ export default async function LabPage({
         <PageHero
           kicker="Interactive learning"
           title="Step inside the Intimacy Lab."
-          deck="Try a playable guest scenario now. Member rounds add Credits, Tokens, scholar hints, saved scores, and expanding challenge collections."
+          deck="Try a playable guest scenario now. Member access adds visual games, Credits, Tokens, scholar hints, saved scores, and expanding challenge collections."
         />
         <section className="content-section">
           <div className="shell lab-intro-grid">
@@ -61,8 +63,8 @@ export default async function LabPage({
               <p className="eyebrow">What is inside</p>
               <h2>Practice judgment—not memorization.</h2>
               <ol>
-                <li>Read realistic communication, consent, boundary, and repair scenarios.</li>
-                <li>Choose the strongest response and see the reasoning immediately.</li>
+                <li>Play visual sorting, sequencing, and boundary-mapping games.</li>
+                <li>Work through realistic communication, consent, and repair scenarios.</li>
                 <li>Member rounds use Tokens and award Credits based on performance.</li>
                 <li>Credits unlock scholar hints and future premium interactions.</li>
               </ol>
@@ -76,7 +78,7 @@ export default async function LabPage({
         <section className="content-section">
           <div className="shell narrow-shell auth-card auth-card-wide">
             <p className="eyebrow">Continue beyond the preview</p>
-            <h2>Save scores, earn rewards, and unlock full rounds.</h2>
+            <h2>Enter the visual Lab Arcade.</h2>
             <p>Free accounts begin with starter Credits and Tokens. Vibe members receive the complete Lab experience alongside the premium library and member tools.</p>
             <div className="hero-actions">
               <Link className="button" href="/join-vibe">Join Vibe</Link>
@@ -99,11 +101,12 @@ export default async function LabPage({
   const tokenBalance = wallet?.token_balance ?? 0;
   const addedCredits = Number.parseInt(params.addedCredits ?? "0", 10) || 0;
   const addedTokens = Number.parseInt(params.addedTokens ?? "0", 10) || 0;
+  const visualGames = getPublicVisualLabGames();
 
   return (
     <main className="luxury-page">
       <Header />
-      <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Test your judgment through evidence-informed scenarios, earn Credits, spend Tokens, and unlock deeper scholarly guidance." />
+      <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Sort signals, build repair pathways, map boundaries, test judgment, earn Credits, and spend Tokens across an expanding collection of evidence-informed games." />
 
       {params.purchase === "success" ? (
         <div className="shell notice success-notice wallet-purchase-notice">
@@ -129,15 +132,21 @@ export default async function LabPage({
       </section>
 
       <section className="content-section">
+        <div className="shell">
+          <VisualLabArcade games={visualGames} initialWallet={{ credits: creditBalance, tokens: tokenBalance }} />
+        </div>
+      </section>
+
+      <section className="content-section">
         <div className="shell lab-intro-grid">
           <aside className="lab-rules">
-            <p className="eyebrow">How the economy works</p>
-            <h2>Play, learn, earn.</h2>
+            <p className="eyebrow">Classic scenario challenge</p>
+            <h2>Read the moment.</h2>
             <ol>
-              <li>Each challenge round costs 1 Token.</li>
+              <li>Each classic challenge round costs 1 Token.</li>
               <li>Scholar hints cost 3 Credits.</li>
               <li>Completing a round earns Credits based on your score.</li>
-              <li>Optional packs add Tokens or Credits through Stripe.</li>
+              <li>Arcade games above use visual sorting and sequencing instead.</li>
             </ol>
             <p>The Lab is educational and reflective—not diagnostic, therapeutic, or a substitute for professional care.</p>
           </aside>
@@ -151,7 +160,7 @@ export default async function LabPage({
           </div>
         </div>
       </section>
-      <section className="content-section">
+      <section className="content-section" id="wallet-store">
         <div className="shell">
           <div className="section-heading">
             <div>
