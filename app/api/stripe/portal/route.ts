@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 
 type StripeCustomer = { id?: string };
@@ -36,8 +37,11 @@ export async function GET(request: Request) {
   const user = userData.user;
   if (!user) return NextResponse.redirect(new URL("/sign-in", request.url));
 
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) return NextResponse.redirect(new URL("/account?message=Stripe+billing+is+not+configured", request.url));
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) {
+    return NextResponse.redirect(new URL("/account?message=Secure+billing+is+temporarily+unavailable", request.url));
+  }
+  const secretKey = stripeCredentials.secretKey;
 
   const { data } = await supabase
     .from("memberships")
@@ -46,7 +50,7 @@ export async function GET(request: Request) {
     .single();
 
   const customerId = data?.stripe_customer_id ?? (user.email ? await recoverCustomerId(user.email, user.id, secretKey) : null);
-  if (!customerId) return NextResponse.redirect(new URL("/account?message=No+active+Stripe+billing+profile+was+found", request.url));
+  if (!customerId) return NextResponse.redirect(new URL("/account?message=No+active+billing+profile+was+found", request.url));
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams({ customer: customerId, return_url: `${origin}/account` });
@@ -59,5 +63,5 @@ export async function GET(request: Request) {
   const portal = await response.json() as { url?: string };
   return portal.url
     ? NextResponse.redirect(portal.url)
-    : NextResponse.redirect(new URL("/account?message=Billing+portal+could+not+be+opened", request.url));
+    : NextResponse.redirect(new URL("/account?message=Billing+management+could+not+be+opened", request.url));
 }
