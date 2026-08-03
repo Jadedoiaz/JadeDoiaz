@@ -2,17 +2,11 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 function joinUrl(params: Record<string, string>) {
   const search = new URLSearchParams(params);
   return `/join-vibe?${search.toString()}`;
-}
-
-function signInUrl(message: string) {
-  const search = new URLSearchParams({ message, next: "/join-vibe" });
-  return `/sign-in?${search.toString()}`;
 }
 
 export async function joinVibe(formData: FormData) {
@@ -41,38 +35,10 @@ export async function joinVibe(formData: FormData) {
     maxAge: 60 * 30
   });
 
-  const supabase = await createClient();
-  const hasAdminCredentials = Boolean(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY);
-  const isPreview = process.env.VERCEL_ENV === "preview";
-
-  if (isPreview && hasAdminCredentials) {
-    const admin = createAdminClient();
-    const { error: createError } = await admin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: {
-        display_name: displayName,
-        is_adult_attested: true,
-        locale: "en",
-        membership_intent: "vibe"
-      }
-    });
-
-    if (createError) {
-      const { error: existingSignInError } = await supabase.auth.signInWithPassword({ email, password });
-      if (!existingSignInError) redirect("/join-vibe?checkout=1");
-      redirect(signInUrl("An account already exists for this email. Sign in to continue to Vibe checkout."));
-    }
-
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-    if (signInError) redirect(signInUrl("Your account was created. Sign in to continue to Vibe checkout."));
-    redirect("/join-vibe?checkout=1");
-  }
-
   const confirmationUrl = new URL("/auth/confirm", siteUrl);
   confirmationUrl.searchParams.set("next", "/join-vibe");
 
+  const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
