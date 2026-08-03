@@ -19,7 +19,8 @@ async function walletFor(supabase: Awaited<ReturnType<typeof createClient>>, pro
 export async function startChallengeAction() {
   const { supabase, user } = await currentUser();
   if (!user) return { error: "Sign in to begin a challenge." };
-  const { data, error } = await supabase.rpc("start_challenge", { p_challenge_key: consentCommunicationChallenge.key });
+  const admin = createAdminClient();
+  const { data, error } = await admin.rpc("start_challenge", { p_profile_id: user.id, p_challenge_key: consentCommunicationChallenge.key });
   if (error || typeof data !== "string") return { error: error?.message ?? "The challenge could not be started." };
   return { runId: data, wallet: await walletFor(supabase, user.id) };
 }
@@ -29,7 +30,8 @@ export async function buyHintAction(runId: string, questionIndex: number) {
   if (!user) return { error: "Sign in to unlock a hint." };
   const question = consentCommunicationChallenge.questions[questionIndex];
   if (!question || !/^[0-9a-f-]{36}$/i.test(runId)) return { error: "That hint is not available." };
-  const { error } = await supabase.rpc("purchase_challenge_hint", { p_run_id: runId });
+  const admin = createAdminClient();
+  const { error } = await admin.rpc("purchase_challenge_hint", { p_profile_id: user.id, p_run_id: runId });
   if (error) return { error: error.message };
   return { hint: question.hint, wallet: await walletFor(supabase, user.id) };
 }
