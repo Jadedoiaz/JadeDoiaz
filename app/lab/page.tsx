@@ -1,21 +1,80 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import { ChallengeGame } from "@/components/ChallengeGame";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LabPreviewGame } from "@/components/LabPreviewGame";
 import { PageHero } from "@/components/PageHero";
 import { WalletStore } from "@/components/WalletStore";
-import { publicChallenge } from "@/lib/challenges";
+import { consentCommunicationChallenge, publicChallenge } from "@/lib/challenges";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Intimacy Lab", description: "Interactive evidence-informed scenario challenges for communication, consent, boundaries, and relational repair." };
+export const metadata: Metadata = {
+  title: "Intimacy Lab",
+  description: "Interactive evidence-informed scenario challenges for communication, consent, boundaries, and relational repair."
+};
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<{ purchase?: string }> }) {
   const { purchase } = await searchParams;
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) redirect("/sign-in?message=Create+or+sign+in+to+an+account+to+enter+the+Intimacy+Lab.");
-  const { data: wallet } = await supabase.from("wallets").select("credit_balance,token_balance").eq("profile_id", userData.user.id).single();
+  const user = userData.user;
+
+  const previewQuestions = consentCommunicationChallenge.questions.slice(0, 3).map(({ prompt, options, answer, explanation }) => ({
+    prompt,
+    options,
+    answer,
+    explanation
+  }));
+
+  if (!user) {
+    return (
+      <main className="luxury-page">
+        <Header />
+        <PageHero
+          kicker="Interactive learning"
+          title="Step inside the Intimacy Lab."
+          deck="Try a playable guest scenario now. Member rounds add Credits, Tokens, scholar hints, saved scores, and expanding challenge collections."
+        />
+        <section className="content-section">
+          <div className="shell lab-intro-grid">
+            <aside className="lab-rules">
+              <p className="eyebrow">What is inside</p>
+              <h2>Practice judgment—not memorization.</h2>
+              <ol>
+                <li>Read realistic communication, consent, boundary, and repair scenarios.</li>
+                <li>Choose the strongest response and see the reasoning immediately.</li>
+                <li>Member rounds use Tokens and award Credits based on performance.</li>
+                <li>Credits unlock scholar hints and future premium interactions.</li>
+              </ol>
+              <p>The Lab is educational and reflective—not diagnostic, therapeutic, or a substitute for professional care.</p>
+            </aside>
+            <div className="challenge-shell">
+              <LabPreviewGame questions={previewQuestions} />
+            </div>
+          </div>
+        </section>
+        <section className="content-section">
+          <div className="shell narrow-shell auth-card auth-card-wide">
+            <p className="eyebrow">Continue beyond the preview</p>
+            <h2>Save scores, earn rewards, and unlock full rounds.</h2>
+            <p>Free accounts begin with starter Credits and Tokens. Vibe members receive the complete Lab experience alongside the premium library and member tools.</p>
+            <div className="hero-actions">
+              <Link className="button" href="/join-vibe">Join Vibe</Link>
+              <Link className="button button-ghost" href="/sign-up">Create a free account</Link>
+            </div>
+          </div>
+        </section>
+        <Footer />
+      </main>
+    );
+  }
+
+  const { data: wallet } = await supabase
+    .from("wallets")
+    .select("credit_balance,token_balance")
+    .eq("profile_id", user.id)
+    .single();
 
   return (
     <main className="luxury-page">
@@ -23,8 +82,41 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
       <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Test your judgment through evidence-informed scenarios, earn Credits, spend Tokens, and unlock deeper scholarly guidance." />
       {purchase === "success" ? <div className="shell notice success-notice">Payment received. Your wallet will update automatically as soon as Stripe confirms the purchase.</div> : null}
       {purchase === "cancelled" ? <div className="shell notice">Wallet-pack checkout was cancelled. No charge was made.</div> : null}
-      <section className="content-section"><div className="shell lab-intro-grid"><aside className="lab-rules"><p className="eyebrow">How the economy works</p><h2>Play, learn, earn.</h2><ol><li>Each challenge round costs 1 Token.</li><li>Scholar hints cost 3 Credits.</li><li>Completing a round earns Credits based on your score.</li><li>Optional packs add Tokens or Credits through Stripe.</li></ol><p>The Lab is educational and reflective—not diagnostic, therapeutic, or a substitute for professional care.</p></aside><div className="challenge-shell"><ChallengeGame title={publicChallenge.title} deck={publicChallenge.deck} questions={publicChallenge.questions} initialWallet={{ credits: wallet?.credit_balance ?? 0, tokens: wallet?.token_balance ?? 0 }} /></div></div></section>
-      <section className="content-section"><div className="shell"><div className="section-heading"><div><p className="eyebrow">In-app purchases</p><h2>Refill the Lab wallet.</h2><p>Wallet packs are optional one-time purchases. They do not replace or alter Vibe membership.</p></div></div><WalletStore /></div></section>
+      <section className="content-section">
+        <div className="shell lab-intro-grid">
+          <aside className="lab-rules">
+            <p className="eyebrow">How the economy works</p>
+            <h2>Play, learn, earn.</h2>
+            <ol>
+              <li>Each challenge round costs 1 Token.</li>
+              <li>Scholar hints cost 3 Credits.</li>
+              <li>Completing a round earns Credits based on your score.</li>
+              <li>Optional packs add Tokens or Credits through Stripe.</li>
+            </ol>
+            <p>The Lab is educational and reflective—not diagnostic, therapeutic, or a substitute for professional care.</p>
+          </aside>
+          <div className="challenge-shell">
+            <ChallengeGame
+              title={publicChallenge.title}
+              deck={publicChallenge.deck}
+              questions={publicChallenge.questions}
+              initialWallet={{ credits: wallet?.credit_balance ?? 0, tokens: wallet?.token_balance ?? 0 }}
+            />
+          </div>
+        </div>
+      </section>
+      <section className="content-section">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">In-app purchases</p>
+              <h2>Refill the Lab wallet.</h2>
+              <p>Wallet packs are optional one-time purchases. They do not replace or alter Vibe membership.</p>
+            </div>
+          </div>
+          <WalletStore />
+        </div>
+      </section>
       <Footer />
     </main>
   );
