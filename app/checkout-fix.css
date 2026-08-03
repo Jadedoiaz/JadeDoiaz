@@ -1,0 +1,23 @@
+.vibe-checkout-section {
+  display: grid;
+  justify-items: center;
+}
+
+.vibe-checkout-section > .shell.narrow-shell {
+  width: min(820px, calc(100vw - 72px));
+  margin-inline: auto;
+}
+
+.vibe-checkout-section .checkout-redirect-card,
+.vibe-checkout-section .auth-card-wide {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  justify-self: center;
+}
+
+@media (max-width: 760px) {
+  .vibe-checkout-section > .shell.narrow-shell {
+    width: calc(100vw - 36px);
+  }
+}
