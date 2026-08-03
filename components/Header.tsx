@@ -23,7 +23,7 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <Link href="/account" className="text-link hide-mobile">Account</Link>
-          <Link href="/membership#join" className="button button-small">Join Vibe</Link>
+          <Link href="/join-vibe" className="button button-small">Join Vibe</Link>
         </div>
         <details className="mobile-menu">
           <summary aria-label="Open navigation menu">
@@ -32,7 +32,7 @@ export function Header() {
           <nav>
             {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
             <Link href="/account">Account</Link>
-            <Link href="/membership#join" className="mobile-join">Join Vibe</Link>
+            <Link href="/join-vibe" className="mobile-join">Join Vibe</Link>
           </nav>
         </details>
       </div>
