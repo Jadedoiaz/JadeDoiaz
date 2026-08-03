@@ -39,7 +39,7 @@ export async function GET(request: Request) {
   }
 
   const stripeCredentials = getStripeSecretKey();
-  if (!stripeCredentials.ok) return labRedirect(request, { purchase: "error", reason: "billing_unavailable" });
+  if (!stripeCredentials.ok) return labRedirect(request, { purchase: "error", reason: "verification_failed" });
   const secretKey = stripeCredentials.secretKey;
   if (!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY)) {
     return labRedirect(request, { purchase: "error", reason: "wallet_sync_unavailable" });
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
     if (session.metadata?.kind !== "wallet_pack") throw new Error("This checkout is not a wallet-pack purchase.");
     if (session.mode !== "payment" || session.status !== "complete") throw new Error("The wallet-pack checkout is not complete.");
     if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) {
-      throw new Error("Payment for the wallet pack has not been confirmed yet.");
+      throw new Error("Stripe has not confirmed the wallet-pack payment yet.");
     }
 
     const pack = getWalletPack(session.metadata?.pack_id ?? "");
