@@ -1,40 +1,72 @@
-# JADEDOIAZ.COM — Luxury Black & Gold Build
+# JADEDOIAZ.COM
 
-A Next.js App Router project redesigned to match the approved JadeDoiaz.com mockup: premium black, warm ivory, fine gold framing, soft bokeh, elegant serif typography, editorial cards, and restrained ornamental motion.
+JadeDoiaz.com is an evidence-informed adult education, editorial, and membership platform built with the Next.js App Router. The experience combines a black, warm-ivory, and gold visual system with readable scholarship, interactive learning, member tools, and secure service integrations.
 
-## Included
+## Current platform
 
-- Mockup-matched responsive homepage
-- Research Salon cards with working article links
-- Blog index and individual essay pages
-- Research library, APA source index, and thesis pages
-- Free and Vibe membership pages
-- Stripe test Checkout route
-- Signed Stripe webhook route
-- Digital interactive page-flip book
-- Mailchimp newsletter storage
-- Existing Resend welcome email
-- Ad Space Proposal page and Resend delivery route
-- Classifieds preview
-- Privacy, terms, and educational disclaimer previews
-- SEO metadata, JSON-LD, and sitemap
+### Editorial and education
 
-## Existing Vercel variables used
+- Responsive homepage and Research Salon
+- Sanity-managed Blog with individual essay pages
+- Research Library with public and Vibe-gated entries
+- APA-formatted source index with direct citation links
+- Interactive educational guide, *The Architecture of Intimacy*
+- Newsletter, contact, advertising-proposal, and legal pages
+- Page-specific metadata, JSON-LD, sitemap, and responsive layouts
+
+### Accounts and membership
+
+- Supabase registration, email confirmation, sign-in, sign-out, and password recovery
+- Free and Vibe membership access
+- Member account dashboard and global signed-in navigation state
+- Private profile-media storage with moderation status
+- Membership management and billing portal access
+
+### Intimacy Lab and community features
+
+- Guest learning scenario
+- Visual Arcade games and classic scenario challenges
+- Credits, Tokens, score rewards, progress records, and badges
+- Optional one-time wallet packs
+- Member classifieds with submission and moderation flows
+
+### Commerce and correspondence
+
+- Stripe Checkout for recurring Vibe membership and wallet packs
+- Signed Stripe webhook processing and checkout reconciliation
+- Mailchimp subscriber management
+- Resend welcome, contact, and advertising-proposal email delivery
+- Sponsored-content integration on approved public routes
+
+## Technology
+
+- Next.js 16 and React 19
+- TypeScript
+- Supabase Auth, PostgreSQL, Storage, and row-level security
+- Sanity structured content
+- Stripe Checkout, customer portal, and webhooks
+- Mailchimp and Resend
+- Vercel hosting and deployment
+
+## Project structure
 
 ```text
-MAILCHIMP_API_KEY
-MAILCHIMP_AUDIENCE_ID
-RESEND_API_KEY
-STRIPE_SECRET_KEY
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-STRIPE_VIBE_PRICE_ID
-STRIPE_WEBHOOK_SECRET
-NEXT_PUBLIC_SITE_URL
+app/          Next.js routes, server actions, API handlers, and page styles
+components/   Shared interface and interactive components
+lib/          Content, service clients, queries, games, wallet, and badge logic
+sanity/       Sanity schema definitions
+supabase/     Database schema and platform records
+docs/         Internal project documentation
+public/       Static public assets
 ```
 
-The ad proposal form uses the existing `RESEND_API_KEY` and sends proposals to `hello@jadedoiaz.com`.
+## Branch workflow
 
-## Run locally
+- `main` contains the public landing experience connected to the live domain.
+- `feature/live-platform-integration` contains the complete platform under active development.
+- Promotion to `main` requires explicit review and authorization.
+
+## Local development
 
 ```bash
 npm install
@@ -43,18 +75,47 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Vercel
+Quality checks:
 
-- Framework preset: Next.js
-- Root directory: repository root
-- Build command: default (`next build`)
-- Output directory: blank / automatic
-- Install command: default
+```bash
+npm run lint
+npm run build
+```
 
-After environment-variable changes, redeploy. Use Stripe test keys and the Stripe test Price ID until the complete member-account system is ready.
+## Environment configuration
 
-## Important next phase
+The application uses environment-scoped credentials. Never commit secrets to the repository.
 
-Stripe can collect a test subscription now, and the webhook verifies Stripe signatures. Actual Vibe entitlement, sign-up, sign-in, profile photos, credits, tokens, and authenticated classifieds still require Supabase Auth and database application wiring.
+```text
+NEXT_PUBLIC_SITE_URL
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+SANITY_PROJECT_ID
+SANITY_DATASET
+SANITY_API_TOKEN
+STRIPE_SECRET_KEY
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+STRIPE_VIBE_PRICE_ID
+STRIPE_WEBHOOK_SECRET
+MAILCHIMP_API_KEY
+MAILCHIMP_AUDIENCE_ID
+RESEND_API_KEY
+RESEND_SEGMENT_ID
+NEWSLETTER_FROM
+```
 
-The blog and library currently use structured local content. Sanity schemas remain included for the CMS migration.
+After changing environment variables, create a fresh deployment so server and client configuration remain synchronized.
+
+## Operational safeguards
+
+- No branch is promoted to `main` without explicit authorization.
+- Payment credentials remain isolated by deployment environment.
+- Account confirmation uses one consistent email-verification flow.
+- Private member uploads remain access-controlled and subject to moderation.
+- Service secrets remain server-side.
+- Internal configuration diagnostics are not exposed through public pages or endpoints.
+
+## Contact
+
+Platform correspondence and reviewed partnership proposals are directed to `hello@jadedoiaz.com`.
