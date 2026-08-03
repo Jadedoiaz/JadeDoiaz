@@ -56,8 +56,9 @@ export default async function LabPage({
           kicker="Interactive learning"
           title="Step inside the Intimacy Lab."
           deck="Try a playable guest scenario now. Member access adds visual games, Credits, Tokens, scholar hints, saved scores, and expanding challenge collections."
+          actions={<><a className="button" href="#guest-preview">Play the guest preview</a><Link className="button button-ghost" href="/join-vibe">Join Vibe</Link></>}
         />
-        <section className="content-section">
+        <section className="content-section lab-anchor-section" id="guest-preview">
           <div className="shell lab-intro-grid">
             <aside className="lab-rules">
               <p className="eyebrow">What is inside</p>
@@ -106,7 +107,12 @@ export default async function LabPage({
   return (
     <main className="luxury-page">
       <Header />
-      <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Sort signals, build repair pathways, map boundaries, test judgment, earn Credits, and spend Tokens across an expanding collection of evidence-informed games." />
+      <PageHero
+        kicker="Interactive learning"
+        title="Enter the Intimacy Lab."
+        deck="Sort signals, build repair pathways, map boundaries, test judgment, earn Credits, and spend Tokens across an expanding collection of evidence-informed games."
+        actions={<><a className="button" href="#lab-arcade">Play visual games</a><a className="button button-ghost" href="#classic-challenge">Take the classic challenge</a></>}
+      />
 
       {params.purchase === "success" ? (
         <div className="shell notice success-notice wallet-purchase-notice">
@@ -131,13 +137,13 @@ export default async function LabPage({
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section lab-anchor-section" id="lab-arcade">
         <div className="shell">
           <VisualLabArcade games={visualGames} initialWallet={{ credits: creditBalance, tokens: tokenBalance }} />
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section lab-anchor-section" id="classic-challenge">
         <div className="shell lab-intro-grid">
           <aside className="lab-rules">
             <p className="eyebrow">Classic scenario challenge</p>
@@ -160,7 +166,7 @@ export default async function LabPage({
           </div>
         </div>
       </section>
-      <section className="content-section" id="wallet-store">
+      <section className="content-section lab-anchor-section" id="wallet-store">
         <div className="shell">
           <div className="section-heading">
             <div>
