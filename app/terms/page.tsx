@@ -3,13 +3,13 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "Terms of Use", description: "Terms governing adult educational content, member accounts, community participation, wallet features, and test-mode checkout on JadeDoiaz.com." };
+export const metadata: Metadata = { title: "Terms of Use", description: "Terms governing adult educational content, member accounts, community participation, wallet features, and checkout on JadeDoiaz.com." };
 
 export default function TermsPage() {
   return (
     <main className="luxury-page">
       <Header />
-      <PageHero kicker="Legal" title="Terms of Use" deck="The rules for educational access, member accounts, community participation, intellectual property, and test-mode checkout." />
+      <PageHero kicker="Legal" title="Terms of Use" deck="The rules for educational access, member accounts, community participation, intellectual property, and checkout." />
       <section className="content-section">
         <div className="shell narrow-shell article-copy">
           <p><strong>Effective date:</strong> August 3, 2026</p>
@@ -22,11 +22,11 @@ export default function TermsPage() {
           <h2>Accounts and security</h2>
           <p>You are responsible for providing accurate account information, maintaining the confidentiality of your credentials, and promptly reporting suspected unauthorized access. You may not impersonate another person, create accounts for deceptive purposes, evade moderation, or attempt to access another member’s private information.</p>
 
-          <h2>Membership and Stripe test mode</h2>
-          <p>Vibe membership features may be demonstrated through Stripe Checkout. Stripe is currently operating in test mode on this site. Test card entries do not create a real charge, and test memberships do not represent a completed commercial purchase. Before live billing begins, pricing, renewal, cancellation, and refund terms will be presented again at checkout.</p>
+          <h2>Membership and billing</h2>
+          <p>Vibe membership is offered as a recurring monthly subscription at the price shown during enrollment and checkout. Stripe processes payments and billing records. Unless otherwise stated at checkout, subscriptions renew automatically until cancelled. Members may use Stripe’s customer portal to review invoices, update payment details, or cancel. Access may continue through the end of a paid billing period. Refunds are provided only where required by law or expressly stated in a published refund policy.</p>
 
           <h2>Credits, Tokens, and rewards</h2>
-          <p>Credits and Tokens are limited digital features used inside the Intimacy Lab. They have no cash value, are not cryptocurrency, cannot be transferred or redeemed for money, and may be adjusted when necessary to correct errors, fraud, duplicate rewards, chargebacks, or system abuse. Test-mode wallet purchases do not create a real financial transaction.</p>
+          <p>Credits and Tokens are limited digital features used inside the Intimacy Lab. They have no cash value, are not cryptocurrency, cannot be transferred or redeemed for money, and may be adjusted when necessary to correct errors, fraud, duplicate rewards, chargebacks, or system abuse. Wallet packs are optional one-time purchases and do not alter Vibe membership.</p>
 
           <h2>Community content and classifieds</h2>
           <p>You retain responsibility for content you submit. By submitting profile media, a classified, or other community material, you grant JadeDoiaz.com a limited license to store, review, moderate, display, and process that content for operation of the service. Submissions may be rejected or removed for safety, quality, legal, or editorial reasons.</p>
