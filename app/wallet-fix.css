@@ -1,0 +1,124 @@
+.wallet-balance-section {
+  padding: 28px 0 0;
+}
+
+.wallet-balance-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 100% 0, rgba(210, 167, 83, .11), transparent 22rem), rgba(255, 255, 255, .012);
+  box-shadow: var(--shadow);
+}
+
+.wallet-balance-card h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: .95;
+}
+
+.wallet-balance-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  min-width: min(360px, 100%);
+  border: 1px solid var(--line-soft);
+}
+
+.wallet-balance-values span {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 22px 28px;
+}
+
+.wallet-balance-values span + span {
+  border-left: 1px solid var(--line-soft);
+}
+
+.wallet-balance-values strong {
+  color: var(--gold-light);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+.wallet-balance-values small {
+  color: var(--muted);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.pack-yield {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0;
+  border: 1px solid var(--line-soft);
+}
+
+.pack-yield span {
+  display: grid;
+  gap: 3px;
+  padding: 16px;
+  color: var(--muted);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pack-yield span + span {
+  border-left: 1px solid var(--line-soft);
+}
+
+.pack-yield strong {
+  color: var(--gold-light);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.wallet-purchase-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.wallet-purchase-notice strong {
+  color: var(--gold-light);
+}
+
+.error-notice {
+  border-color: rgba(214, 105, 91, .5);
+  color: #efb5ad;
+}
+
+@media (max-width: 760px) {
+  .wallet-balance-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wallet-balance-values {
+    min-width: 0;
+  }
+
+  .wallet-balance-values span {
+    padding: 18px 12px;
+  }
+
+  .pack-yield {
+    grid-template-columns: 1fr;
+  }
+
+  .pack-yield span + span {
+    border-top: 1px solid var(--line-soft);
+    border-left: 0;
+  }
+}
