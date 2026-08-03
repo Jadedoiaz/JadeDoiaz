@@ -24,8 +24,17 @@ async function persist(subscription: StripeObject, fallbackProfileId?: string, e
   if (!profileId) throw new Error("Stripe event is missing profile_id metadata.");
   const admin = createAdminClient();
   const status = subscription.status ?? "inactive";
-  const payload = { tier: activeTier(status), stripe_customer_id: typeof subscription.customer === "string" ? subscription.customer : null, stripe_subscription_id: subscription.id ?? null, stripe_price_id: subscription.items?.data?.[0]?.price?.id ?? null, stripe_status: status, current_period_end: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null, cancel_at_period_end: Boolean(subscription.cancel_at_period_end) };
-  const { error } = await admin.from("memberships").update(payload).eq("profile_id", profileId);
+  const payload = {
+    profile_id: profileId,
+    tier: activeTier(status),
+    stripe_customer_id: typeof subscription.customer === "string" ? subscription.customer : null,
+    stripe_subscription_id: subscription.id ?? null,
+    stripe_price_id: subscription.items?.data?.[0]?.price?.id ?? null,
+    stripe_status: status,
+    current_period_end: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null,
+    cancel_at_period_end: Boolean(subscription.cancel_at_period_end)
+  };
+  const { error } = await admin.from("memberships").upsert(payload, { onConflict: "profile_id" });
   if (error) throw error;
   await admin.from("audit_logs").insert({ action: "stripe_membership_sync", entity_type: "membership", entity_id: profileId, metadata: { event_id: eventId, status, subscription_id: subscription.id } });
 }
