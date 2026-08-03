@@ -1,16 +1,53 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "query", "key": "code", "value": "(?<authCode>.+)" }
+      ],
+      "destination": "https://jade-doiaz-git-feature-live-platform-40a003-jadedoiazs-projects.vercel.app/auth/confirm?code=:authCode&next=/join-vibe",
+      "permanent": false
+    },
+    {
+      "source": "/auth/confirm",
+      "has": [
+        { "type": "query", "key": "code", "value": "(?<authCode>.+)" }
+      ],
+      "destination": "https://jade-doiaz-git-feature-live-platform-40a003-jadedoiazs-projects.vercel.app/auth/confirm?code=:authCode&next=/join-vibe",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        { "type": "query", "key": "token_hash", "value": "(?<tokenHash>.+)" },
+        { "type": "query", "key": "type", "value": "(?<otpType>.+)" }
+      ],
+      "destination": "https://jade-doiaz-git-feature-live-platform-40a003-jadedoiazs-projects.vercel.app/auth/confirm?token_hash=:tokenHash&type=:otpType&next=/join-vibe",
+      "permanent": false
+    },
+    {
+      "source": "/auth/confirm",
+      "has": [
+        { "type": "query", "key": "token_hash", "value": "(?<tokenHash>.+)" },
+        { "type": "query", "key": "type", "value": "(?<otpType>.+)" }
+      ],
+      "destination": "https://jade-doiaz-git-feature-live-platform-40a003-jadedoiazs-projects.vercel.app/auth/confirm?token_hash=:tokenHash&type=:otpType&next=/join-vibe",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/philosophy",     "destination": "/jade-doiaz-philosophy" },
-    { "source": "/tribute",        "destination": "/jade-doiaz-tribute"    },
+    { "source": "/philosophy", "destination": "/jade-doiaz-philosophy" },
+    { "source": "/tribute", "destination": "/jade-doiaz-tribute" },
     { "source": "/correspondence", "destination": "/jade-doiaz-correspondence" }
   ],
   "headers": [
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin",  "value": "https://jadedoiaz.com" },
+        { "key": "Access-Control-Allow-Origin", "value": "https://jadedoiaz.com" },
         { "key": "Access-Control-Allow-Methods", "value": "POST, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
       ]
