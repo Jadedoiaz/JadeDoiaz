@@ -2,77 +2,123 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-type Leaf = {
-  front: { chapter: string; title: string; body: string; note?: string };
-  back: { chapter: string; title: string; body: string; note?: string };
+type Side = {
+  chapter: string;
+  title: string;
+  body: string;
+  note?: string;
 };
 
-const leaves: Leaf[] = [
+type Leaf = { front: Side; back: Side };
+
+type Guide = {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  chapters?: Array<{ _key?: string; title?: string; bodyText?: string; reflectionPrompt?: string }>;
+};
+
+const fallbackSides: Side[] = [
   {
-    front: {
-      chapter: "Opening",
-      title: "The Architecture of Intimacy",
-      body: "A field guide to agency, communication, trust, and the agreements that make closeness possible.",
-      note: "Jade Doiaz · Educational Edition"
-    },
-    back: {
-      chapter: "Orientation",
-      title: "Begin with agency.",
-      body: "Healthy intimacy starts with the continuing ability to choose. Agency includes the freedom to ask, decline, pause, renegotiate, and leave without retaliation.",
-      note: "Principle 01"
-    }
+    chapter: "Opening",
+    title: "The Architecture of Intimacy",
+    body: "A practical field guide to agency, communication, trust, and the agreements that make closeness possible.",
+    note: "Jade Doiaz · Educational Edition"
   },
   {
-    front: {
-      chapter: "Chapter One",
-      title: "Consent is a process, not a receipt.",
-      body: "A single yes cannot carry every future moment. Consent is specific, informed, voluntary, reversible, and responsive to context.",
-      note: "Reflection: What conditions make a choice feel genuinely free?"
-    },
-    back: {
-      chapter: "Practice",
-      title: "Use language that leaves room.",
-      body: "Try questions that welcome more than one answer: ‘How does this feel?’ ‘Would you like to continue?’ ‘What would make this more comfortable?’",
-      note: "Language can create permission to be honest."
-    }
+    chapter: "Orientation",
+    title: "Begin with agency.",
+    body: "Healthy intimacy starts with the continuing ability to choose. Agency includes the freedom to ask, decline, pause, renegotiate, and leave without retaliation.",
+    note: "Principle 01 · Choice must remain available"
   },
   {
-    front: {
-      chapter: "Chapter Two",
-      title: "Boundaries describe access.",
-      body: "A boundary is not a tool for controlling another person. It states what you will participate in, what you will protect, and what action you will take when a limit is crossed.",
-      note: "Boundary = limit + communicated response"
-    },
-    back: {
-      chapter: "Research Note",
-      title: "Specificity reduces ambiguity.",
-      body: "Clear agreements are easier to remember, revise, and respect. Name the behavior, the context, the duration, and the signal that means stop or check in.",
-      note: "APA reference objects can render here from Sanity."
-    }
+    chapter: "Chapter One",
+    title: "Consent is a process, not a receipt.",
+    body: "A single yes cannot carry every future moment. Consent is specific to what is happening now, informed by context, freely given, and open to revision.",
+    note: "Reflection: What conditions make a choice feel genuinely free?"
   },
   {
-    front: {
-      chapter: "Chapter Three",
-      title: "Trust grows through repair.",
-      body: "Reliability matters, but rupture is inevitable. Trust deepens when people can acknowledge impact, regulate defensiveness, make amends, and change repeated behavior.",
-      note: "Repair is demonstrated, not declared."
-    },
-    back: {
-      chapter: "Closing",
-      title: "Closeness without disappearance.",
-      body: "The goal is not to become boundaryless. It is to remain fully present as yourself while making meaningful room for another person.",
-      note: "Knowledge · Agency · Connection"
-    }
+    chapter: "Practice",
+    title: "Use language that leaves room.",
+    body: "Questions such as “How does this feel?” and “Would you like to continue?” invite information without demanding enthusiasm or certainty.",
+    note: "Clear questions make honest answers easier"
+  },
+  {
+    chapter: "Chapter Two",
+    title: "Boundaries describe access.",
+    body: "A boundary identifies what you will participate in, what you need to protect, and what action you will take when a limit is crossed. It is not a tool for controlling another person.",
+    note: "Boundary = limit + communicated response"
+  },
+  {
+    chapter: "Language",
+    title: "Specificity reduces ambiguity.",
+    body: "Name the behavior, context, duration, and check-in signal. Specific agreements are easier to remember, revise, and respect than broad promises built on assumptions.",
+    note: "Precision can remain warm, playful, and humane"
+  },
+  {
+    chapter: "Chapter Three",
+    title: "Responsiveness creates closeness.",
+    body: "People tend to feel safer disclosing needs when they experience the other person as attentive, understanding, and caring. Intimacy grows through how information is received, not disclosure alone.",
+    note: "Listen for meaning before preparing a defense"
+  },
+  {
+    chapter: "Repair",
+    title: "Trust returns through evidence.",
+    body: "An apology can begin repair, but changed behavior sustains it. A useful repair names the impact, accepts responsibility, makes a concrete adjustment, and respects the injured person’s pace.",
+    note: "Repair is demonstrated, not declared"
+  },
+  {
+    chapter: "Chapter Four",
+    title: "Intensity is not the same as coercion.",
+    body: "An experience may be emotionally or physically intense while remaining consensual. Coercion appears when choice is constrained through pressure, fear, deception, retaliation, isolation, or the inability to stop.",
+    note: "The decisive question is whether agency remains real"
+  },
+  {
+    chapter: "Closing Reflection",
+    title: "Closeness without disappearance.",
+    body: "The goal is not to become boundaryless. It is to remain fully present as yourself while making meaningful, informed room for another person.",
+    note: "Knowledge · Agency · Connection"
   }
 ];
 
-export function InteractiveBook() {
+function pairSides(sides: Side[]): Leaf[] {
+  const safeSides = sides.length >= 2 ? sides : fallbackSides;
+  const leaves: Leaf[] = [];
+  for (let index = 0; index < safeSides.length; index += 2) {
+    leaves.push({
+      front: safeSides[index],
+      back: safeSides[index + 1] ?? {
+        chapter: "Closing",
+        title: "Continue the reflection.",
+        body: "Return to the ideas that challenged an assumption, clarified a boundary, or gave you language for a conversation you need to have.",
+        note: "The guide remains open for revision"
+      }
+    });
+  }
+  return leaves;
+}
+
+export function InteractiveBook({ guide }: { guide?: Guide | null }) {
+  const sides = useMemo<Side[]>(() => {
+    const chapters = guide?.chapters?.filter((chapter) => chapter.title && chapter.bodyText);
+    if (!chapters?.length) return fallbackSides;
+    return chapters.map((chapter, index) => ({
+      chapter: index === 0 ? "Opening" : `Chapter ${index}`,
+      title: chapter.title ?? "Untitled chapter",
+      body: chapter.bodyText ?? "",
+      note: chapter.reflectionPrompt
+    }));
+  }, [guide]);
+
+  const leaves = useMemo(() => pairSides(sides), [sides]);
   const [flipped, setFlipped] = useState(0);
   const totalSides = leaves.length * 2;
   const currentSide = Math.min(flipped * 2 + 1, totalSides);
 
-  const next = useCallback(() => setFlipped((value: number) => Math.min(leaves.length, value + 1)), []);
-  const previous = useCallback(() => setFlipped((value: number) => Math.max(0, value - 1)), []);
+  useEffect(() => setFlipped(0), [leaves.length]);
+
+  const next = useCallback(() => setFlipped((value) => Math.min(leaves.length, value + 1)), [leaves.length]);
+  const previous = useCallback(() => setFlipped((value) => Math.max(0, value - 1)), []);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -83,16 +129,18 @@ export function InteractiveBook() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [next, previous]);
+  }, [leaves.length, next, previous]);
 
-  const progress = useMemo(() => (flipped / leaves.length) * 100, [flipped]);
+  const progress = useMemo(() => (flipped / leaves.length) * 100, [flipped, leaves.length]);
+  const title = guide?.title ?? "The Architecture of Intimacy";
 
   return (
-    <section className="simulator" aria-label="Interactive digital book simulator">
+    <section className="simulator" aria-label="Interactive educational guide">
       <div className="book-toolbar">
         <div>
-          <p className="kicker">Interactive edition</p>
-          <h1>The Architecture of Intimacy</h1>
+          <p className="kicker">Interactive educational edition</p>
+          <h1>{title}</h1>
+          {guide?.subtitle ? <p>{guide.subtitle}</p> : null}
         </div>
         <div className="book-status" aria-live="polite">
           <span>Leaf {Math.min(flipped + 1, leaves.length)} of {leaves.length}</span>
@@ -101,21 +149,13 @@ export function InteractiveBook() {
       </div>
 
       <div className="stage-wrap">
-        <button
-          type="button"
-          className="page-zone zone-left"
-          onClick={previous}
-          disabled={flipped === 0}
-          aria-label="Previous page"
-        />
+        <button type="button" className="page-zone zone-left" onClick={previous} disabled={flipped === 0} aria-label="Previous page" />
         <div className="book-stage">
           <div className="book-shadow" />
           <div className="book-base">
             <div className="book-left-fixed">
               <span className="fixed-number">JADE DOIAZ</span>
-              <blockquote>
-                “Education should make choice clearer, communication easier, and shame less useful.”
-              </blockquote>
+              <blockquote>“Education should make choice clearer, communication easier, and shame less useful.”</blockquote>
               <span className="fixed-footer">A living guide for thoughtful adults</span>
             </div>
 
@@ -129,12 +169,8 @@ export function InteractiveBook() {
                     style={{ zIndex: isFlipped ? index + 1 : leaves.length - index + 10 }}
                     aria-hidden={index !== flipped && index !== flipped - 1}
                   >
-                    <div className="leaf-face leaf-front">
-                      <PageContent {...leaf.front} pageNumber={index * 2 + 1} />
-                    </div>
-                    <div className="leaf-face leaf-back">
-                      <PageContent {...leaf.back} pageNumber={index * 2 + 2} />
-                    </div>
+                    <div className="leaf-face leaf-front"><PageContent {...leaf.front} pageNumber={index * 2 + 1} /></div>
+                    <div className="leaf-face leaf-back"><PageContent {...leaf.back} pageNumber={index * 2 + 2} /></div>
                   </article>
                 );
               })}
@@ -142,58 +178,25 @@ export function InteractiveBook() {
             <div className="book-spine" />
           </div>
         </div>
-        <button
-          type="button"
-          className="page-zone zone-right"
-          onClick={next}
-          disabled={flipped === leaves.length}
-          aria-label="Next page"
-        />
+        <button type="button" className="page-zone zone-right" onClick={next} disabled={flipped === leaves.length} aria-label="Next page" />
       </div>
 
       <div className="book-controls">
-        <button type="button" onClick={previous} disabled={flipped === 0}>
-          ← Previous
-        </button>
-        <div className="progress-track" aria-label={`${Math.round(progress)}% complete`}>
-          <span style={{ width: `${progress}%` }} />
-        </div>
-        <button type="button" onClick={next} disabled={flipped === leaves.length}>
-          Next →
-        </button>
+        <button type="button" onClick={previous} disabled={flipped === 0}>← Previous</button>
+        <div className="progress-track" aria-label={`${Math.round(progress)}% complete`}><span style={{ width: `${progress}%` }} /></div>
+        <button type="button" onClick={next} disabled={flipped === leaves.length}>Next →</button>
       </div>
       <p className="keyboard-tip">Use ← → keys, click the page edges, or use the controls.</p>
     </section>
   );
 }
 
-function PageContent({
-  chapter,
-  title,
-  body,
-  note,
-  pageNumber
-}: {
-  chapter: string;
-  title: string;
-  body: string;
-  note?: string;
-  pageNumber: number;
-}) {
+function PageContent({ chapter, title, body, note, pageNumber }: Side & { pageNumber: number }) {
   return (
     <div className="page-content">
-      <div className="page-topline">
-        <span>{chapter}</span>
-        <span>{String(pageNumber).padStart(2, "0")}</span>
-      </div>
-      <div className="page-body">
-        <h2>{title}</h2>
-        <p>{body}</p>
-      </div>
-      <div className="page-note">
-        <span className="mini-mark">J</span>
-        <p>{note}</p>
-      </div>
+      <div className="page-topline"><span>{chapter}</span><span>{String(pageNumber).padStart(2, "0")}</span></div>
+      <div className="page-body"><h2>{title}</h2><p>{body}</p></div>
+      {note ? <div className="page-note"><span className="mini-mark">J</span><p>{note}</p></div> : null}
     </div>
   );
 }
