@@ -12,6 +12,7 @@ import "./checkout-fix.css";
 import "./wallet-fix.css";
 import "./lab-arcade.css";
 import "./member-experience.css";
+import "./lab-progress.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600", "700"], display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "600", "700"], display: "swap" });
