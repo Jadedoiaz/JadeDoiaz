@@ -14,8 +14,27 @@ export const metadata: Metadata = {
   description: "Interactive evidence-informed scenario challenges for communication, consent, boundaries, and relational repair."
 };
 
-export default async function LabPage({ searchParams }: { searchParams: Promise<{ purchase?: string }> }) {
-  const { purchase } = await searchParams;
+const purchaseErrors: Record<string, string> = {
+  missing_session: "Stripe returned without a checkout session ID, so the wallet purchase could not be verified.",
+  stripe_unavailable: "Stripe billing is temporarily unavailable for wallet verification.",
+  wallet_sync_unavailable: "Payment reached Stripe, but the wallet-sync credential is not configured. The balance cannot update automatically yet.",
+  verification_failed: "The wallet purchase could not be verified. No balance change was applied."
+};
+
+export default async function LabPage({
+  searchParams
+}: {
+  searchParams: Promise<{
+    purchase?: string;
+    reason?: string;
+    pack?: string;
+    addedCredits?: string;
+    addedTokens?: string;
+    credits?: string;
+    tokens?: string;
+  }>;
+}) {
+  const params = await searchParams;
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   const user = userData.user;
@@ -76,12 +95,39 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
     .eq("profile_id", user.id)
     .single();
 
+  const creditBalance = wallet?.credit_balance ?? 0;
+  const tokenBalance = wallet?.token_balance ?? 0;
+  const addedCredits = Number.parseInt(params.addedCredits ?? "0", 10) || 0;
+  const addedTokens = Number.parseInt(params.addedTokens ?? "0", 10) || 0;
+
   return (
     <main className="luxury-page">
       <Header />
       <PageHero kicker="Interactive learning" title="Enter the Intimacy Lab." deck="Test your judgment through evidence-informed scenarios, earn Credits, spend Tokens, and unlock deeper scholarly guidance." />
-      {purchase === "success" ? <div className="shell notice success-notice">Payment received. Your wallet will update automatically as soon as Stripe confirms the purchase.</div> : null}
-      {purchase === "cancelled" ? <div className="shell notice">Wallet-pack checkout was cancelled. No charge was made.</div> : null}
+
+      {params.purchase === "success" ? (
+        <div className="shell notice success-notice wallet-purchase-notice">
+          <strong>Wallet updated.</strong>
+          <span>{addedCredits > 0 ? ` +${addedCredits} Credits.` : ""}{addedTokens > 0 ? ` +${addedTokens} Tokens.` : ""}</span>
+          <span> New balance: {creditBalance} Credits and {tokenBalance} Tokens.</span>
+        </div>
+      ) : null}
+      {params.purchase === "cancelled" ? <div className="shell notice">Wallet-pack checkout was cancelled. No charge was made.</div> : null}
+      {params.purchase === "error" ? <div className="shell notice error-notice">{purchaseErrors[params.reason ?? ""] ?? purchaseErrors.verification_failed}</div> : null}
+
+      <section className="wallet-balance-section" aria-label="Current Intimacy Lab wallet">
+        <div className="shell wallet-balance-card">
+          <div>
+            <p className="eyebrow">Current wallet</p>
+            <h2>Your available balance</h2>
+          </div>
+          <div className="wallet-balance-values">
+            <span><strong>{creditBalance}</strong><small>Credits</small></span>
+            <span><strong>{tokenBalance}</strong><small>Tokens</small></span>
+          </div>
+        </div>
+      </section>
+
       <section className="content-section">
         <div className="shell lab-intro-grid">
           <aside className="lab-rules">
@@ -100,7 +146,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
               title={publicChallenge.title}
               deck={publicChallenge.deck}
               questions={publicChallenge.questions}
-              initialWallet={{ credits: wallet?.credit_balance ?? 0, tokens: wallet?.token_balance ?? 0 }}
+              initialWallet={{ credits: creditBalance, tokens: tokenBalance }}
             />
           </div>
         </div>
