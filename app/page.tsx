@@ -30,7 +30,7 @@ export default function Home() {
 
   return (
     <main className="luxury-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }} />
       <Header />
 
       <section className="luxury-hero" id="home">
@@ -96,7 +96,7 @@ export default function Home() {
                 <p className="tier-label">Vibe Tier</p>
                 <div className="price-row"><strong>$9.55</strong><span>/month</span></div>
                 <ul><li>All Free Tier benefits</li><li>Premium research library</li><li>Complete digital books</li><li>Classifieds and profile tools</li></ul>
-                <Link href="/membership#join" className="button full-button">Join Vibe Tier</Link>
+                <Link href="/join-vibe" className="button full-button">Join Vibe Tier</Link>
               </article>
             </div>
             <p className="microcopy">Cancel anytime. No long-term contract.</p>
