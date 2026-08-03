@@ -39,7 +39,7 @@ export async function GET(request: Request) {
 
   const stripeCredentials = getStripeSecretKey();
   if (!stripeCredentials.ok) {
-    return NextResponse.redirect(new URL("/account?message=Secure+billing+is+temporarily+unavailable", request.url));
+    return NextResponse.redirect(new URL("/account?message=Billing+could+not+be+opened", request.url));
   }
   const secretKey = stripeCredentials.secretKey;
 
@@ -50,7 +50,7 @@ export async function GET(request: Request) {
     .single();
 
   const customerId = data?.stripe_customer_id ?? (user.email ? await recoverCustomerId(user.email, user.id, secretKey) : null);
-  if (!customerId) return NextResponse.redirect(new URL("/account?message=No+active+billing+profile+was+found", request.url));
+  if (!customerId) return NextResponse.redirect(new URL("/account?message=No+active+Stripe+billing+profile+was+found", request.url));
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams({ customer: customerId, return_url: `${origin}/account` });
@@ -63,5 +63,5 @@ export async function GET(request: Request) {
   const portal = await response.json() as { url?: string };
   return portal.url
     ? NextResponse.redirect(portal.url)
-    : NextResponse.redirect(new URL("/account?message=Billing+management+could+not+be+opened", request.url));
+    : NextResponse.redirect(new URL("/account?message=Billing+portal+could+not+be+opened", request.url));
 }
