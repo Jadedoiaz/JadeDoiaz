@@ -12,9 +12,20 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamicParams = true;
 export function generateStaticParams() { return blogPosts.map((post) => ({ slug: post.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const slug = (await params).slug; const live = await getSanityPost(slug); const fallback = getBlogPost(slug);
-  if (live) return { title: live.seo?.title ?? live.title, description: live.seo?.description ?? live.excerpt, robots: live.seo?.noIndex ? { index: false, follow: false } : undefined, alternates: { canonical: `/blog/${slug}` } };
-  return fallback ? { title: fallback.title, description: fallback.excerpt, alternates: { canonical: `/blog/${slug}` } } : {};
+  const slug = (await params).slug;
+  const live = await getSanityPost(slug);
+  const fallback = getBlogPost(slug);
+  const title = live?.seo?.title ?? live?.title ?? fallback?.title;
+  const description = live?.seo?.description ?? live?.excerpt ?? fallback?.excerpt;
+  if (!title) return {};
+  return {
+    title,
+    description,
+    robots: live?.seo?.noIndex ? { index: false, follow: false } : undefined,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: { type: "article", url: `/blog/${slug}`, title, description },
+    twitter: { card: "summary_large_image", title, description }
+  };
 }
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug; const live = await getSanityPost(slug); const fallback = getBlogPost(slug); if (!live && !fallback) notFound();
