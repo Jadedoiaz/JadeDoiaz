@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -13,15 +14,18 @@ function verify(payload: string, header: string, secret: string) {
   const expected = createHmac("sha256", secret).update(`${timestamp}.${payload}`, "utf8").digest("hex");
   return signatures.some((candidate) => /^[a-f0-9]{64}$/i.test(candidate) && timingSafeEqual(Buffer.from(candidate, "hex"), Buffer.from(expected, "hex")));
 }
-async function fetchSubscription(id: string) {
-  const response = await fetch(`https://api.stripe.com/v1/subscriptions/${id}`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }, cache: "no-store" });
-  if (!response.ok) throw new Error("Unable to retrieve Stripe subscription.");
+async function fetchSubscription(id: string, secretKey: string) {
+  const response = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${secretKey}` },
+    cache: "no-store"
+  });
+  if (!response.ok) throw new Error("Unable to retrieve the subscription.");
   return response.json() as Promise<StripeObject>;
 }
 function activeTier(status?: string) { return status && ["active", "trialing", "past_due"].includes(status) ? "VIBE" : "FREE"; }
 async function persist(subscription: StripeObject, fallbackProfileId?: string, eventId?: string) {
   const profileId = subscription.metadata?.profile_id ?? fallbackProfileId;
-  if (!profileId) throw new Error("Stripe event is missing profile_id metadata.");
+  if (!profileId) throw new Error("Billing event is missing profile metadata.");
   const admin = createAdminClient();
   const status = subscription.status ?? "inactive";
   const payload = {
@@ -50,20 +54,25 @@ async function applyWalletPack(object: StripeObject, eventId: string) {
   if (error) throw error;
 }
 export async function POST(request: Request) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return NextResponse.json({ message: "Webhook secret is not configured." }, { status: 503 });
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) {
+    return NextResponse.json({ message: "Billing service is temporarily unavailable." }, { status: 503 });
+  }
+  const secretKey = stripeCredentials.secretKey;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!webhookSecret) return NextResponse.json({ message: "Billing service is temporarily unavailable." }, { status: 503 });
   const payload = await request.text();
-  if (!verify(payload, request.headers.get("stripe-signature") ?? "", secret)) return NextResponse.json({ message: "Invalid Stripe signature." }, { status: 400 });
+  if (!verify(payload, request.headers.get("stripe-signature") ?? "", webhookSecret)) return NextResponse.json({ message: "Invalid billing signature." }, { status: 400 });
   try {
     const event = JSON.parse(payload) as { id: string; type: string; data: { object: StripeObject } };
     const object = event.data.object;
     if (["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type) && object.metadata?.kind === "wallet_pack" && object.payment_status === "paid") await applyWalletPack(object, event.id);
-    else if (event.type === "checkout.session.completed" && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), object.metadata?.profile_id ?? object.client_reference_id, event.id);
+    else if (event.type === "checkout.session.completed" && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription, secretKey), object.metadata?.profile_id ?? object.client_reference_id, event.id);
     else if (["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"].includes(event.type)) await persist(object, undefined, event.id);
-    else if (["invoice.paid", "invoice.payment_failed"].includes(event.type) && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), undefined, event.id);
+    else if (["invoice.paid", "invoice.payment_failed"].includes(event.type) && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription, secretKey), undefined, event.id);
     return NextResponse.json({ received: true });
   } catch (error) {
     console.error("Stripe webhook processing failed", error);
-    return NextResponse.json({ message: error instanceof Error ? error.message : "Webhook processing failed." }, { status: 500 });
+    return NextResponse.json({ message: "Billing event processing failed." }, { status: 500 });
   }
 }
