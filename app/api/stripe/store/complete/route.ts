@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getStripeSecretKey } from "@/lib/stripe/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { getWalletPack } from "@/lib/walletPacks";
@@ -37,8 +38,9 @@ export async function GET(request: Request) {
     return NextResponse.redirect(signIn);
   }
 
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) return labRedirect(request, { purchase: "error", reason: "stripe_unavailable" });
+  const stripeCredentials = getStripeSecretKey();
+  if (!stripeCredentials.ok) return labRedirect(request, { purchase: "error", reason: "billing_unavailable" });
+  const secretKey = stripeCredentials.secretKey;
   if (!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY)) {
     return labRedirect(request, { purchase: "error", reason: "wallet_sync_unavailable" });
   }
@@ -49,14 +51,14 @@ export async function GET(request: Request) {
       cache: "no-store"
     });
     const session = await response.json() as StripeSession;
-    if (!response.ok) throw new Error(session.error?.message ?? "Stripe Checkout could not be verified.");
+    if (!response.ok) throw new Error(session.error?.message ?? "Checkout could not be verified.");
 
     const profileId = session.metadata?.profile_id ?? session.client_reference_id;
     if (profileId !== user.id) throw new Error("This wallet purchase does not belong to the signed-in account.");
     if (session.metadata?.kind !== "wallet_pack") throw new Error("This checkout is not a wallet-pack purchase.");
     if (session.mode !== "payment" || session.status !== "complete") throw new Error("The wallet-pack checkout is not complete.");
     if (!new Set(["paid", "no_payment_required"]).has(session.payment_status ?? "")) {
-      throw new Error("Stripe has not confirmed the wallet-pack payment yet.");
+      throw new Error("Payment for the wallet pack has not been confirmed yet.");
     }
 
     const pack = getWalletPack(session.metadata?.pack_id ?? "");
