@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { VibeLinkRepair } from "@/components/VibeLinkRepair";
 import { site } from "@/lib/site";
 import "./globals.css";
 import "./platform.css";
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head><style>{`vercel-live-feedback { display: none !important; }`}</style></head>
-      <body>{children}</body>
+      <body><VibeLinkRepair />{children}</body>
     </html>
   );
 }
