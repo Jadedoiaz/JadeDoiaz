@@ -6,7 +6,14 @@ import { PageHero } from "@/components/PageHero";
 import { blogPosts } from "@/lib/blog";
 import { getSanityPosts } from "@/lib/sanity/content";
 
-export const metadata: Metadata = { title: "Blog", description: "Essays and field notes by Jade Doiaz on healthy intimacy, consent, communication, power, and relational wellbeing." };
+const description = "Essays and field notes by Jade Doiaz on healthy intimacy, consent, communication, power, and relational wellbeing.";
+export const metadata: Metadata = {
+  title: "Blog",
+  description,
+  alternates: { canonical: "/blog" },
+  openGraph: { type: "website", url: "/blog", title: "Essays & Field Notes | Jade Doiaz", description },
+  twitter: { card: "summary_large_image", title: "Essays & Field Notes | Jade Doiaz", description }
+};
 export default async function BlogPage() {
   const live = await getSanityPosts();
   const posts = live.length ? live.map((post) => ({ slug: post.slug, title: post.title, excerpt: post.excerpt ?? "", published: post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Recently published", read: post.readingTime ? `${post.readingTime} min read` : "Essay", eyebrow: post.categories?.[0] ?? "Field notes", access: post.accessLevel ?? "free" })) : blogPosts.map((post) => ({ ...post, access: "free" as const }));
