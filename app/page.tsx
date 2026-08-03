@@ -99,7 +99,6 @@ export default function Home() {
                 <Link href="/join-vibe" className="button full-button">Join Vibe Tier</Link>
               </article>
             </div>
-            <p className="microcopy">Stripe checkout is currently in test mode. Test cards create no real charge.</p>
           </div>
 
           <div className="home-panel book-home-panel">
