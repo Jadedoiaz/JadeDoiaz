@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
-type StripeObject = Record<string, unknown> & { id?: string; customer?: string; subscription?: string; status?: string; metadata?: Record<string, string>; client_reference_id?: string; current_period_end?: number; cancel_at_period_end?: boolean; items?: { data?: Array<{ price?: { id?: string } }> } };
+type StripeObject = Record<string, unknown> & { id?: string; customer?: string; subscription?: string; status?: string; mode?: string; payment_status?: string; metadata?: Record<string, string>; client_reference_id?: string; current_period_end?: number; cancel_at_period_end?: boolean; items?: { data?: Array<{ price?: { id?: string } }> } };
 
 function verify(payload: string, header: string, secret: string) {
   const parts = header.split(",").map((part) => part.trim());
@@ -29,6 +29,17 @@ async function persist(subscription: StripeObject, fallbackProfileId?: string, e
   if (error) throw error;
   await admin.from("audit_logs").insert({ action: "stripe_membership_sync", entity_type: "membership", entity_id: profileId, metadata: { event_id: eventId, status, subscription_id: subscription.id } });
 }
+async function applyWalletPack(object: StripeObject, eventId: string) {
+  const metadata = object.metadata ?? {};
+  const profileId = metadata.profile_id ?? object.client_reference_id;
+  if (!profileId || metadata.kind !== "wallet_pack") throw new Error("Wallet pack metadata is incomplete.");
+  const credits = Math.max(0, Math.min(10000, Number.parseInt(metadata.credits ?? "0", 10) || 0));
+  const tokens = Math.max(0, Math.min(1000, Number.parseInt(metadata.tokens ?? "0", 10) || 0));
+  if (!credits && !tokens) throw new Error("Wallet pack contains no value.");
+  const admin = createAdminClient();
+  const { error } = await admin.rpc("apply_wallet_pack", { p_profile_id: profileId, p_credits: credits, p_tokens: tokens, p_event_key: `stripe:${eventId}`, p_pack_id: metadata.pack_id ?? "wallet-pack" });
+  if (error) throw error;
+}
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return NextResponse.json({ message: "Webhook secret is not configured." }, { status: 503 });
@@ -37,7 +48,8 @@ export async function POST(request: Request) {
   try {
     const event = JSON.parse(payload) as { id: string; type: string; data: { object: StripeObject } };
     const object = event.data.object;
-    if (event.type === "checkout.session.completed" && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), object.metadata?.profile_id ?? object.client_reference_id, event.id);
+    if (["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type) && object.metadata?.kind === "wallet_pack" && object.payment_status === "paid") await applyWalletPack(object, event.id);
+    else if (event.type === "checkout.session.completed" && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), object.metadata?.profile_id ?? object.client_reference_id, event.id);
     else if (["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"].includes(event.type)) await persist(object, undefined, event.id);
     else if (["invoice.paid", "invoice.payment_failed"].includes(event.type) && typeof object.subscription === "string") await persist(await fetchSubscription(object.subscription), undefined, event.id);
     return NextResponse.json({ received: true });

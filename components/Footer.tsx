@@ -11,7 +11,11 @@ export function Footer() {
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <p>For inquiries, collaborations, and educational partnerships.</p>
           <div className="footer-links inline-links">
-            <Link href="/blog">Blog</Link><Link href="/library">Library</Link><Link href="/advertise">Ad space</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/library">Library</Link>
+            <Link href="/lab">Intimacy Lab</Link>
+            <Link href="/advertise">Ad space</Link>
+            <Link href="/contact">Contact</Link>
           </div>
         </div>
         <blockquote>“The purpose of knowledge is not power over others, but power over ignorance.”<cite>— Jade Doiaz</cite></blockquote>

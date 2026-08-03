@@ -6,7 +6,11 @@ export async function sanityFetch<T>(query: string, params: Record<string, strin
   const url = new URL(`https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}`);
   url.searchParams.set("query", query);
   Object.entries(params).forEach(([key, value]) => url.searchParams.set(`$${key}`, JSON.stringify(value)));
-  const response = await fetch(url, { next: { revalidate }, headers: { Accept: "application/json" } });
+  const response = await fetch(url, {
+    next: { revalidate },
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(4500)
+  });
   if (!response.ok) throw new Error(`Sanity query failed with ${response.status}.`);
   const data = await response.json() as { result: T };
   return data.result;
