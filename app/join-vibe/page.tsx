@@ -9,7 +9,7 @@ import { joinVibe } from "./actions";
 
 export const metadata: Metadata = {
   title: "Join Vibe",
-  description: "Create a Jade Doiaz member account and continue directly to secure Vibe checkout.",
+  description: "Create a Jade Doiaz member account and continue directly to secure Vibe test checkout.",
   robots: { index: false, follow: false }
 };
 
@@ -22,7 +22,6 @@ export default async function JoinVibePage({
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   const user = data.user;
-  const immediatePreviewEnrollment = process.env.VERCEL_ENV === "preview" && Boolean(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY);
 
   return (
     <main>
@@ -30,7 +29,7 @@ export default async function JoinVibePage({
       <PageHero
         kicker="Vibe membership"
         title="Join once. Enter fully."
-        deck="Create your secure member account, then continue directly to Stripe checkout for $9.55 per month."
+        deck="Create your secure member account, then continue to Stripe’s test checkout for the proposed $9.55 monthly membership. Test cards create no real charge."
       />
       <section className="content-section vibe-checkout-section">
         <div className="shell narrow-shell">
@@ -42,7 +41,7 @@ export default async function JoinVibePage({
               <h2>One last step before checkout.</h2>
               <p>
                 We sent a secure confirmation link to <strong>{email ?? "your email address"}</strong>.
-                Open it to verify your account; the site will recover the confirmation code and return you to Vibe checkout.
+                Open it to verify your account; the site will return you to Vibe test checkout.
               </p>
               <p className="microcopy">The link may take a minute to arrive. Check spam or promotions folders as well.</p>
               <Link className="button button-outline" href="/sign-in?next=%2Fjoin-vibe">Already confirmed? Sign in and continue</Link>
@@ -51,8 +50,7 @@ export default async function JoinVibePage({
             <form className="auth-card auth-card-wide" action={joinVibe}>
               <p className="eyebrow">Vibe enrollment</p>
               <h2>Create your account and continue to checkout.</h2>
-              <p>$9.55 monthly. Secure billing through Stripe. Cancel anytime from your account.</p>
-              {immediatePreviewEnrollment ? <p className="form-message">Test mode: this preview activates the account and opens checkout immediately—no email detour.</p> : null}
+              <p>Proposed price: $9.55 monthly. Stripe is currently in test mode, so no real charge or live renewal will be created.</p>
               {message ? <p className="form-message" role="status">{message}</p> : null}
               <label>
                 Display name
@@ -74,7 +72,7 @@ export default async function JoinVibePage({
                 <input name="terms" type="checkbox" required />
                 <span>I accept the <Link href="/terms">Terms of Use</Link> and acknowledge the <Link href="/privacy">Privacy Policy</Link>.</span>
               </label>
-              <button className="button" type="submit">Create account &amp; continue to checkout</button>
+              <button className="button" type="submit">Create account &amp; continue to test checkout</button>
               <p>Already a member? <Link className="text-link" href="/sign-in?next=%2Fjoin-vibe">Sign in and continue →</Link></p>
             </form>
           )}
