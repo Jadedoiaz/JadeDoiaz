@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MembershipCheckoutButton } from "@/components/MembershipCheckoutButton";
 import { PageHero } from "@/components/PageHero";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Membership",
@@ -23,6 +25,10 @@ const comparison = [
 ];
 
 export default async function MembershipPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (data.user) redirect("/account?message=Membership+and+billing+are+managed+from+your+account.");
+
   const { checkout } = await searchParams;
   return (
     <main>
