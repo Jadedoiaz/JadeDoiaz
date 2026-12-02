@@ -227,20 +227,35 @@ h1, h2, h3, h4 {
 
 @media (max-width: 980px) {
   .nav { padding: 1.1rem 1.5rem; }
-  .nav.scrolled { padding: 0.85rem 1.5rem; }
+  .nav.scrolled {
+    padding: 0.85rem 1.5rem;
+    /* backdrop-filter makes .nav the containing block for fixed descendants;
+       disabled on mobile so the overlay menu positions against the viewport. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .nav-toggle { display: block; }
   .nav-links {
     position: fixed;
     inset: 0;
-    background: rgba(13, 11, 9, 0.97);
+    background: #0d0b09;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2.4rem;
     transform: translateY(-100%);
-    transition: transform 0.6s var(--ease);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.6s var(--ease), opacity 0.5s var(--ease), visibility 0s 0.6s;
   }
-  .nav-links.open { transform: translateY(0); }
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.6s var(--ease), opacity 0.5s var(--ease), visibility 0s;
+  }
   .nav-links a { font-size: 0.95rem; }
 }
 
