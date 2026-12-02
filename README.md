@@ -1,60 +1,51 @@
-# JADEDOIAZ.COM — Luxury Black & Gold Build
+# ⚜ JadeDoiaz — Domina Jade
 
-A Next.js App Router project redesigned to match the approved JadeDoiaz.com mockup: premium black, warm ivory, fine gold framing, soft bokeh, elegant serif typography, editorial cards, and restrained ornamental motion.
+A New Orleans–noir static website for Domina Jade Doiaz: alabaster, gold, rouge, and noir; Cormorant Garamond and EB Garamond typography; editorial layouts built for elegance and discretion.
 
-## Included
+**Live:** https://jadedoiaz.github.io/JadeDoiaz/ (GitHub Pages, branch `jade-website`)
 
-- Mockup-matched responsive homepage
-- Research Salon cards with working article links
-- Blog index and individual essay pages
-- Research library, APA source index, and thesis pages
-- Free and Vibe membership pages
-- Stripe test Checkout route
-- Signed Stripe webhook route
-- Digital interactive page-flip book
-- Mailchimp newsletter storage
-- Existing Resend welcome email
-- Ad Space Proposal page and Resend delivery route
-- Classifieds preview
-- Privacy, terms, and educational disclaimer previews
-- SEO metadata, JSON-LD, and sitemap
+## Pages
 
-## Existing Vercel variables used
+| Page | Purpose |
+| --- | --- |
+| `index.html` | Entrance veil (adults-only) and hero |
+| `the-domina.html` | The Domina — biography and presence |
+| `the-experience.html` | The Experience — what an engagement entails |
+| `protocol.html` | Screening, discretion, deposits, etiquette |
+| `tribute.html` | Tribute and financial terms |
+| `spoils.html` | Spoils — wishlist and gifts |
+| `cities.html` | Tour rotation, travel terms, private list |
+| `petition.html` | Application / petition form |
+| `404.html` | This door does not exist. |
 
-```text
-MAILCHIMP_API_KEY
-MAILCHIMP_AUDIENCE_ID
-RESEND_API_KEY
-STRIPE_SECRET_KEY
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-STRIPE_VIBE_PRICE_ID
-STRIPE_WEBHOOK_SECRET
-NEXT_PUBLIC_SITE_URL
-```
+## Correspondence
 
-The ad proposal form uses the existing `RESEND_API_KEY` and sends proposals to `hello@jadedoiaz.com`.
+- Introductions — greetings@jadedoiaz.com
+- Queries & petitions — serve@jadedoiaz.com
+- Assistance — support@jadedoiaz.com
 
-## Run locally
+All addresses are catch-alls on the same domain; the forms open a pre-addressed message in the visitor's own mail client (no backend required).
+
+## Running locally
 
 ```bash
-npm install
-npm run dev
+node server.js --port 7100 --host 127.0.0.1
 ```
 
-Open `http://localhost:3000`.
+Zero dependencies; serves the static site with fallback to `index.html`. Or simply open `index.html` in a browser.
 
-## Vercel
+## Deploying
 
-- Framework preset: Next.js
-- Root directory: repository root
-- Build command: default (`next build`)
-- Output directory: blank / automatic
-- Install command: default
+The site is pure static HTML/CSS/JS. GitHub Pages: **Settings → Pages → Deploy from a branch → `jade-website` / (root)**. Any static host (Vercel, Netlify, Cloudflare Pages) works identically.
 
-After environment-variable changes, redeploy. Use Stripe test keys and the Stripe test Price ID until the complete member-account system is ready.
+## Assets
 
-## Important next phase
+The photography in `assets/` (IMG_1086–1095) is not tracked in this repository — upload it via the GitHub web UI or a signed-in git client before the live site renders correctly.
 
-Stripe can collect a test subscription now, and the webhook verifies Stripe signatures. Actual Vibe entitlement, sign-up, sign-in, profile photos, credits, tokens, and authenticated classifieds still require Supabase Auth and database application wiring.
+## Documentation
 
-The blog and library currently use structured local content. Sanity schemas remain included for the CMS migration.
+Full copy, structure, and maintenance notes live in [WEBSITE.md](WEBSITE.md). The Cities page rotation is refreshed automatically on the 1st of each month.
+
+## Legacy
+
+The previous Next.js membership starter (app/, components/, docs/, and related config) remains in this repository's history on the default branch prior to the merge of the `jade-website` website build.

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petition | The Application — Domina Jade</title>
+  <meta name="description" content="Present yourself. Answer completely and honestly; partial petitions are declined without response. All information is held in strict confidence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d0b09" />
+  <link rel="canonical" href="https://jadedoiaz.com/petition.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Petition | The Application — Domina Jade" />
+  <meta property="og:description" content="Present yourself. Answer completely and honestly; partial petitions are declined without response. All information is held in strict confidence." />
+  <meta property="og:url" content="https://jadedoiaz.com/petition.html" />
+  <meta property="og:image" content="https://jadedoiaz.com/assets/IMG_1092.jpeg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="fleur">⚜</span>Domina Jade</a>
+    <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="the-domina.html">The Domina</a></li>
+      <li><a href="the-experience.html">The Experience</a></li>
+      <li><a href="protocol.html">Protocol</a></li>
+      <li><a href="tribute.html">Tribute</a></li>
+      <li><a href="spoils.html">Spoils</a></li>
+      <li><a href="cities.html">Cities</a></li>
+      <li><a href="petition.html" class="active">Petition</a></li>
+    </ul>
+  </header>
+
+  <div class="page-head">
+    <span class="eyebrow">Present Yourself</span>
+    <h1 class="display-lg">The Petition</h1>
+    <p class="lede">Answer completely and honestly; partial petitions are declined without response. All information is held in strict confidence and deleted if your petition is unsuccessful.</p>
+  </div>
+
+  <div class="banner">
+    <img src="assets/IMG_1090.jpeg" alt="Domina Jade awaiting your call" />
+  </div>
+
+  <section class="section noir-2 flush-top">
+    <div class="wrap-narrow">
+      <form id="petition-form" class="form-grid">
+        <div class="field">
+          <label for="p-name">Name</label>
+          <span class="micro">The one I may call you. Elegance begins here.</span>
+          <input type="text" id="p-name" required />
+        </div>
+        <div class="field">
+          <label for="p-email">Email</label>
+          <span class="micro">A discreet address you actually check.</span>
+          <input type="email" id="p-email" required />
+        </div>
+        <div class="field">
+          <label for="p-city">City</label>
+          <span class="micro">Where you are, and where you hope to meet Me.</span>
+          <input type="text" id="p-city" required />
+        </div>
+        <div class="field">
+          <label for="p-age">Age</label>
+          <span class="micro">You must be of legal age. Maturity, however, will be assessed separately.</span>
+          <input type="text" id="p-age" required />
+        </div>
+        <div class="field">
+          <label for="p-experience">Experience Level</label>
+          <span class="micro">Novice, curious, experienced, or devoted. All are welcome; honesty is not optional.</span>
+          <select id="p-experience" required>
+            <option value="" selected disabled>Select one</option>
+            <option>Novice</option>
+            <option>Curious</option>
+            <option>Experienced</option>
+            <option>Devoted</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-screening">Screening Method</label>
+          <span class="micro">References, employment verification, or ID with deposit.</span>
+          <select id="p-screening" required>
+            <option value="" selected disabled>Select one</option>
+            <option>References from two established professionals</option>
+            <option>Verifiable employment information</option>
+            <option>Government ID with deposit</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="p-interests">Your Interests</label>
+          <span class="micro">Specific and respectful. One paragraph, no more.</span>
+          <textarea id="p-interests" required></textarea>
+        </div>
+        <div class="field full">
+          <label for="p-limits">Your Limits</label>
+          <span class="micro">Hard limits, stated plainly. This is care, not weakness.</span>
+          <textarea id="p-limits" required></textarea>
+        </div>
+        <div class="field">
+          <label for="p-dates">Requested Dates &amp; Engagement Length</label>
+          <span class="micro">Flexibility is noted and appreciated.</span>
+          <input type="text" id="p-dates" required />
+        </div>
+        <div class="field">
+          <label for="p-found">How Did You Find Me?</label>
+          <span class="micro">I like to know whom to thank.</span>
+          <input type="text" id="p-found" />
+        </div>
+        <div class="field full">
+          <label for="p-notes">Anything I Should Know</label>
+          <span class="micro">Health considerations, scheduling constraints, or a single sentence that makes Me remember you.</span>
+          <textarea id="p-notes"></textarea>
+        </div>
+        <div class="field full form-submit">
+          <button class="btn solid" type="submit">Submit the Petition</button>
+          <p style="margin-top: 1.2rem; font-size: 0.95rem; opacity: 0.7;">Your petition will open in your mail client, addressed to <em>serve@jadedoiaz.com</em>. Review it once. Then send it.</p>
+        </div>
+      </form>
+
+      <div id="petition-confirm">
+        <span class="fleur">⚜</span>
+        <p>Your petition has been received. If it interests Me, you will hear from Me within 48 hours. If you do not, consider the matter closed, and conduct yourself accordingly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alabaster">
+    <div class="wrap">
+      <span class="eyebrow">Correspondence</span>
+      <h2 class="display-md">Choose the correct door.</h2>
+      <div class="contact-grid reveal">
+        <div class="contact-item">
+          <span class="role">Introductions</span>
+          <a href="mailto:greetings@jadedoiaz.com">greetings@jadedoiaz.com</a>
+          <p>For first contact, private list requests, and presenting yourself for the first time.</p>
+        </div>
+        <div class="contact-item">
+          <span class="role">Queries &amp; Petitions</span>
+          <a href="mailto:serve@jadedoiaz.com">serve@jadedoiaz.com</a>
+          <p>For applications, booking inquiries, screening, and all matters of service.</p>
+        </div>
+        <div class="contact-item">
+          <span class="role">Assistance</span>
+          <a href="mailto:support@jadedoiaz.com">support@jadedoiaz.com</a>
+          <p>For help with existing arrangements, scheduling matters, and correspondence already underway.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="fleur">⚜</span>Domina Jade</div>
+        <p class="footer-tag">New Orleans' best-kept secret. The world's, by appointment.</p>
+      </div>
+      <div>
+        <h4>Correspondence</h4>
+        <ul>
+          <li><a href="mailto:greetings@jadedoiaz.com">Introductions — greetings@jadedoiaz.com</a></li>
+          <li><a href="mailto:serve@jadedoiaz.com">Queries & Petitions — serve@jadedoiaz.com</a></li>
+          <li><a href="mailto:support@jadedoiaz.com">Assistance — support@jadedoiaz.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The House</h4>
+        <ul>
+          <li><a href="the-domina.html">The Domina</a></li>
+          <li><a href="the-experience.html">The Experience</a></li>
+          <li><a href="protocol.html">Protocol</a></li>
+          <li><a href="tribute.html">Tribute</a></li>
+          <li><a href="cities.html">Cities</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Domina Jade Doiaz · New Orleans</span>
+      <span>Discretion. Discipline. Domina Jade.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
