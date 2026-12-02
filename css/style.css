@@ -229,8 +229,10 @@ h1, h2, h3, h4 {
   .nav { padding: 1.1rem 1.5rem; }
   .nav.scrolled {
     padding: 0.85rem 1.5rem;
-    /* backdrop-filter makes .nav the containing block for fixed descendants;
-       disabled on mobile so the overlay menu positions against the viewport. */
+    /* Opaque on mobile: no backdrop-filter (containing-block bug) and no
+       translucent background, so content scrolling under the header
+       never ghosts through as phantom text. */
+    background: #0d0b09;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
