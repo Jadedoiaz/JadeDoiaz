@@ -1,60 +1,36 @@
-# JADEDOIAZ.COM — Luxury Black & Gold Build
+# Domina Jade Doiaz — Official Website
 
-A Next.js App Router project redesigned to match the approved JadeDoiaz.com mockup: premium black, warm ivory, fine gold framing, soft bokeh, elegant serif typography, editorial cards, and restrained ornamental motion.
+New Orleans noir. Antique gold, Creole rouge, alabaster, black. A static, dependency-free site.
 
-## Included
+## Pages
 
-- Mockup-matched responsive homepage
-- Research Salon cards with working article links
-- Blog index and individual essay pages
-- Research library, APA source index, and thesis pages
-- Free and Vibe membership pages
-- Stripe test Checkout route
-- Signed Stripe webhook route
-- Digital interactive page-flip book
-- Mailchimp newsletter storage
-- Existing Resend welcome email
-- Ad Space Proposal page and Resend delivery route
-- Classifieds preview
-- Privacy, terms, and educational disclaimer previews
-- SEO metadata, JSON-LD, and sitemap
+| Page | File |
+|---|---|
+| Home | `index.html` |
+| The Domina | `the-domina.html` |
+| The Experience | `the-experience.html` |
+| Protocol (etiquette, screening, discretion, FAQ) | `protocol.html` |
+| Tribute | `tribute.html` |
+| Spoils | `spoils.html` |
+| Cities (tour rotation, private list) | `cities.html` |
+| Petition (application form) | `petition.html` |
 
-## Existing Vercel variables used
+## Correspondence
 
-```text
-MAILCHIMP_API_KEY
-MAILCHIMP_AUDIENCE_ID
-RESEND_API_KEY
-STRIPE_SECRET_KEY
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-STRIPE_VIBE_PRICE_ID
-STRIPE_WEBHOOK_SECRET
-NEXT_PUBLIC_SITE_URL
-```
+- **Introductions** — greetings@jadedoiaz.com
+- **Queries & petitions** — serve@jadedoiaz.com
+- **Assistance** — support@jadedoiaz.com
 
-The ad proposal form uses the existing `RESEND_API_KEY` and sends proposals to `hello@jadedoiaz.com`.
+The Petition form composes a complete application email to `serve@jadedoiaz.com` via the visitor's mail client; the private-list capture on Cities routes to `greetings@jadedoiaz.com`. Catch-all mailboxes require no backend.
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+npm run dev -- --port 7100
 ```
 
-Open `http://localhost:3000`.
+`server.js` is a zero-dependency static server; any static host (GitHub Pages, Vercel, Netlify) serves the site as-is.
 
-## Vercel
+## Imagery
 
-- Framework preset: Next.js
-- Root directory: repository root
-- Build command: default (`next build`)
-- Output directory: blank / automatic
-- Install command: default
-
-After environment-variable changes, redeploy. Use Stripe test keys and the Stripe test Price ID until the complete member-account system is ready.
-
-## Important next phase
-
-Stripe can collect a test subscription now, and the webhook verifies Stripe signatures. Actual Vibe entitlement, sign-up, sign-in, profile photos, credits, tokens, and authenticated classifieds still require Supabase Auth and database application wiring.
-
-The blog and library currently use structured local content. Sanity schemas remain included for the CMS migration.
+Editorial photography lives in `assets/` (IMG_1086–1095). Face-visible, non-explicit by design. Add the folder when publishing; the HTML references `assets/*.jpeg` relatively.
