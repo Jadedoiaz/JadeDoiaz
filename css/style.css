@@ -4,6 +4,9 @@
    ============================================================ */
 
 :root {
+  --page-gutter: max(clamp(1.4rem, 4vw, 3rem), calc((100% - 80rem) / 2));
+  --heading-top: clamp(9rem, 13vw, 11rem);
+  --opening-space: clamp(3rem, 6vw, 6rem);
   --noir: #0d0b09;
   --noir-2: #161310;
   --noir-3: #1e1a15;
@@ -268,7 +271,7 @@ h1, h2, h3, h4 {
   min-height: 100vh;
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   overflow: hidden;
 }
 .hero-img {
@@ -291,8 +294,7 @@ h1, h2, h3, h4 {
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 0 3rem 6.5rem;
-  max-width: 80rem;
+  padding: var(--heading-top) var(--page-gutter) 6.5rem;
   width: 100%;
   margin: 0 auto;
 }
@@ -304,10 +306,10 @@ h1, h2, h3, h4 {
   color: var(--gold-bright);
   margin-top: 1.2rem;
 }
-.hero .eyebrow { color: var(--gold-bright); }
+.hero .eyebrow { color: var(--gold-bright); margin-bottom: 1.6rem; }
 
 @media (max-width: 700px) {
-  .hero-content { padding: 0 1.5rem 4.5rem; }
+  .hero-content { padding: var(--heading-top) var(--page-gutter) 4.5rem; }
 }
 
 /* ---------- Buttons ---------- */
@@ -340,7 +342,7 @@ h1, h2, h3, h4 {
 .section.alabaster .eyebrow { color: var(--rouge); }
 .section.noir-2 { background: var(--noir-2); }
 .section.rouge-section { background: linear-gradient(160deg, var(--rouge-deep), var(--rouge)); }
-.section.flush-top { padding-top: 0; }
+
 
 .wrap { max-width: 80rem; margin: 0 auto; }
 .wrap-narrow { max-width: 62rem; margin: 0 auto; }
@@ -711,11 +713,24 @@ footer ul a:hover { color: var(--gold-bright); }
 /* ---------- Page header (inner pages) ---------- */
 
 .page-head {
-  padding: 11rem 3rem 5.5rem;
-  text-align: center;
+  padding: var(--heading-top) var(--page-gutter) 5.5rem;
+  text-align: left;
   position: relative;
 }
 .page-head .eyebrow { margin-bottom: 1.6rem; }
 .page-head h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); }
-.page-head .lede { margin-top: 1.6rem; max-width: 52rem; margin-left: auto; margin-right: auto; }
-@media (max-width: 700px) { .page-head { padding: 9rem 1.4rem 4rem; } }
+.page-head .lede { margin-top: 1.6rem; max-width: 52rem; }
+@media (max-width: 700px) { .page-head { padding-bottom: 4rem; } }
+
+/* Align each opening section to the same edge as its page title. */
+.opening-section.section {
+  padding-inline: var(--page-gutter);
+  padding-top: var(--opening-space);
+}
+.opening-section > :first-child { margin-inline-start: 0; }
+.opening-section > .split { align-items: start; }
+.opening-section .tribute-table,
+.opening-section .form-grid { margin-top: 0; }
+.opening-section .tribute-table th { padding-top: 0; }
+.opening-section .tribute-table :is(th, td):first-child { padding-left: 0; }
+.opening-section .reveal { transform: none; }
