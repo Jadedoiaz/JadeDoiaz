@@ -6,7 +6,7 @@
 <title>Tribute — Jade Doiaz</title>
 <meta name="description" content="Tribute is discussed privately upon acceptance. jadedoiaz.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --jade-deep:#0d211c;--jade:#16332b;--jade-mist:#22463b;
@@ -16,7 +16,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  font-family:'Jost',sans-serif;font-weight:300;
+  font-family:var(--body);font-weight:400;
   background:var(--jade-deep);color:var(--bone);
   line-height:1.8;min-height:100vh;
   display:flex;flex-direction:column;
@@ -28,7 +28,7 @@ body{
   position:relative;z-index:300;   /* above overlay z-index:200 */
 }
 .nav-mark{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:1rem;color:var(--gold);text-decoration:none;
 }
 .nav-links{display:flex;gap:2rem;list-style:none}
@@ -54,14 +54,14 @@ body{
   font-weight:400;margin-bottom:1.2rem;position:relative;z-index:1;
 }
 h1{
-  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-family:var(--serif);font-weight:300;
   font-size:clamp(2.6rem,6vw,4rem);
   letter-spacing:.1em;line-height:1.1;position:relative;z-index:1;
 }
 h1 em{font-style:italic;color:var(--gold)}
 .rule{width:48px;height:1px;background:var(--gold-soft);margin:28px auto;position:relative;z-index:1}
 .statement{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:clamp(1.05rem,2.2vw,1.25rem);
   color:var(--bone-dim);max-width:46ch;margin:0 auto;
   line-height:1.85;position:relative;z-index:1;
@@ -86,13 +86,13 @@ h1 em{font-style:italic;color:var(--gold)}
   font-weight:400;margin-bottom:14px;
 }
 .path-desc{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:.96rem;color:var(--bone-dim);line-height:1.7;
   margin-bottom:22px;min-height:66px;
 }
 .path-btn{
   display:inline-block;
-  font-family:'Jost',sans-serif;font-weight:400;
+  font-family:var(--sans);font-weight:400;
   font-size:.6rem;letter-spacing:.3em;text-indent:.3em;
   text-transform:uppercase;color:var(--bone);
   text-decoration:none;
@@ -135,7 +135,7 @@ h1 em{font-style:italic;color:var(--gold)}
 }
 .footer a:hover{color:var(--gold)}
 .footer-mark{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:.76rem;color:rgba(194,163,93,.4);text-decoration:none;
 }
 
@@ -181,7 +181,7 @@ h1 em{font-style:italic;color:var(--gold)}
   width:56px;height:56px;
   border:1px solid var(--gold-soft);border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  font-family:'Cormorant Garamond',serif;
+  font-family:var(--serif);
   font-size:1.3rem;letter-spacing:.15em;text-indent:.15em;color:var(--gold);
 }
 .nav-overlay nav{
@@ -189,7 +189,7 @@ h1 em{font-style:italic;color:var(--gold)}
   list-style:none;
 }
 .nav-overlay nav a{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:2.2rem;font-weight:300;
   color:var(--bone);text-decoration:none;
   letter-spacing:.06em;
@@ -197,7 +197,7 @@ h1 em{font-style:italic;color:var(--gold)}
 }
 .nav-overlay nav a:hover,.nav-overlay nav a.active{color:var(--gold)}
 .nav-overlay-domain{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--serif);font-style:italic;
   font-size:.78rem;letter-spacing:.1em;
   color:rgba(194,163,93,.4);
 }
@@ -205,6 +205,18 @@ h1 em{font-style:italic;color:var(--gold)}
   .nav-links{display:none}
   .nav-toggle{display:flex}
 }
+</style>
+<link rel="stylesheet" href="/css/type.css">
+<style>
+.nav-links a, .footer nav a, .field-label, .eyebrow, .hero-eyebrow,
+.section .section-label, .declarations-label, .path-label, .submit-note, .path-note {
+  font-family: var(--sans);
+}
+.section p:not(.section-label), .field-hint, .consent-text, .path-desc,
+.received p, input[type="text"], input[type="email"], select, textarea {
+  font-family: var(--body);
+}
+h1, .hero h1, .section h2, .received h2 { font-weight: 500; line-height: 1.08; }
 </style>
 </head>
 <body>
