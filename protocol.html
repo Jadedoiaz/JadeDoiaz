@@ -17,8 +17,19 @@
   <meta property="og:url" content="https://jadedoiaz.com/protocol.html" />
   <meta property="og:image" content="https://jadedoiaz.com/assets/IMG_1092.webp" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .protocol-page {
+      --reading-gutter: max(1.4rem, calc((100% - 46rem) / 2));
+    }
+    .protocol-page :is(.page-head, .section, footer) {
+      padding-inline: var(--reading-gutter);
+    }
+    .protocol-head { text-align: center; }
+    .protocol-page .faq details p { max-width: none; }
+    .protocol-page .screening-list { margin-top: 1.4rem; padding-inline-start: 0; }
+  </style>
 </head>
-<body>
+<body class="protocol-page">
 
   <header class="nav">
     <a class="brand" href="index.html"><span class="fleur">⚜</span>Domina Jade</a>
@@ -36,17 +47,19 @@
     </ul>
   </header>
 
-  <div class="page-head">
-    <span class="eyebrow">Read This Twice</span>
-    <h1 class="display-lg">Protocol</h1>
-    <p class="lede">Etiquette, screening, and the discretion that protects us both.</p>
+  <div class="page-head protocol-head">
+    <div class="wrap-prose">
+      <span class="eyebrow">Read This Twice</span>
+      <h1 class="display-lg">Protocol</h1>
+      <p class="lede">Etiquette, screening, and the discretion that protects us both.</p>
+    </div>
   </div>
 
   <div class="banner">
     <img src="assets/IMG_1094.webp" alt="Domina Jade in red boots against a Creole red door" loading="lazy" decoding="async" />
   </div>
 
-  <section class="section alabaster opening-section">
+  <section class="section alabaster">
     <div class="wrap-prose">
       <div class="reveal">
         <span class="eyebrow">How to Address Me</span>
@@ -71,7 +84,7 @@
         <h2 class="display-md">Mandatory. Non-negotiable.</h2>
         <div class="rule"></div>
         <p>Screening is mandatory, non-negotiable, and in place for My safety and yours. Acceptable verification includes:</p>
-        <ul style="margin: 1.4rem 0 0 1.4rem;">
+        <ul class="screening-list">
           <li style="margin-bottom: 0.6rem;">References from two established professionals, or</li>
           <li style="margin-bottom: 0.6rem;">Verifiable employment information (LinkedIn, company directory, work email), or</li>
           <li>Government ID presented alongside a deposit, handled with the discretion you would expect</li>
@@ -112,7 +125,7 @@
   </section>
 
   <section class="section noir-2">
-    <div class="wrap-narrow">
+    <div class="wrap-prose">
       <span class="eyebrow">Questions, Answered</span>
       <h2 class="display-md">FAQ</h2>
       <div class="rule"></div>
