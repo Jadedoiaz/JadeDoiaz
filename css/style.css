@@ -1,3 +1,5 @@
+@import url("./type.css");
+
 /* ============================================================
    Domina Jade Doiaz — Design System
    New Orleans noir: alabaster, antique gold, Creole rouge, black
@@ -19,9 +21,6 @@
   --rouge-deep: #571019;
   --ink: #221d16;
   --line: rgba(198, 162, 74, 0.35);
-  --serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-  --body: "EB Garamond", Georgia, serif;
-  --sans: "Jost", "Century Gothic", Futura, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -47,7 +46,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Typography ---------- */
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--serif);
   font-weight: 500;
   line-height: 1.08;
@@ -760,3 +759,8 @@ footer ul a:hover { color: var(--gold-bright); }
 .journal .entry-body ul, .journal .entry-body ol { padding-left: 1.5rem; }
 .journal .entry-body pre { overflow: auto; }
 .journal nav { display: flex; gap: 1.5rem; }
+
+.journal .entry-body { font-family: var(--body); }
+.journal .entry-body h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+.journal .entry-body h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.journal figcaption { font-family: var(--sans); font-size: .85rem; }
