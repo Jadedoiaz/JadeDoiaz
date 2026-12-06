@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "outputDirectory": null
+  "outputDirectory": null,
+  "rewrites": [
+    {
+      "source": "/journal-feed",
+      "destination": "https://public-api.wordpress.com/wp/v2/sites/jademusings6.wordpress.com/posts"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 (async function () {
   const journal = document.getElementById("journal");
   const source = "https://jademusings6.wordpress.com/";
-  const api = new URL("https://public-api.wordpress.com/wp/v2/sites/jademusings6.wordpress.com/posts");
+  const api = new URL("/journal-feed", location.origin);
   const query = new URLSearchParams(location.search);
   const slug = query.get("entry");
   const page = Math.max(1, Number.parseInt(query.get("page"), 10) || 1);
@@ -34,7 +34,8 @@
       if (tag === "img" || tag === "a") {
         const attr = tag === "img" ? "src" : "href";
         const value = node.getAttribute(attr);
-        const url = value && URL.canParse(value, base) && new URL(value, base);
+        let url;
+        try { if (value) url = new URL(value, base); } catch { /* Ignore malformed links. */ }
         if (url && ["https:","http:"].includes(url.protocol)) clean.setAttribute(attr, url.href);
         if (tag === "img") {
           if (!clean.hasAttribute("src")) continue;
