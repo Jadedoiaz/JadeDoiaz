@@ -1,7 +1,7 @@
 (async function () {
   const journal = document.getElementById("journal");
   const source = "https://jademusings6.wordpress.com/";
-  const api = new URL("/journal-feed", location.origin);
+  const api = new URL("/api/journal-feed", location.origin);
   const query = new URLSearchParams(location.search);
   const slug = query.get("entry");
   const page = Math.max(1, Number.parseInt(query.get("page"), 10) || 1);
@@ -48,8 +48,6 @@
     }
   }
   try {
-    api.searchParams.set("per_page", slug ? "1" : "10");
-    api.searchParams.set("_fields", "id,slug,title,date,link,content,excerpt");
     api.searchParams.set(slug ? "slug" : "page", slug || String(page));
     const response = await fetch(api);
     if (!response.ok) throw new Error("Feed unavailable");
