@@ -647,21 +647,6 @@ footer {
 .footer-brand { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer-brand .fleur { color: var(--gold); margin-right: 0.6rem; font-size: 1.2rem; }
 .footer-tag { font-style: italic; color: var(--gold-bright); margin-top: 0.8rem; font-family: var(--serif); font-size: 1.1rem; }
-.directory-banner {
-  display: block;
-  width: min(100%, 29.25rem);
-  margin-top: 1.4rem;
-  padding: 0.35rem;
-  border: 1px solid var(--gold-dim);
-  background: var(--noir-2);
-  color: var(--gold-bright);
-  text-align: center;
-  font-family: var(--serif);
-}
-.directory-banner:hover, .directory-banner:focus-visible { border-color: var(--gold-bright); }
-.directory-banner img { width: 100%; height: auto; }
-.directory-banner img[hidden], .directory-banner img:not([hidden]) + span { display: none; }
-.directory-banner span { display: block; padding: 0.7rem 0.3rem; }
 footer h4 {
   font-family: var(--sans);
   font-size: 0.7rem;
