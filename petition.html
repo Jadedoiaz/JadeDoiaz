@@ -39,7 +39,7 @@
   <div class="page-head">
     <span class="eyebrow">Present Yourself</span>
     <h1 class="display-lg">The Petition</h1>
-    <p class="lede">Answer completely and honestly; partial petitions are declined without response. All information is held in strict confidence and deleted if your petition is unsuccessful.</p>
+    <p class="lede">For a private engagement, submit a petition. For introductions, questions, or help with an existing arrangement, choose general correspondence. All information is held in strict confidence and deleted if your petition is unsuccessful.</p>
   </div>
 
   <div class="banner">
@@ -48,7 +48,14 @@
 
   <section class="section noir-2 opening-section">
     <div class="wrap-narrow">
-      <form id="petition-form" class="form-grid">
+      <form id="petition-form" class="form-grid" style="scroll-margin-top: 6rem;">
+        <div class="field full">
+          <label for="p-purpose">Reason for writing</label>
+          <select id="p-purpose">
+            <option value="petition">Petition for a private engagement</option>
+            <option value="contact">General correspondence</option>
+          </select>
+        </div>
         <div class="field">
           <label for="p-name">Name</label>
           <span class="micro">The one I may call you. Elegance begins here.</span>
@@ -59,17 +66,17 @@
           <span class="micro">A discreet address you actually check.</span>
           <input type="email" id="p-email" required />
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-city">City</label>
           <span class="micro">Where you are, and where you hope to meet Me.</span>
           <input type="text" id="p-city" required />
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-age">Age</label>
           <span class="micro">You must be of legal age. Maturity, however, will be assessed separately.</span>
           <input type="text" id="p-age" required />
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-experience">Experience Level</label>
           <span class="micro">Novice, curious, experienced, or devoted. All are welcome; honesty is not optional.</span>
           <select id="p-experience" required>
@@ -80,7 +87,7 @@
             <option>Devoted</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-screening">Screening Method</label>
           <span class="micro">References, employment verification, or ID with deposit.</span>
           <select id="p-screening" required>
@@ -90,34 +97,44 @@
             <option>Government ID with deposit</option>
           </select>
         </div>
-        <div class="field full">
+        <div class="field full" data-for="petition">
           <label for="p-interests">Your Interests</label>
           <span class="micro">Specific and respectful. One paragraph, no more.</span>
           <textarea id="p-interests" required></textarea>
         </div>
-        <div class="field full">
+        <div class="field full" data-for="petition">
           <label for="p-limits">Your Limits</label>
           <span class="micro">Hard limits, stated plainly. This is care, not weakness.</span>
           <textarea id="p-limits" required></textarea>
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-dates">Requested Dates &amp; Engagement Length</label>
           <span class="micro">Flexibility is noted and appreciated.</span>
           <input type="text" id="p-dates" required />
         </div>
-        <div class="field">
+        <div class="field" data-for="petition">
           <label for="p-found">How Did You Find Me?</label>
           <span class="micro">I like to know whom to thank.</span>
           <input type="text" id="p-found" />
         </div>
-        <div class="field full">
+        <div class="field full" data-for="petition">
           <label for="p-notes">Anything I Should Know</label>
           <span class="micro">Health considerations, scheduling constraints, or a single sentence that makes Me remember you.</span>
           <textarea id="p-notes"></textarea>
         </div>
+        <div class="field full" data-for="contact" hidden>
+          <label for="p-message">Your message</label>
+          <textarea id="p-message" required disabled></textarea>
+        </div>
+        <div class="full" data-for="contact" hidden>
+          <label><input type="checkbox" id="p-adult" required disabled /> I confirm I am 21 years of age or older.</label>
+        </div>
+        <div class="full" data-for="contact" hidden>
+          <label><input type="checkbox" id="p-consent" required disabled /> I understand that all engagement is consensual, discussed in advance, and bounded by mutual agreement.</label>
+        </div>
         <div class="field full form-submit">
           <button class="btn solid" type="submit">Submit the Petition</button>
-          <p style="margin-top: 1.2rem; font-size: 0.95rem; opacity: 0.7;">Review your petition before submitting.</p>
+          <p style="margin-top: 1.2rem; font-size: 0.95rem; opacity: 0.7;">Review your answers before submitting.</p>
           <p id="petition-status" role="status"></p>
         </div>
       </form>
@@ -125,30 +142,6 @@
       <div id="petition-confirm">
         <span class="fleur">⚜</span>
         <p>Your petition has been received. If it interests Me, you will hear from Me within 48 hours. If you do not, consider the matter closed, and conduct yourself accordingly.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alabaster">
-    <div class="wrap">
-      <span class="eyebrow">Correspondence</span>
-      <h2 class="display-md">Choose the correct door.</h2>
-      <div class="contact-grid reveal">
-        <div class="contact-item">
-          <span class="role">Introductions</span>
-          <a href="/correspondence#petition-form">Open the contact form</a>
-          <p>For first contact, private list requests, and presenting yourself for the first time.</p>
-        </div>
-        <div class="contact-item">
-          <span class="role">Queries &amp; Petitions</span>
-          <a href="/correspondence#petition-form">Open the contact form</a>
-          <p>For applications, booking inquiries, screening, and all matters of service.</p>
-        </div>
-        <div class="contact-item">
-          <span class="role">Assistance</span>
-          <a href="/correspondence#petition-form">Open the contact form</a>
-          <p>For help with existing arrangements, scheduling matters, and correspondence already underway.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -166,7 +159,7 @@
       <div>
         <h4>Correspondence</h4>
         <ul>
-          <li><a href="/correspondence#petition-form">Contact form</a></li>
+          <li><a href="/petition?purpose=contact#petition-form">Contact form</a></li>
         </ul>
       </div>
       <div>

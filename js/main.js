@@ -85,6 +85,19 @@
   }
   var form = document.getElementById("petition-form");
   if (form) {
+    const purpose = document.getElementById("p-purpose");
+    const submit = form.querySelector('[type="submit"]');
+    function showPurpose() {
+      form.querySelectorAll("[data-for]").forEach(function (field) {
+        const visible = field.dataset.for === purpose.value;
+        field.hidden = !visible;
+        field.querySelector("input, select, textarea").disabled = !visible;
+      });
+      submit.textContent = purpose.value === "contact" ? "Send your message" : "Submit the Petition";
+    }
+    if (new URLSearchParams(location.search).get("purpose") === "contact") purpose.value = "contact";
+    showPurpose();
+    purpose.addEventListener("change", showPurpose);
     form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
       var get = function (id) {
@@ -92,7 +105,8 @@
         return el ? el.value.trim() : "";
       };
 
-      var lines = [
+      const contact = purpose.value === "contact";
+      var lines = contact ? ["Name: " + get("p-name"), "", get("p-message")] : [
         "PETITION — submitted via jadedoiaz.com",
         "----------------------------------------",
         "Name: " + get("p-name"),
@@ -115,11 +129,12 @@
         get("p-notes"),
       ];
 
-      var subject = "Petition for Consideration — " + (get("p-name") || "Applicant");
+      var subject = (contact ? "General correspondence — " : "Petition for Consideration — ") + (get("p-name") || "Applicant");
       if (!await sendForm(form, { _subject: subject, email: get("p-email"), message: lines.join("\n") }, document.getElementById("petition-status"))) return;
 
       var confirm = document.getElementById("petition-confirm");
       if (confirm) {
+        if (contact) confirm.querySelector("p").textContent = "Your message has been received.";
         confirm.classList.add("visible");
         form.style.display = "none";
         confirm.scrollIntoView({ behavior: "smooth", block: "center" });

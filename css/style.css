@@ -546,6 +546,7 @@ h1, h2, h3, h4 {
   gap: 2.4rem 3rem;
   margin-top: 3.5rem;
 }
+.form-grid [hidden] { display: none; }
 .form-grid .full { grid-column: 1 / -1; }
 @media (max-width: 800px) { .form-grid { grid-template-columns: 1fr; } }
 

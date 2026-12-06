@@ -93,12 +93,22 @@
     },
     {
       "source": "/jade-doiaz-correspondence",
-      "destination": "/correspondence",
+      "destination": "/petition?purpose=contact",
       "permanent": true
     },
     {
       "source": "/jade-doiaz-correspondence.html",
-      "destination": "/correspondence",
+      "destination": "/petition?purpose=contact",
+      "permanent": true
+    },
+    {
+      "source": "/correspondence",
+      "destination": "/petition?purpose=contact",
+      "permanent": true
+    },
+    {
+      "source": "/correspondence.html",
+      "destination": "/petition?purpose=contact",
       "permanent": true
     }
   ],
