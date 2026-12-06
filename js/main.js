@@ -3,6 +3,17 @@
 (function () {
   "use strict";
 
+  // Delegate so journal entries loaded after page render are covered too.
+  function protectPublishedContent(event) {
+    const target = event.target;
+    if (target instanceof Element &&
+        (target.closest("input, textarea, select") || target.isContentEditable)) return;
+    event.preventDefault();
+  }
+  ["contextmenu", "dragstart", "selectstart", "copy", "cut"].forEach(function (type) {
+    document.addEventListener(type, protectPublishedContent);
+  });
+
   /* ---------- Navigation ---------- */
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav-toggle");
@@ -12,8 +23,10 @@
     if (window.scrollY > 40) nav.classList.add("scrolled");
     else nav.classList.remove("scrolled");
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (nav) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   if (toggle && links) {
     toggle.addEventListener("click", function () {

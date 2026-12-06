@@ -761,3 +761,16 @@ footer ul a:hover { color: var(--gold-bright); }
 .journal .entry-body ul, .journal .entry-body ol { padding-left: 1.5rem; }
 .journal .entry-body pre { overflow: auto; }
 .journal nav { display: flex; gap: 1.5rem; }
+
+/* Discourage casual copying while allowing visitors to edit their own entries. */
+body, img, a {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+img, a { -webkit-user-drag: none; }
+input, textarea, select, [contenteditable="true"] {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
