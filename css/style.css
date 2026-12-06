@@ -763,13 +763,13 @@ footer ul a:hover { color: var(--gold-bright); }
 .journal nav { display: flex; gap: 1.5rem; }
 
 /* Discourage casual copying while allowing visitors to edit their own entries. */
-body, img, a {
+html, body, body * {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
 img, a { -webkit-user-drag: none; }
-input, textarea, select, [contenteditable="true"] {
+body :is(input, textarea, select, [contenteditable="true"], [contenteditable="true"] *) {
   -webkit-touch-callout: default;
   -webkit-user-select: text;
   user-select: text;
