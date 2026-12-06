@@ -60,16 +60,46 @@
       ],
       "destination": "https://jade-doiaz-git-feature-live-platform-40a003-jadedoiazs-projects.vercel.app/auth/confirm?token_hash=:tokenHash&type=:otpType&next=/join-vibe",
       "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/philosophy",
-      "destination": "/jade-doiaz-philosophy"
     },
     {
-      "source": "/correspondence",
-      "destination": "/jade-doiaz-correspondence"
+      "source": "/philosophy",
+      "destination": "/the-domina",
+      "permanent": true
+    },
+    {
+      "source": "/philosophy.html",
+      "destination": "/the-domina",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-philosophy",
+      "destination": "/the-domina",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-philosophy.html",
+      "destination": "/the-domina",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-tribute",
+      "destination": "/tribute",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-tribute.html",
+      "destination": "/tribute",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-correspondence",
+      "destination": "/correspondence",
+      "permanent": true
+    },
+    {
+      "source": "/jade-doiaz-correspondence.html",
+      "destination": "/correspondence",
+      "permanent": true
     }
   ],
   "headers": [
