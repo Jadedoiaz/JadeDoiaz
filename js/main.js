@@ -68,7 +68,7 @@
     button.disabled = true;
     status.textContent = "Sending…";
     try {
-      const response = await fetch("https://formspree.io/f/xnjygbqo", {
+      const response = await fetch("https://formspree.io/f/mjkwjlva", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
