@@ -62,10 +62,30 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Petition form → mailto composer ---------- */
+  async function sendForm(form, payload, status) {
+    const button = form.querySelector('[type="submit"]');
+    if (button.disabled) return false;
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const response = await fetch("https://formspree.io/f/xnjygbqo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      status.textContent = "";
+      return true;
+    } catch {
+      status.textContent = "Your message could not be sent. Please try again.";
+      return false;
+    } finally {
+      button.disabled = false;
+    }
+  }
   var form = document.getElementById("petition-form");
   if (form) {
-    form.addEventListener("submit", function (ev) {
+    form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
       var get = function (id) {
         var el = document.getElementById(id);
@@ -96,12 +116,7 @@
       ];
 
       var subject = "Petition for Consideration — " + (get("p-name") || "Applicant");
-      var href =
-        "mailto:serve@jadedoiaz.com" +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-
-      window.location.href = href;
+      if (!await sendForm(form, { _subject: subject, email: get("p-email"), message: lines.join("\n") }, document.getElementById("petition-status"))) return;
 
       var confirm = document.getElementById("petition-confirm");
       if (confirm) {
@@ -112,26 +127,18 @@
     });
   }
 
-  /* ---------- Private list (Cities) → greetings ---------- */
+  /* ---------- Private list (Cities) ---------- */
   var listForm = document.getElementById("private-list-form");
   if (listForm) {
-    listForm.addEventListener("submit", function (ev) {
+    listForm.addEventListener("submit", async function (ev) {
       ev.preventDefault();
       var email = document.getElementById("pl-email").value.trim();
       var city = document.getElementById("pl-city").value.trim();
-      var href =
-        "mailto:greetings@jadedoiaz.com" +
-        "?subject=" + encodeURIComponent("Introduction — Private List Request") +
-        "&body=" +
-        encodeURIComponent(
-          "I would like to introduce myself and request placement on the private list.\n\nEmail: " +
-            email +
-            "\nCity of interest: " +
-            city
-        );
-      window.location.href = href;
       var note = document.getElementById("pl-note");
-      if (note) note.textContent = "Your introduction has been prepared in your mail client. Send it, and you will be considered.";
+      if (await sendForm(listForm, { _subject: "Private list introduction", email: email, city: city }, note)) {
+        listForm.reset();
+        note.textContent = "Your introduction has been received.";
+      }
     });
   }
 
